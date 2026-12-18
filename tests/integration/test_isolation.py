@@ -13,6 +13,8 @@
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import date
+from decimal import Decimal
 
 import pytest
 from fastapi import HTTPException
@@ -21,12 +23,20 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
 from app.db import get_sessionmaker
-from app.engine.enums import Role
-from app.models import AuditLog, Clinic, Employee, Position, User, UserSession
+from app.engine.enums import BucketKind, Role
+from app.models import (
+    AuditLog,
+    BalanceBucket,
+    Clinic,
+    Employee,
+    Position,
+    User,
+    UserSession,
+)
 from app.repositories.scope import CrossClinicWriteError, bind_clinic, get_or_404
 from app.services.auth import create_session
 from tests.conftest import with_csrf
-from tests.factories import make_clinic, make_employee, make_user, sign_in
+from tests.factories import add_schedule, make_clinic, make_employee, make_user, sign_in
 
 pytestmark = pytest.mark.usefixtures("db")
 
@@ -118,7 +128,8 @@ async def test_unscoped_lookup_of_clinic_data_is_refused(db, two_clinics):
 
 @dataclass
 class World:
-    """Clinic A (the visitor's) and clinic B (the target), with one account of each role."""
+    """Clinic A (the visitor's) and clinic B (the target), with one account of each role
+    and one row of every kind of clinic data."""
 
     db: AsyncSession
     admin_a: User
@@ -127,6 +138,11 @@ class World:
     employee_b: User
     clinic_b_id: uuid.UUID
     session_b_id: uuid.UUID  # a session of a user of clinic B
+    record_a: uuid.UUID  # employee record of clinic A (valid for the visitor admin)
+    record_b: uuid.UUID
+    position_b: uuid.UUID
+    schedule_b: uuid.UUID
+    bucket_b: uuid.UUID
 
 
 @pytest.fixture
@@ -135,30 +151,68 @@ async def world(db: AsyncSession) -> World:
     b = await make_clinic(db, "Cabinet B")
     admin_a = await make_user(db, role=Role.ADMIN, clinic=a)
     admin_b = await make_user(db, role=Role.ADMIN, clinic=b)
-    employee_a = (await make_employee(db, a)).user_id
-    employee_b = (await make_employee(db, b)).user_id
+    record_a = await make_employee(db, a)
+    record_b = await make_employee(db, b)
+    later_b = await add_schedule(db, record_b, date(2026, 6, 1))
+    bucket_b = BalanceBucket(
+        clinic_id=b.id,
+        employee_id=record_b.id,
+        kind=BucketKind.CARRYOVER,
+        year=2025,
+        hours=Decimal(16),
+        valid_from=date(2026, 1, 1),
+        expires_on=date(2026, 3, 31),
+    )
+    db.add(bucket_b)
     session_b = await create_session(db, admin_b, get_settings())
     await db.commit()
     return World(
         db=db,
         admin_a=admin_a,
-        employee_a=await db.get(User, employee_a),  # type: ignore[arg-type]
+        employee_a=await db.get(User, record_a.user_id),  # type: ignore[arg-type]
         admin_b=admin_b,
-        employee_b=await db.get(User, employee_b),  # type: ignore[arg-type]
+        employee_b=await db.get(User, record_b.user_id),  # type: ignore[arg-type]
         clinic_b_id=b.id,
         session_b_id=session_b.row.id,
+        record_a=record_a.id,
+        record_b=record_b.id,
+        position_b=record_b.position_id,
+        schedule_b=later_b.id,
+        bucket_b=bucket_b.id,
     )
 
 
-# (method, path template) -> function giving the path parameters pointing at clinic B.
-ParamsFor = Callable[[World], dict[str, object]]
+# (method, path template) -> path parameters pointing at clinic B. Nested routes are also
+# tried with the visitor's own employee and a child row of clinic B.
+ParamsFor = Callable[[World], list[dict[str, object]]]
 ROUTE_CASES: dict[tuple[str, str], ParamsFor] = {
-    ("POST", "/compte/sessions/{session_id}/fermer"): lambda w: {"session_id": w.session_b_id},
-    ("GET", "/admin/cabinets/{clinic_id}"): lambda w: {"clinic_id": w.clinic_b_id},
-    ("POST", "/admin/cabinets/{clinic_id}/suspendre"): lambda w: {"clinic_id": w.clinic_b_id},
-    ("POST", "/admin/cabinets/{clinic_id}/reactiver"): lambda w: {"clinic_id": w.clinic_b_id},
-    ("POST", "/admin/cabinets/{clinic_id}/administrateur"): lambda w: {"clinic_id": w.clinic_b_id},
-    ("POST", "/admin/cabinets/{clinic_id}/invitation"): lambda w: {"clinic_id": w.clinic_b_id},
+    ("POST", "/compte/sessions/{session_id}/fermer"): lambda w: [{"session_id": w.session_b_id}],
+    ("GET", "/admin/cabinets/{clinic_id}"): lambda w: [{"clinic_id": w.clinic_b_id}],
+    ("POST", "/admin/cabinets/{clinic_id}/suspendre"): lambda w: [{"clinic_id": w.clinic_b_id}],
+    ("POST", "/admin/cabinets/{clinic_id}/reactiver"): lambda w: [{"clinic_id": w.clinic_b_id}],
+    ("POST", "/admin/cabinets/{clinic_id}/administrateur"): lambda w: [
+        {"clinic_id": w.clinic_b_id}
+    ],
+    ("POST", "/admin/cabinets/{clinic_id}/invitation"): lambda w: [{"clinic_id": w.clinic_b_id}],
+    ("POST", "/postes/{position_id}"): lambda w: [{"position_id": w.position_b}],
+    ("POST", "/postes/{position_id}/supprimer"): lambda w: [{"position_id": w.position_b}],
+    ("GET", "/employes/{employee_id}"): lambda w: [{"employee_id": w.record_b}],
+    ("POST", "/employes/{employee_id}"): lambda w: [{"employee_id": w.record_b}],
+    ("POST", "/employes/{employee_id}/invitation"): lambda w: [{"employee_id": w.record_b}],
+    ("POST", "/employes/{employee_id}/horaires"): lambda w: [{"employee_id": w.record_b}],
+    ("POST", "/employes/{employee_id}/horaires/{schedule_id}"): lambda w: [
+        {"employee_id": w.record_b, "schedule_id": w.schedule_b},
+        {"employee_id": w.record_a, "schedule_id": w.schedule_b},
+    ],
+    ("POST", "/employes/{employee_id}/horaires/{schedule_id}/supprimer"): lambda w: [
+        {"employee_id": w.record_b, "schedule_id": w.schedule_b},
+        {"employee_id": w.record_a, "schedule_id": w.schedule_b},
+    ],
+    ("POST", "/employes/{employee_id}/soldes"): lambda w: [{"employee_id": w.record_b}],
+    ("POST", "/employes/{employee_id}/soldes/{bucket_id}/supprimer"): lambda w: [
+        {"employee_id": w.record_b, "bucket_id": w.bucket_b},
+        {"employee_id": w.record_a, "bucket_id": w.bucket_b},
+    ],
 }
 # Routes whose path parameter is not an identifier of clinic data (tested elsewhere).
 NOT_IDENTIFIERS = {
@@ -167,8 +221,19 @@ NOT_IDENTIFIERS = {
     ("GET", "/reinitialisation/{token}"),
     ("POST", "/reinitialisation/{token}"),
 }
-# Form fields sent with POST requests so that validation never answers before the lookup.
-FORM_FIELDS = {"full_name": "Personne Fictive", "email": "fictive@example.test"}
+# Valid form fields, so that a route answering anything but 404 would act.
+FORM_FIELDS = {
+    "full_name": "Personne Fictive",
+    "email": "fictive@example.test",
+    "name": "Poste Intrus",
+    "min_present": "1",
+    "hire_date": "2026-01-01",
+    "valid_from": "2026-09-01",
+    "kind": "carryover",
+    "hours": "8",
+    "expires_on": "2026-12-31",
+    **{f"hours_{d}": "4" for d in range(5)},
+}
 
 
 def _routes_with_params(app) -> set[tuple[str, str]]:  # type: ignore[no-untyped-def]
@@ -194,20 +259,23 @@ def test_every_route_with_an_identifier_has_an_isolation_case(app):
 async def test_identifiers_of_another_clinic_answer_404(client, world, visitor, case):
     method, template = case
     await sign_in(client, world.db, getattr(world, visitor))
-    path = template.format(**ROUTE_CASES[case](world))
-    if method == "GET":
-        response = await client.get(path)
-    else:
-        response = await client.request(method, path, data=with_csrf(FORM_FIELDS))
-    assert response.status_code == 404, f"{method} {path} -> {response.status_code}"
+    for params in ROUTE_CASES[case](world):
+        path = template.format(**params)
+        if method == "GET":
+            response = await client.get(path)
+        else:
+            response = await client.request(method, path, data=with_csrf(FORM_FIELDS))
+        assert response.status_code == 404, f"{method} {path} -> {response.status_code}"
 
 
 async def test_requests_of_another_clinic_change_nothing(client, world):
     """After the 404s, clinic B and its session are untouched."""
     await sign_in(client, world.db, world.admin_a)
-    for case, params in ROUTE_CASES.items():
+    for case, params_for in ROUTE_CASES.items():
         if case[0] == "POST":
-            await client.post(case[1].format(**params(world)), data=with_csrf(FORM_FIELDS))
+            for params in params_for(world):
+                path = case[1].format(**params)
+                await client.post(path, data=with_csrf(FORM_FIELDS))
     async with get_sessionmaker()() as raw:
         clinic_b = await raw.get(Clinic, world.clinic_b_id)
         assert clinic_b is not None and clinic_b.suspended_at is None
@@ -218,6 +286,14 @@ async def test_requests_of_another_clinic_change_nothing(client, world):
             )
         )
         assert admins_b == 1
+        position_b = await raw.get(Position, world.position_b)
+        assert position_b is not None and position_b.name != "Poste Intrus"
+        assert await raw.get(BalanceBucket, world.bucket_b) is not None
+        record_b = await raw.get(Employee, world.record_b)
+        assert record_b is not None
+        assert {s.id for s in record_b.schedules} >= {world.schedule_b}
+        assert all(d.hours == 8 for s in record_b.schedules for d in s.days if d.weekday < 5)
+        assert len(record_b.schedules) == 2
 
 
 async def test_session_of_another_user_of_the_same_clinic_is_404(client, world):

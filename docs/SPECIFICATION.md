@@ -452,6 +452,15 @@ el README:
   visible para el superadmin, que puede reenviarla.
 - Las CGU se piden a administradores y empleados, no al superadmin.
 - Las páginas de otro rol responden 404, igual que los datos de otro consultorio.
+- Horarios: la primera versión empieza en la fecha de contratación. Una versión solo se puede
+  corregir o borrar mientras ninguna ausencia pendiente o aprobada caiga en su periodo y ningún
+  año cerrado la cubra (errores de alta); después solo se añaden versiones nuevas.
+- Saldos iniciales: utilizables desde la fecha de arranque (o de contratación). El traspaso
+  corresponde al año anterior al arranque; las vacaciones ya tomadas se restan del derecho del
+  año de arranque y solo se admiten si el arranque no es el 1 de enero. La fecha de arranque no
+  se puede cambiar mientras existan saldos iniciales.
+- Los parámetros del consultorio (días por defecto, método de festivos) se aplican a todos los
+  años no cerrados; los cerrados conservan su instantánea.
 - «Última actividad» del panel de Arrakis: la última página vista por cualquier cuenta del
   consultorio. «Número de empleados»: fichas no archivadas.
 

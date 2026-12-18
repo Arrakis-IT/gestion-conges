@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 09:21+0000\n"
+"POT-Creation-Date: 2026-12-18 10:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,6 +25,42 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
+msgid "%(field)s: a date is required."
+msgstr ""
+
+#, python-format
+msgid "%(field)s: a value is required."
+msgstr ""
+
+#, python-format
+msgid "%(field)s: at most two decimals."
+msgstr ""
+
+#, python-format
+msgid "%(field)s: between %(min)s and %(max)s characters."
+msgstr ""
+
+#, python-format
+msgid "%(field)s: enter a number."
+msgstr ""
+
+#, python-format
+msgid "%(field)s: invalid date."
+msgstr ""
+
+#, python-format
+msgid "%(field)s: invalid presence."
+msgstr ""
+
+#, python-format
+msgid "%(field)s: must be at least %(min)s."
+msgstr ""
+
+#, python-format
+msgid "%(field)s: must be between %(min)s and %(max)s."
+msgstr ""
+
+#, python-format
 msgid "%(hours)s (%(days)s)"
 msgstr ""
 
@@ -38,13 +74,52 @@ msgid_plural "%(num)s unused recovery codes."
 msgstr[0] ""
 msgstr[1] ""
 
+msgid ""
+"A contract change adds a new schedule from its date; earlier schedules "
+"stay as they were. A schedule can only be corrected while no absence or "
+"closed year depends on it."
+msgstr ""
+
 #, python-format
 msgid ""
 "A new password was requested for your account on %(app)s. To choose it, "
 "open this link:"
 msgstr ""
 
+msgid "A new schedule must start after the hire date."
+msgstr ""
+
+msgid "A position with this name already exists."
+msgstr ""
+
+msgid "A schedule already starts on this date."
+msgstr ""
+
+msgid ""
+"Absences or a closed year already depend on the hire date: it cannot "
+"change."
+msgstr ""
+
+msgid "Absences or a closed year already depend on the schedule from this date."
+msgstr ""
+
+msgid "Absences or a closed year already depend on this schedule."
+msgstr ""
+
+msgid ""
+"Absences or a closed year already depend on this schedule: add a new "
+"schedule from the date of the change instead."
+msgstr ""
+
+msgid ""
+"Absences or a closed year depend on this schedule: it can no longer be "
+"corrected."
+msgstr ""
+
 msgid "Access denied."
+msgstr ""
+
+msgid "Account"
 msgstr ""
 
 msgid "Actions"
@@ -53,10 +128,25 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
+msgid "Add"
+msgstr ""
+
+msgid "Add the balance"
+msgstr ""
+
+msgid "Add the schedule"
+msgstr ""
+
+msgid "Adjustment"
+msgstr ""
+
 msgid "Administrator"
 msgstr ""
 
 msgid "Administrator replaced. The invitation has been sent."
+msgstr ""
+
+msgid "Afternoon only"
 msgstr ""
 
 msgid "All Saints' Day"
@@ -72,6 +162,13 @@ msgid ""
 msgstr ""
 
 msgid "An unexpected error occurred. Please try again."
+msgstr ""
+
+#, python-format
+msgid "Annual entitlement %(year)s"
+msgstr ""
+
+msgid "Anonymous notice: “there is already an absence at your position”"
 msgstr ""
 
 msgid "Approved"
@@ -92,9 +189,15 @@ msgstr ""
 msgid "Assumption Day"
 msgstr ""
 
+msgid "At 40 hours a week or more there is never a cap."
+msgstr ""
+
 msgid ""
 "At least 12 characters. A sentence of several words is easy to remember "
 "and hard to guess."
+msgstr ""
+
+msgid "Available today"
 msgstr ""
 
 msgid "Back to login"
@@ -103,7 +206,21 @@ msgstr ""
 msgid "Back to the home page"
 msgstr ""
 
+msgid "Balance"
+msgstr ""
+
+#, python-format
+msgid "Balance on %(date)s"
+msgstr ""
+
 msgid "Cancelled"
+msgstr ""
+
+#, python-format
+msgid "Carryover from %(year)s"
+msgstr ""
+
+msgid "Carryover from the previous year"
 msgstr ""
 
 msgid "Change my password"
@@ -118,7 +235,13 @@ msgstr ""
 msgid "Choose a new password"
 msgstr ""
 
+msgid "Choose a position."
+msgstr ""
+
 msgid "Choose my password"
+msgstr ""
+
+msgid "Choose the kind of balance."
 msgstr ""
 
 msgid "Choose your password"
@@ -134,6 +257,9 @@ msgid "Clinic created. The invitation has been sent."
 msgstr ""
 
 msgid "Clinic reactivated."
+msgstr ""
+
+msgid "Clinic settings"
 msgstr ""
 
 msgid "Clinic suspended."
@@ -154,6 +280,16 @@ msgstr ""
 msgid "Code of the authenticator app"
 msgstr ""
 
+msgid "Compensatory hours (start balance)"
+msgstr ""
+
+#, python-format
+msgid "Compensatory: %(holiday)s"
+msgstr ""
+
+msgid "Confirm the deletion"
+msgstr ""
+
 msgid "Confirm the password"
 msgstr ""
 
@@ -163,13 +299,36 @@ msgstr ""
 msgid "Continue"
 msgstr ""
 
+msgid "Correct this schedule"
+msgstr ""
+
+msgid "Create a position first."
+msgstr ""
+
 msgid "Create the clinic"
+msgstr ""
+
+msgid "Create the employee"
 msgstr ""
 
 msgid "Current password"
 msgstr ""
 
 msgid "Data protection"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid ""
+"Default for every employee; can be changed per employee. Applies to the "
+"years not closed yet."
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete this schedule"
 msgstr ""
 
 msgid "Device"
@@ -184,10 +343,19 @@ msgstr ""
 msgid "Email of the administrator"
 msgstr ""
 
+msgid "Employee created. The invitation has been sent."
+msgstr ""
+
+msgid "Employee saved."
+msgstr ""
+
 msgid "Employees"
 msgstr ""
 
 msgid "Enable"
+msgstr ""
+
+msgid "Enter a valid email address."
 msgstr ""
 
 msgid ""
@@ -198,6 +366,13 @@ msgstr ""
 msgid ""
 "Enter the email address of your account: if it exists, you will receive a"
 " link to choose a new password."
+msgstr ""
+
+msgid "Enter the expiry date."
+msgstr ""
+
+#, python-format
+msgid "Entitlement %(year)s: %(days)s days a year, %(hours)s."
 msgstr ""
 
 #, python-format
@@ -213,7 +388,21 @@ msgstr ""
 msgid "Expires"
 msgstr ""
 
+msgid "Expiry date"
+msgstr ""
+
 msgid "First year of work"
+msgstr ""
+
+msgid ""
+"For an employee who already worked here before using the application: "
+"usable from the start date (or the hire date)."
+msgstr ""
+
+msgid ""
+"For an employee who already worked here: compensatory hours are generated"
+" from this date, and the start balances (carryover, pending compensatory "
+"hours, vacation already taken) are entered on the employee's page."
 msgstr ""
 
 msgid "Forgot your password?"
@@ -223,6 +412,23 @@ msgid "Forgotten password"
 msgstr ""
 
 msgid "Fostering leave"
+msgstr ""
+
+msgid "Friday"
+msgstr ""
+
+#, python-format
+msgid "From %(start)s"
+msgstr ""
+
+#, python-format
+msgid "From %(start)s to %(end)s"
+msgstr ""
+
+msgid "Full day"
+msgstr ""
+
+msgid "Full name"
 msgstr ""
 
 msgid "Full name of the administrator"
@@ -242,7 +448,27 @@ msgstr ""
 msgid "Hello %(name)s,"
 msgstr ""
 
+msgid "Hire date"
+msgstr ""
+
+msgid "Holidays for part-time employees"
+msgstr ""
+
 msgid "Home"
+msgstr ""
+
+msgid "Hours"
+msgstr ""
+
+msgid "Hours / week"
+msgstr ""
+
+msgid ""
+"Hours with up to two decimals (7,5). Leave 0 for days off: their presence"
+" is ignored."
+msgstr ""
+
+msgid "Hours: must be more than 0."
 msgstr ""
 
 msgid "I accept the"
@@ -256,7 +482,16 @@ msgid ""
 "sent. The link is valid for one hour."
 msgstr ""
 
+msgid "In force from"
+msgstr ""
+
+msgid "In force from the hire date."
+msgstr ""
+
 msgid "Internal server error."
+msgstr ""
+
+msgid "Invalid choice."
 msgstr ""
 
 msgid "Invalid code."
@@ -274,6 +509,9 @@ msgstr ""
 msgid "Invitation pending"
 msgstr ""
 
+msgid "Kind"
+msgstr ""
+
 msgid "Labour Day"
 msgstr ""
 
@@ -281,6 +519,10 @@ msgid "Last activity"
 msgstr ""
 
 msgid "Leave"
+msgstr ""
+
+#, python-format
+msgid "Leave empty to use the clinic's default (%(days)s)."
 msgstr ""
 
 msgid "Leave management"
@@ -307,13 +549,31 @@ msgstr ""
 msgid "Method not allowed."
 msgstr ""
 
+msgid "Minimum present"
+msgstr ""
+
+msgid "Minimum present (optional)"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Morning only"
+msgstr ""
+
 msgid "My account"
 msgstr ""
 
 msgid "My leave"
 msgstr ""
 
+msgid "Name"
+msgstr ""
+
 msgid "Name of the clinic"
+msgstr ""
+
+msgid "Name of the position"
 msgstr ""
 
 msgid "National Day"
@@ -328,16 +588,40 @@ msgstr ""
 msgid "New clinic"
 msgstr ""
 
+msgid "New employee"
+msgstr ""
+
 msgid "New password"
+msgstr ""
+
+msgid "New position"
+msgstr ""
+
+msgid "New schedule (contract change)"
+msgstr ""
+
+msgid "No balance."
 msgstr ""
 
 msgid "No clinic yet."
 msgstr ""
 
+msgid "No employee yet."
+msgstr ""
+
 msgid "No legal reason"
 msgstr ""
 
+msgid "No position yet: add one before creating employees."
+msgstr ""
+
+msgid "No start balance."
+msgstr ""
+
 msgid "Nobody of the clinic can log in while it is suspended. Data is kept."
+msgstr ""
+
+msgid "Nothing"
 msgstr ""
 
 msgid "Open sessions"
@@ -361,15 +645,39 @@ msgstr ""
 msgid "Pending"
 msgstr ""
 
+msgid "Pending compensatory hours"
+msgstr ""
+
 msgid ""
 "Pending requests, sick leaves to confirm, expiring balances and closures "
 "will appear here."
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Position added."
+msgstr ""
+
+msgid "Position deleted."
+msgstr ""
+
+msgid "Position saved."
+msgstr ""
+
+msgid "Positions"
+msgstr ""
+
+msgid "Presence"
 msgstr ""
 
 msgid "QR code to scan with the authenticator app"
 msgstr ""
 
 msgid "Reactivate the clinic"
+msgstr ""
+
+msgid "Record"
 msgstr ""
 
 #, python-format
@@ -390,13 +698,45 @@ msgstr ""
 msgid "Replace the administrator"
 msgstr ""
 
+msgid ""
+"Required for a carryover and for compensatory hours; not used for "
+"vacation already taken."
+msgstr ""
+
 msgid "Resend the invitation"
 msgstr ""
 
 msgid "Reset your password"
 msgstr ""
 
+msgid "Retention period"
+msgstr ""
+
+msgid "Retention period (years after the end of contract)"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
 msgid "Save my password"
+msgstr ""
+
+msgid "Save the correction"
+msgstr ""
+
+msgid "Schedule added."
+msgstr ""
+
+msgid "Schedule corrected."
+msgstr ""
+
+msgid "Schedule deleted."
+msgstr ""
+
+msgid "Schedules"
 msgstr ""
 
 msgid "Send the link"
@@ -411,6 +751,9 @@ msgstr ""
 msgid "Set up two-step verification"
 msgstr ""
 
+msgid "Settings saved."
+msgstr ""
+
 msgid "Sickness or accident"
 msgstr ""
 
@@ -423,7 +766,31 @@ msgstr ""
 msgid "St Stephen's Day"
 msgstr ""
 
+msgid "Start balance added."
+msgstr ""
+
+msgid "Start balance deleted."
+msgstr ""
+
+msgid "Start balances"
+msgstr ""
+
+msgid "Start balances depend on the start date: delete them before changing it."
+msgstr ""
+
+msgid "Start date"
+msgstr ""
+
+msgid "Start date in the application (optional)"
+msgstr ""
+
 msgid "Status"
+msgstr ""
+
+msgid "Still to come this year"
+msgstr ""
+
+msgid "Sunday"
 msgstr ""
 
 msgid "Suspend the clinic"
@@ -433,6 +800,13 @@ msgid "Suspended"
 msgstr ""
 
 msgid "Suspension"
+msgstr ""
+
+#, python-format
+msgid "Taken before the start date: %(hours)s."
+msgstr ""
+
+msgid "Team calendar: names and dates, never the type"
 msgstr ""
 
 msgid "Terms of use"
@@ -455,12 +829,32 @@ msgstr ""
 msgid "The current password is incorrect."
 msgstr ""
 
+msgid "The employee receives an email to choose their password."
+msgstr ""
+
+msgid "The expiry date cannot be before the start date."
+msgstr ""
+
+msgid "The first schedule cannot be deleted."
+msgstr ""
+
+msgid "The hire date must be before every later schedule."
+msgstr ""
+
+msgid "The invitation email could not be sent."
+msgstr ""
+
 msgid ""
 "The invitation email could not be sent. Try again with “Resend the "
 "invitation”."
 msgstr ""
 
 msgid "The invitation has been sent again."
+msgstr ""
+
+msgid ""
+"The minimum present is optional: below it, the approval traffic light "
+"turns red."
 msgstr ""
 
 #, python-format
@@ -480,6 +874,12 @@ msgstr ""
 msgid "The request failed. Try again or reload the page."
 msgstr ""
 
+msgid "The schedule must have at least one worked day."
+msgstr ""
+
+msgid "The start date cannot be before the hire date."
+msgstr ""
+
 msgid ""
 "The terms of use have changed. Please read and accept them to continue "
 "using the application."
@@ -492,6 +892,9 @@ msgid "This administrator has already activated their account."
 msgstr ""
 
 msgid "This email address is already used by an account."
+msgstr ""
+
+msgid "This employee has already activated their account."
 msgstr ""
 
 msgid "This link has expired or has already been used."
@@ -509,7 +912,21 @@ msgid ""
 "did not ask for it, ignore this email: your password does not change."
 msgstr ""
 
+msgid "This position is held by employees: move them first."
+msgstr ""
+
+msgid "Thursday"
+msgstr ""
+
+msgid ""
+"To start: check the clinic settings, create the positions, then the "
+"employees."
+msgstr ""
+
 msgid "Too many attempts. Please wait before trying again."
+msgstr ""
+
+msgid "Tuesday"
 msgstr ""
 
 msgid "Two-step verification"
@@ -521,7 +938,24 @@ msgid ""
 "1Password), then enter the code it shows."
 msgstr ""
 
+msgid "Usable from"
+msgstr ""
+
 msgid "Vacation"
+msgstr ""
+
+msgid "Vacation days per year"
+msgstr ""
+
+msgid "Vacation requests are not deducted yet."
+msgstr ""
+
+msgid "Vacation taken before the start date"
+msgstr ""
+
+msgid ""
+"Vacation taken before the start only applies with a start date after 1 "
+"January."
 msgstr ""
 
 msgid "Vacations and absences of the practice's staff."
@@ -534,7 +968,22 @@ msgstr ""
 msgid "Version %(version)s"
 msgstr ""
 
+msgid "Wednesday"
+msgstr ""
+
+msgid "Weekly schedule"
+msgstr ""
+
+msgid "What colleagues see"
+msgstr ""
+
 msgid "Whit Monday"
+msgstr ""
+
+msgid "With cap (ITM method)"
+msgstr ""
+
+msgid "Without cap (more favourable)"
 msgstr ""
 
 msgid ""
@@ -550,7 +999,7 @@ msgstr ""
 msgid "Your account on %(app)s"
 msgstr ""
 
-msgid "Your balance and your requests will appear here."
+msgid "Your employee record is not set up yet."
 msgstr ""
 
 msgid "Your other sessions will be closed."
@@ -565,12 +1014,24 @@ msgstr ""
 msgid "and have read the"
 msgstr ""
 
+msgid "compensatory hours of the coming holidays"
+msgstr ""
+
 msgid "data protection information"
+msgstr ""
+
+msgid "e.g. Medical secretary"
 msgstr ""
 
 msgid "terms of use"
 msgstr ""
 
 msgid "this session"
+msgstr ""
+
+msgid "upcoming"
+msgstr ""
+
+msgid "week"
 msgstr ""
 

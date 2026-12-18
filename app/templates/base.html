@@ -36,6 +36,11 @@
             <a href="/admin" class="{{ 'active' if request.url.path.startswith('/admin') }}">{{ _("Clinics") }}</a>
           {% else %}
             <a href="/" class="{{ 'active' if request.url.path == '/' }}">{{ _("Home") }}</a>
+            {% if auth.user.is_admin %}
+            <a href="/employes" class="{{ 'active' if request.url.path.startswith('/employes') }}">{{ _("Employees") }}</a>
+            <a href="/postes" class="{{ 'active' if request.url.path.startswith('/postes') }}">{{ _("Positions") }}</a>
+            <a href="/cabinet" class="{{ 'active' if request.url.path == '/cabinet' }}">{{ _("Clinic") }}</a>
+            {% endif %}
           {% endif %}
           <a href="/compte" class="{{ 'active' if request.url.path.startswith('/compte') }}">{{ _("My account") }}</a>
         {% endif %}

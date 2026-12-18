@@ -26,7 +26,7 @@ from app.middleware.csrf import CSRFCookieMiddleware, verify_csrf
 from app.middleware.rate_limit import limiter
 from app.middleware.security_headers import SecurityHeadersMiddleware
 from app.observability import app_version, init_sentry
-from app.routers import account, admin, auth, health, legal, pages, pwa
+from app.routers import account, admin, auth, clinic, employees, health, legal, pages, pwa
 from app.templating import APP_NAME, render
 from app.utils.logging import configure_logging
 
@@ -131,6 +131,8 @@ def create_app() -> FastAPI:
     app.include_router(auth.router)
     app.include_router(account.router)
     app.include_router(admin.router)
+    app.include_router(clinic.router)
+    app.include_router(employees.router)
     app.include_router(legal.router)
     app.include_router(pages.router)
     return app

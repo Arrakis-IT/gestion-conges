@@ -1,0 +1,25 @@
+{# Weekly schedule fields: hours and presence for each weekday (Monday first).
+   `vals`: 7 pairs (hours as text, presence value or none). #}
+{% macro week_fields(idp, vals) %}
+<table class="table week-table">
+  <thead><tr><th>{{ _("Day") }}</th><th>{{ _("Hours") }}</th><th>{{ _("Presence") }}</th></tr></thead>
+  <tbody>
+  {% for label in weekdays %}
+    {% set i = loop.index0 %}
+    <tr>
+      <th scope="row"><label for="{{ idp }}-hours-{{ i }}">{{ label | tr }}</label></th>
+      <td><input type="text" inputmode="decimal" id="{{ idp }}-hours-{{ i }}" name="hours_{{ i }}" value="{{ vals[i][0] }}" maxlength="6" size="6"></td>
+      <td>
+        <select name="presence_{{ i }}" aria-label="{{ _('Presence') }} — {{ label | tr }}">
+          {% for value, plabel in presences.items() %}
+            <option value="{{ value.value }}" {{ 'selected' if vals[i][1] == value.value }}>{{ plabel | tr }}</option>
+          {% endfor %}
+        </select>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="muted small">{{ _("Hours with up to two decimals (7,5). Leave 0 for days off: their presence is ignored.") }}</p>
+{% endmacro %}
+

@@ -25,6 +25,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Clinic administration: settings (name, default vacation days, holiday method for part-time
+  staff, what colleagues see, retention period), positions with an optional minimum present.
+- Employees: creation with invitation, record edition, versioned weekly schedules (hours and
+  presence per day, informative work ratio), corrections allowed only while nothing depends
+  on a version.
+- Start balances (carryover, pending compensatory hours, vacation taken before the start)
+  and the balance by bucket, computed by the engine, for the administrator and the employee.
 - Access: login with account lock and per-IP limits, Turnstile, server-side sessions with a
   lifetime per role, "close all sessions", password change closing the other sessions,
   invitation and password reset links (hash only, single use, consumed by the form's POST).

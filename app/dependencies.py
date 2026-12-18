@@ -52,11 +52,16 @@ class AuthContext:
     clinic: Clinic | None
 
     @property
-    def clinic_id(self) -> uuid.UUID:
+    def own_clinic(self) -> Clinic:
         """Clinic of a clinic user (guards guarantee it is set)."""
         if self.clinic is None:  # pragma: no cover - excluded by the guards
             raise HTTPException(status.HTTP_404_NOT_FOUND)
-        return self.clinic.id
+        return self.clinic
+
+    @property
+    def clinic_id(self) -> uuid.UUID:
+        """Id of the clinic of a clinic user."""
+        return self.own_clinic.id
 
 
 async def get_auth(request: Request, db: DbSession, settings: AppSettings) -> AuthContext | None:

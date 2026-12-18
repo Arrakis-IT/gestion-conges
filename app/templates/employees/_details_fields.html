@@ -1,0 +1,30 @@
+{# Identity and contract fields (creation and edition). `f`: values to show. #}
+<div>
+  <label for="full_name">{{ _("Full name") }}</label>
+  <input type="text" id="full_name" name="full_name" value="{{ f.full_name or '' }}" minlength="2" maxlength="200" autocomplete="off" required>
+</div>
+<div>
+  <label for="email">{{ _("Email address") }}</label>
+  <input type="email" id="email" name="email" value="{{ f.email or '' }}" maxlength="254" autocomplete="off" required>
+</div>
+<div>
+  <label for="position_id">{{ _("Position") }}</label>
+  <select id="position_id" name="position_id" required>
+    <option value="">—</option>
+    {% for p in positions %}<option value="{{ p.id }}" {{ 'selected' if f.position_id == p.id|string }}>{{ p.name }}</option>{% endfor %}
+  </select>
+</div>
+<div>
+  <label for="hire_date">{{ _("Hire date") }}</label>
+  <input type="date" id="hire_date" name="hire_date" value="{{ f.hire_date or '' }}" required>
+</div>
+<div>
+  <label for="annual_days">{{ _("Vacation days per year") }}</label>
+  <input type="text" inputmode="decimal" id="annual_days" name="annual_days" value="{{ f.annual_days or '' }}" placeholder="{{ default_days | number }}">
+  <p class="muted small">{{ _("Leave empty to use the clinic's default (%(days)s).", days=default_days | number) }}</p>
+</div>
+<div>
+  <label for="start_date">{{ _("Start date in the application (optional)") }}</label>
+  <input type="date" id="start_date" name="start_date" value="{{ f.start_date or '' }}">
+  <p class="muted small">{{ _("For an employee who already worked here: compensatory hours are generated from this date, and the start balances (carryover, pending compensatory hours, vacation already taken) are entered on the employee's page.") }}</p>
+</div>

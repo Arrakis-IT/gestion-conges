@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% from "partials/_week.html" import week_fields with context %}
+{% block title %}{{ user.full_name }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <p class="small"><a href="/employes">← {{ _("Employees") }}</a></p>
+  <h1>{{ user.full_name }}</h1>
+  {% if user.password_hash is none %}
+  <div class="row">
+    <span class="badge">{{ _("Invitation pending") }}</span>
+    <form method="post" action="/employes/{{ employee.id }}/invitation" class="inline">
+      {{ csrf_input(request) }}
+      <button type="submit">{{ _("Resend the invitation") }}</button>
+    </form>
+  </div>
+  {% endif %}
+  <h2>{{ _("Balance on %(date)s", date=today | date) }}</h2>
+  {% include "partials/_balance.html" %}
+  <p class="muted small">{{ _("Vacation requests are not deducted yet.") }}</p>
+</section>
+
+<section class="panel narrow">
+  <h2>{{ _("Record") }}</h2>
+  {% if errors.details %}<div class="alert alert-error" role="alert">{{ errors.details }}</div>{% endif %}
+  <form method="post" action="/employes/{{ employee.id }}" class="stack">
+    {{ csrf_input(request) }}
+    {% if errors.details %}{% set f = form %}{% else %}
+    {% set f = {"full_name": user.full_name, "email": user.email, "position_id": employee.position_id|string,
+                "hire_date": employee.hire_date.isoformat(), "annual_days": (employee.annual_days | number) if employee.annual_days is not none else "",
+                "start_date": employee.start_date.isoformat() if employee.start_date else ""} %}
+    {% endif %}
+    {% include "employees/_details_fields.html" %}
+    <button type="submit" class="primary">{{ _("Save") }}</button>
+  </form>
+</section>
+
+<section class="panel" id="horaires">
+  <h2>{{ _("Schedules") }}</h2>
+  <p class="muted small">{{ _("A contract change adds a new schedule from its date; earlier schedules stay as they were. A schedule can only be corrected while no absence or closed year depends on it.") }}</p>
+  {% for v in versions | reverse %}
+    {% set key = "schedule_" ~ v.row.id %}
+    <article class="schedule-version">
+      <h3>
+        {% if v.end %}{{ _("From %(start)s to %(end)s", start=v.row.valid_from | date, end=v.end | date) }}
+        {% else %}{{ _("From %(start)s", start=v.row.valid_from | date) }}{% endif %}
+        — {{ v.week.weekly_hours | hours }} / {{ _("week") }} ({{ (v.week.work_ratio * 100) | number(0) }} %)
+      </h3>
+      {% if errors[key] %}<div class="alert alert-error" role="alert">{{ errors[key] }}</div>{% endif %}
+      <table class="table">
+        <thead><tr>{% for label in weekdays %}<th>{{ label | tr }}</th>{% endfor %}</tr></thead>
+        <tbody><tr>
+          {% for day in v.week.days %}
+          <td>{% if day.worked %}{{ day.hours | hours }}{% if day.presence.value != "full" %}<br><span class="small muted">{{ presences[day.presence] | tr }}</span>{% endif %}{% else %}—{% endif %}</td>
+          {% endfor %}
+        </tr></tbody>
+      </table>
+      {% if v.locked %}
+        <p class="muted small">{{ _("Absences or a closed year depend on this schedule: it can no longer be corrected.") }}</p>
+      {% else %}
+        <details>
+          <summary>{{ _("Correct this schedule") }}</summary>
+          <form method="post" action="/employes/{{ employee.id }}/horaires/{{ v.row.id }}" class="stack">
+            {{ csrf_input(request) }}
+            {{ week_fields("v" ~ loop.index, v.vals) }}
+            <button type="submit">{{ _("Save the correction") }}</button>
+          </form>
+        </details>
+        {% if v.row.valid_from > employee.hire_date %}
+        <details class="confirm">
+          <summary>{{ _("Delete this schedule") }}</summary>
+          <form method="post" action="/employes/{{ employee.id }}/horaires/{{ v.row.id }}/supprimer">
+            {{ csrf_input(request) }}
+            <button type="submit" class="danger">{{ _("Confirm the deletion") }}</button>
+          </form>
+        </details>
+        {% endif %}
+      {% endif %}
+    </article>
+  {% endfor %}
+
+  <h3>{{ _("New schedule (contract change)") }}</h3>
+  {% if errors.schedule_new %}<div class="alert alert-error" role="alert">{{ errors.schedule_new }}</div>{% endif %}
+  <form method="post" action="/employes/{{ employee.id }}/horaires" class="stack">
+    {{ csrf_input(request) }}
+    <div>
+      <label for="valid_from">{{ _("In force from") }}</label>
+      <input type="date" id="valid_from" name="valid_from" value="{{ form.valid_from if errors.schedule_new else '' }}" required>
+    </div>
+    {{ week_fields("new", new_vals) }}
+    <button type="submit">{{ _("Add the schedule") }}</button>
+  </form>
+</section>
+
+<section class="panel narrow" id="soldes">
+  <h2>{{ _("Start balances") }}</h2>
+  <p class="muted small">{{ _("For an employee who already worked here before using the application: usable from the start date (or the hire date).") }}</p>
+  {% if errors.balance %}<div class="alert alert-error" role="alert">{{ errors.balance }}</div>{% endif %}
+  <table class="table">
+    <thead><tr><th>{{ _("Balance") }}</th><th class="num">{{ _("Hours") }}</th><th>{{ _("Expires") }}</th><th class="actions"><span class="visually-hidden">{{ _("Actions") }}</span></th></tr></thead>
+    <tbody>
+    {% for b in start_buckets %}
+      <tr>
+        <td>{{ bucket_kinds[b.kind] | tr }}</td>
+        <td class="num">{{ b.hours | hours }}</td>
+        <td>{{ b.expires_on | date if b.expires_on else "—" }}</td>
+        <td class="actions">
+          <form method="post" action="/employes/{{ employee.id }}/soldes/{{ b.id }}/supprimer" class="inline">
+            {{ csrf_input(request) }}
+            <button type="submit" class="danger">{{ _("Delete") }}</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">{{ _("No start balance.") }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <form method="post" action="/employes/{{ employee.id }}/soldes" class="stack">
+    {{ csrf_input(request) }}
+    <div>
+      <label for="kind">{{ _("Kind") }}</label>
+      <select id="kind" name="kind" required>
+        {% for kind, label in bucket_kinds.items() %}<option value="{{ kind.value }}" {{ 'selected' if form.kind == kind.value }}>{{ label | tr }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="hours">{{ _("Hours") }}</label>
+      <input type="text" inputmode="decimal" id="hours" name="hours" value="{{ form.hours if errors.balance else '' }}" required>
+    </div>
+    <div>
+      <label for="expires_on">{{ _("Expiry date") }}</label>
+      <input type="date" id="expires_on" name="expires_on" value="{{ form.expires_on if errors.balance else '' }}">
+      <p class="muted small">{{ _("Required for a carryover and for compensatory hours; not used for vacation already taken.") }}</p>
+    </div>
+    <button type="submit">{{ _("Add the balance") }}</button>
+  </form>
+</section>
+{% endblock %}

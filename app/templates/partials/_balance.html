@@ -1,0 +1,35 @@
+{# Balance summary (administrator and employee). `balance`: services.balances.BalanceSummary #}
+<div class="kpis">
+  <div class="kpi">
+    <div class="kpi-label">{{ _("Available today") }}</div>
+    <div class="kpi-value">{{ balance.available | hours_days }}</div>
+  </div>
+  {% if balance.upcoming %}
+  <div class="kpi">
+    <div class="kpi-label">{{ _("Still to come this year") }}</div>
+    <div class="kpi-value">{{ balance.upcoming | hours_days }}</div>
+    <div class="kpi-sub">{{ _("compensatory hours of the coming holidays") }}</div>
+  </div>
+  {% endif %}
+</div>
+<p class="small muted">
+  {{ _("Entitlement %(year)s: %(days)s days a year, %(hours)s.", year=balance.entitlement.year, days=balance.annual_days | number, hours=balance.entitlement.hours | hours_days) }}
+  {% if balance.taken_before_start %}{{ _("Taken before the start date: %(hours)s.", hours=balance.taken_before_start | hours) }}{% endif %}
+</p>
+<div class="table-scroll">
+<table class="table">
+  <thead><tr><th>{{ _("Balance") }}</th><th class="num">{{ _("Hours") }}</th><th>{{ _("Usable from") }}</th><th>{{ _("Expires") }}</th></tr></thead>
+  <tbody>
+  {% for line in balance.lines %}
+    <tr>
+      <td>{{ line.label }}{% if line.status(balance.on) == "upcoming" %} <span class="badge">{{ _("upcoming") }}</span>{% endif %}</td>
+      <td class="num">{{ line.remaining | hours }}</td>
+      <td>{{ line.valid_from | date }}</td>
+      <td>{{ line.expires_on | date if line.expires_on else "—" }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4" class="muted">{{ _("No balance.") }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>

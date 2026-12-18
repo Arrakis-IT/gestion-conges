@@ -47,6 +47,8 @@ def _install_i18n(env: jinja2.Environment) -> None:
     env.filters["number"] = i18n.format_number
     env.filters["date"] = i18n.format_date
     env.filters["datetime"] = i18n.format_datetime
+    # Translate a msgid held in a variable (labels of app/labels.py).
+    env.filters["tr"] = i18n.gettext
 
 
 templates = Jinja2Templates(directory=TEMPLATES_DIR)

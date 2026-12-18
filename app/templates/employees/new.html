@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "partials/_week.html" import week_fields with context %}
+{% block title %}{{ _("New employee") }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <p class="small"><a href="/employes">← {{ _("Employees") }}</a></p>
+  <h1>{{ _("New employee") }}</h1>
+  {% if not positions %}
+    <div class="alert alert-warn" role="alert">{{ _("Create a position first.") }} <a href="/postes">{{ _("Positions") }}</a></div>
+  {% endif %}
+  {% include "partials/_alert.html" %}
+  <form method="post" action="/employes" class="stack">
+    {{ csrf_input(request) }}
+    {% set f = form %}
+    {% include "employees/_details_fields.html" %}
+    <h2>{{ _("Weekly schedule") }}</h2>
+    <p class="muted small">{{ _("In force from the hire date.") }}</p>
+    {{ week_fields("new", vals) }}
+    <p class="muted small">{{ _("The employee receives an email to choose their password.") }}</p>
+    <button type="submit" class="primary">{{ _("Create the employee") }}</button>
+  </form>
+</section>
+{% endblock %}

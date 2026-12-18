@@ -661,3 +661,14 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+
+/* Leave management: dashboards, schedules. */
+a.kpi { display: block; color: inherit; text-decoration: none; }
+a.kpi:hover { border-color: var(--accent); }
+a.kpi .kpi-label, a.kpi .kpi-value { display: block; }
+fieldset { border: 1px solid var(--line); border-radius: 4px; padding: 12px; margin: 0; }
+legend { font-weight: 600; padding: 0 4px; }
+.schedule-version { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.schedule-version h3 { font-size: 16px; margin: 0 0 4px; }
+.week-table input { width: 6em; }
+.week-table th[scope="row"] label { margin: 0; text-transform: none; letter-spacing: normal; font-size: 14px; }

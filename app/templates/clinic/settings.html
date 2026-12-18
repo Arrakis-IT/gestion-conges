@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Clinic settings") }}{% endblock %}
+{% block content %}
+{% set c = auth.clinic %}
+<section class="panel narrow">
+  <h1>{{ _("Clinic settings") }}</h1>
+  {% include "partials/_alert.html" %}
+  <form method="post" action="/cabinet" class="stack">
+    {{ csrf_input(request) }}
+    <div>
+      <label for="name">{{ _("Name of the clinic") }}</label>
+      <input type="text" id="name" name="name" value="{{ form.name if form else c.name }}" minlength="2" maxlength="200" required>
+    </div>
+    <div>
+      <label for="default_annual_days">{{ _("Vacation days per year") }}</label>
+      <input type="text" inputmode="decimal" id="default_annual_days" name="default_annual_days" value="{{ form.default_annual_days if form else c.default_annual_days | number }}" required>
+      <p class="muted small">{{ _("Default for every employee; can be changed per employee. Applies to the years not closed yet.") }}</p>
+    </div>
+    <fieldset>
+      <legend>{{ _("Holidays for part-time employees") }}</legend>
+      {% for value, label in holiday_methods.items() %}
+      <div class="radio">
+        <input type="radio" id="hm-{{ value.value }}" name="holiday_method" value="{{ value.value }}" {{ 'checked' if (form.holiday_method if form else c.holiday_method.value) == value.value }}>
+        <label for="hm-{{ value.value }}" class="plain-label">{{ label | tr }}</label>
+      </div>
+      {% endfor %}
+      <p class="muted small">{{ _("At 40 hours a week or more there is never a cap.") }}</p>
+    </fieldset>
+    <fieldset>
+      <legend>{{ _("What colleagues see") }}</legend>
+      {% for value, label in visibilities.items() %}
+      <div class="radio">
+        <input type="radio" id="pv-{{ value.value }}" name="peer_visibility" value="{{ value.value }}" {{ 'checked' if (form.peer_visibility if form else c.peer_visibility.value) == value.value }}>
+        <label for="pv-{{ value.value }}" class="plain-label">{{ label | tr }}</label>
+      </div>
+      {% endfor %}
+    </fieldset>
+    <div>
+      <label for="retention_years">{{ _("Retention period (years after the end of contract)") }}</label>
+      <input type="number" id="retention_years" name="retention_years" min="1" max="30" value="{{ form.retention_years if form else c.retention_years }}" required>
+    </div>
+    <button type="submit" class="primary">{{ _("Save") }}</button>
+  </form>
+</section>
+{% endblock %}

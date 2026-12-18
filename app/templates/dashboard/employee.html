@@ -3,6 +3,10 @@
 {% block content %}
 <section class="panel narrow">
   <h1>{{ _("My leave") }}</h1>
-  <p class="muted">{{ _("Your balance and your requests will appear here.") }}</p>
+  {% if balance %}
+    {% include "partials/_balance.html" %}
+  {% else %}
+    <p class="muted">{{ _("Your employee record is not set up yet.") }}</p>
+  {% endif %}
 </section>
 {% endblock %}

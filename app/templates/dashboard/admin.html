@@ -3,6 +3,13 @@
 {% block content %}
 <section class="panel">
   <h1>{{ auth.clinic.name }}</h1>
+  <div class="kpis">
+    <a class="kpi" href="/employes"><span class="kpi-label">{{ _("Employees") }}</span><span class="kpi-value">{{ employee_count }}</span></a>
+    <a class="kpi" href="/postes"><span class="kpi-label">{{ _("Positions") }}</span><span class="kpi-value">{{ position_count }}</span></a>
+  </div>
+  {% if not position_count %}
+    <p>{{ _("To start: check the clinic settings, create the positions, then the employees.") }}</p>
+  {% endif %}
   <p class="muted">{{ _("Pending requests, sick leaves to confirm, expiring balances and closures will appear here.") }}</p>
 </section>
 {% endblock %}

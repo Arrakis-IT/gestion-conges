@@ -11,7 +11,7 @@ declarations, year-end carryover, reports and data retention.
 *Application web multi-cabinets de gestion des congés et absences du personnel des cabinets
 médicaux au Luxembourg.*
 
-> **Status:** under development (phase 3 of 8: access and Arrakis panel). The functional
+> **Status:** under development (phase 4 of 8: clinic and employees). The functional
 > specification is in [docs/SPECIFICATION.md](docs/SPECIFICATION.md).
 
 ## Stack
@@ -124,6 +124,18 @@ Not taken from the law nor from an explicit request; kept easy to change
 - **CGU:** asked of clinic users (administrators and employees), not of the superadmin, who
   operates the service. The current version is `TERMS_VERSION` in `app/services/terms.py`.
 - **Pages of another role** answer 404, like rows of another clinic.
+- **Schedules:** the first version starts on the hire date; a contract change adds a version
+  from its date. A version can be corrected or deleted only while no pending or approved
+  absence falls in its period and no closed year covers it (data-entry mistakes); afterwards,
+  only new versions can be added. Moving the hire date moves the first version, under the
+  same condition.
+- **Start balances** (onboarding, §8.1) are usable from the start date (or the hire date): a
+  carryover belongs to the year before the start, pending compensatory hours to the start
+  year, and vacation taken before the start is deducted from the start year's entitlement
+  (only with a start date after 1 January). The start date cannot change while start
+  balances exist.
+- **Clinic settings** (default vacation days, holiday method) apply to every year not closed
+  yet: derived figures are recomputed, closed years keep their snapshot.
 - **Arrakis panel:** shows each clinic's administrator (name, e-mail, invitation pending), the
   number of non-archived employees and the last activity (latest page view of any account of
   the clinic). Nothing else about employees.
@@ -148,6 +160,9 @@ mandatory case of the specification (§6.5) is a test in `tests/unit/engine/`.
   of another clinic raises. `tests/integration/test_isolation.py` calls every route with an
   identifier in its path with identifiers of another clinic and expects 404; a route without
   such a case fails the test suite.
+- One email = one account platform-wide: the check before creating an account reads the
+  `user` table at Core level (`staff.email_in_use`), the only deliberate read outside the
+  clinic filter, and it returns a yes/no answer only.
 - Single-use links: only the SHA-256 hash is stored; opening the link shows a form, the token
   is consumed by its POST; invitation 7 days, reset 1 hour; issuing a link invalidates the
   previous one. Password recovery answers the same whether the account exists or not.

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Positions") }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>{{ _("Positions") }}</h1>
+  <p class="muted small">{{ _("The minimum present is optional: below it, the approval traffic light turns red.") }}</p>
+  {% include "partials/_alert.html" %}
+  <table class="table">
+    <thead><tr><th>{{ _("Position") }}</th><th>{{ _("Minimum present") }}</th><th class="num">{{ _("Employees") }}</th><th class="actions"><span class="visually-hidden">{{ _("Actions") }}</span></th></tr></thead>
+    <tbody>
+    {% for position, count in rows %}
+      <tr>
+        <td colspan="2">
+          <form method="post" action="/postes/{{ position.id }}" class="row">
+            {{ csrf_input(request) }}
+            <div class="grow"><input type="text" name="name" value="{{ position.name }}" maxlength="100" required aria-label="{{ _('Name of the position') }}"></div>
+            <div><input type="number" name="min_present" value="{{ position.min_present if position.min_present is not none else '' }}" min="0" max="99" aria-label="{{ _('Minimum present') }}" placeholder="—"></div>
+            <button type="submit">{{ _("Save") }}</button>
+          </form>
+        </td>
+        <td class="num">{{ count }}</td>
+        <td class="actions">
+          {% if count == 0 %}
+          <form method="post" action="/postes/{{ position.id }}/supprimer" class="inline">
+            {{ csrf_input(request) }}
+            <button type="submit" class="danger">{{ _("Delete") }}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">{{ _("No position yet: add one before creating employees.") }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+<section class="panel narrow">
+  <h2>{{ _("New position") }}</h2>
+  <form method="post" action="/postes" class="stack">
+    {{ csrf_input(request) }}
+    <div>
+      <label for="new-name">{{ _("Name of the position") }}</label>
+      <input type="text" id="new-name" name="name" maxlength="100" placeholder="{{ _('e.g. Medical secretary') }}" required>
+    </div>
+    <div>
+      <label for="new-min">{{ _("Minimum present (optional)") }}</label>
+      <input type="number" id="new-min" name="min_present" min="0" max="99">
+    </div>
+    <button type="submit" class="primary">{{ _("Add") }}</button>
+  </form>
+</section>
+{% endblock %}

@@ -6,14 +6,16 @@
 import itertools
 import re
 from datetime import date
+from decimal import Decimal
 
 import pyotp
 from httpx import AsyncClient
+from sqlalchemy import inspect
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
-from app.engine.enums import Role
-from app.models import Clinic, Employee, Position, User
+from app.engine.enums import Presence, Role
+from app.models import Clinic, Employee, Position, User, WorkSchedule, WorkScheduleDay
 from app.services.auth import SESSION_COOKIE_NAME, create_session
 from app.services.security import encrypt_secret, hash_password
 from app.services.terms import TERMS_VERSION
@@ -61,18 +63,53 @@ async def make_user(
     return user
 
 
-async def make_employee(db: AsyncSession, clinic: Clinic, **user_kwargs: object) -> Employee:
-    """An employee (account + record) of the clinic."""
+async def make_employee(
+    db: AsyncSession,
+    clinic: Clinic,
+    *,
+    hire_date: date = date(2026, 1, 1),
+    schedule: bool = True,
+    **user_kwargs: object,
+) -> Employee:
+    """An employee (account + record + Monday–Friday 8 h schedule) of the clinic."""
     user = await make_user(db, role=Role.EMPLOYEE, clinic=clinic, **user_kwargs)  # type: ignore[arg-type]
     position = Position(clinic_id=clinic.id, name=f"Poste {next(_seq)}")
     db.add(position)
     await db.flush()
     employee = Employee(
-        clinic_id=clinic.id, user_id=user.id, position_id=position.id, hire_date=date(2026, 1, 1)
+        clinic_id=clinic.id, user_id=user.id, position_id=position.id, hire_date=hire_date
     )
     db.add(employee)
     await db.flush()
+    if schedule:
+        await add_schedule(db, employee)
     return employee
+
+
+async def add_schedule(
+    db: AsyncSession,
+    employee: Employee,
+    valid_from: date | None = None,
+    hours: tuple[str, ...] = ("8", "8", "8", "8", "8", "0", "0"),
+) -> WorkSchedule:
+    """A schedule version (default: Monday–Friday 8 h, from the hire date)."""
+    schedule = WorkSchedule(
+        clinic_id=employee.clinic_id, valid_from=valid_from or employee.hire_date
+    )
+    schedule.days = [
+        WorkScheduleDay(
+            week=0,
+            weekday=weekday,
+            hours=Decimal(value),
+            presence=Presence.FULL if Decimal(value) > 0 else None,
+        )
+        for weekday, value in enumerate(hours)
+    ]
+    if "schedules" in inspect(employee).unloaded:
+        await db.refresh(employee, ["schedules"])
+    employee.schedules.append(schedule)
+    await db.flush()
+    return schedule
 
 
 async def sign_in(client: AsyncClient, db: AsyncSession, user: User) -> None:
