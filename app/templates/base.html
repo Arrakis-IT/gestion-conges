@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{ get_locale() }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{% block title %}{{ _("Leave management") }}{% endblock %} — {{ APP_NAME }}</title>
+  <meta name="theme-color" content="#2d4a3e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="{{ _('Leave') }}">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="{{ static_url('icons/icon.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ static_url('icons/favicon-32.png') }}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ static_url('icons/apple-touch-icon.png') }}">
+  <link rel="stylesheet" href="{{ static_url('css/app.css') }}">
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false}'>
+  <script src="{{ static_url('js/htmx.min.js') }}" defer></script>
+  <script src="{{ static_url('js/app.js') }}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body hx-headers='{"X-CSRF-Token": "{{ csrf_token(request) }}"}'
+      data-msg-request-failed="{{ _('The request failed. Try again or reload the page.') }}">
+  <a class="skip-link" href="#main">{{ _("Skip to content") }}</a>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <a href="/" class="brand-link">{{ APP_NAME }}</a>
+      </div>
+      {% block nav %}{% endblock %}
+    </header>
+
+    <main id="main">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <nav aria-label="{{ _('Legal information') }}">
+        <a href="/protection-des-donnees">{{ _("Data protection") }}</a>
+        <a href="/cgu">{{ _("Terms of use") }}</a>
+      </nav>
+      <p>© Arrakis IT Services</p>
+    </footer>
+  </div>
+  <div id="modal"></div>
+  <div id="toasts" class="toasts">
+    {% if flash %}<output class="toast toast-{{ flash.level }}" role="{{ 'alert' if flash.level == 'error' else 'status' }}">{{ flash.message }}</output>{% endif %}
+  </div>
+</body>
+</html>
