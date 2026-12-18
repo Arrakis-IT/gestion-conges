@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 13:10+0000\n"
+"POT-Creation-Date: 2026-12-18 13:24+0000\n"
 "PO-Revision-Date: 2026-12-18 08:00+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -71,11 +71,50 @@ msgid "%(hours)s h"
 msgstr "%(hours)s h"
 
 #, python-format
+msgid "%(name)s asks to cancel their approved absence from %(start)s to %(end)s."
+msgstr "%(name)s demande l'annulation de son absence approuvée du %(start)s au %(end)s."
+
+#, python-format
+msgid "%(name)s asks to cancel their approved leave from %(start)s to %(end)s."
+msgstr "%(name)s demande l'annulation de son congé approuvé du %(start)s au %(end)s."
+
+#, python-format
+msgid "%(name)s has cancelled their absence from %(start)s to %(end)s."
+msgstr "%(name)s a annulé son absence du %(start)s au %(end)s."
+
+#, python-format
+msgid "%(name)s has cancelled their leave request from %(start)s to %(end)s."
+msgstr "%(name)s a annulé sa demande de congé du %(start)s au %(end)s."
+
+#, python-format
+msgid "%(name)s has declared an absence from %(start)s to %(end)s."
+msgstr "%(name)s a déclaré une absence du %(start)s au %(end)s."
+
+#, python-format
+msgid "%(name)s requests an absence from %(start)s to %(end)s."
+msgstr "%(name)s demande une absence du %(start)s au %(end)s."
+
+#, python-format
+msgid "%(name)s requests leave from %(start)s to %(end)s."
+msgstr "%(name)s demande un congé du %(start)s au %(end)s."
+
+#, python-format
+msgid "%(num)s present if approved"
+msgid_plural "%(num)s present if approved"
+msgstr[0] "%(num)s présent si approuvée"
+msgstr[1] "%(num)s présents si approuvée"
+msgstr[2] "%(num)s présents si approuvée"
+
+#, python-format
 msgid "%(num)s unused recovery code."
 msgid_plural "%(num)s unused recovery codes."
 msgstr[0] "%(num)s code de récupération inutilisé."
 msgstr[1] "%(num)s codes de récupération inutilisés."
 msgstr[2] "%(num)s codes de récupération inutilisés."
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "du %(start)s au %(end)s"
 
 msgid ""
 "A contract change adds a new schedule from its date; earlier schedules stay as they were. A "
@@ -97,8 +136,61 @@ msgstr "Un nouvel horaire doit commencer après la date d'embauche."
 msgid "A position with this name already exists."
 msgstr "Un poste porte déjà ce nom."
 
+msgid "A request cannot start in the past."
+msgstr "Une demande ne peut pas commencer dans le passé."
+
 msgid "A schedule already starts on this date."
 msgstr "Un horaire commence déjà à cette date."
+
+msgid "A single day is a full day, a morning or an afternoon."
+msgstr "Un seul jour est une journée entière, un matin ou un après-midi."
+
+msgid "Abs."
+msgstr "Abs."
+
+msgid "Absence approved"
+msgstr "Absence approuvée"
+
+msgid "Absence cancelled"
+msgstr "Absence annulée"
+
+msgid "Absence cancelled."
+msgstr "Absence annulée."
+
+msgid "Absence changed"
+msgstr "Absence modifiée"
+
+msgid "Absence confirmed"
+msgstr "Absence confirmée"
+
+msgid "Absence confirmed."
+msgstr "Absence confirmée."
+
+msgid "Absence declared"
+msgstr "Absence déclarée"
+
+msgid "Absence declared (to you)"
+msgstr "Absence déclarée (à vous)"
+
+msgid "Absence declared: the administrator will confirm it."
+msgstr "Absence déclarée : l'administrateur la confirmera."
+
+msgid "Absence recorded"
+msgstr "Absence enregistrée"
+
+msgid "Absence recorded."
+msgstr "Absence enregistrée."
+
+msgid "Absence request rejected"
+msgstr "Demande d'absence refusée"
+
+#, python-format
+msgid "Absences %(year)s"
+msgstr "Absences %(year)s"
+
+#, python-format
+msgid "Absences of %(month)s"
+msgstr "Absences de %(month)s"
 
 msgid "Absences or a closed year already depend on the hire date: it cannot change."
 msgstr ""
@@ -120,6 +212,9 @@ msgstr ""
 
 msgid "Absences or a closed year depend on this schedule: it can no longer be corrected."
 msgstr "Des absences ou une année clôturée dépendent de cet horaire : il ne peut plus être corrigé."
+
+msgid "Accept the cancellation"
+msgstr "Accepter l'annulation"
 
 msgid "Access denied."
 msgstr "Accès refusé."
@@ -151,14 +246,33 @@ msgstr "Administrateur"
 msgid "Administrator replaced. The invitation has been sent."
 msgstr "Administrateur remplacé. L'invitation a été envoyée."
 
+msgid "Afternoon"
+msgstr "Après-midi"
+
 msgid "Afternoon only"
 msgstr "Après-midi seulement"
 
 msgid "All Saints' Day"
 msgstr "Toussaint"
 
+msgid "All my absences"
+msgstr "Toutes mes absences"
+
+msgid "All positions"
+msgstr "Tous les postes"
+
 msgid "All your sessions have been closed."
 msgstr "Toutes vos sessions ont été fermées."
+
+msgid "Amber: someone coincides, the minimum is respected"
+msgstr "Orange : quelqu'un coïncide, le minimum est respecté"
+
+msgid "An absence cannot last more than three years."
+msgstr "Une absence ne peut pas durer plus de trois ans."
+
+#, python-format
+msgid "An absence from %(start)s to %(end)s has been recorded for you."
+msgstr "Une absence du %(start)s au %(end)s a été enregistrée pour vous."
 
 #, python-format
 msgid "An account has been created for you on %(app)s. To activate it, choose your password:"
@@ -174,8 +288,22 @@ msgstr "Droit annuel %(year)s"
 msgid "Anonymous notice: “there is already an absence at your position”"
 msgstr "Avis anonyme : « il y a déjà une absence à votre poste »"
 
+#, python-format
+msgid "Another absence at the same position from %(start)s to %(end)s"
+msgstr "Autre absence au même poste du %(start)s au %(end)s"
+
+#, python-format
+msgid "Another absence of this employee already covers part of these dates (%(start)s to %(end)s)."
+msgstr "Une autre absence de cet employé couvre déjà une partie de ces dates (du %(start)s au %(end)s)."
+
+msgid "Approve"
+msgstr "Approuver"
+
 msgid "Approved"
 msgstr "Validée"
+
+msgid "Approved absences of your colleagues. The type of absence is never shown."
+msgstr "Absences approuvées de vos collègues. Le type d'absence n'est jamais affiché."
 
 msgid "Arrakis administration"
 msgstr "Administration Arrakis"
@@ -185,6 +313,9 @@ msgstr "Ascension"
 
 msgid "Ask for a new link"
 msgstr "Demander un nouveau lien"
+
+msgid "Ask to cancel"
+msgstr "Demander l'annulation"
 
 msgid "Ask your administrator to send you a new invitation."
 msgstr "Demandez à votre administrateur de vous envoyer une nouvelle invitation."
@@ -199,6 +330,9 @@ msgstr ""
 
 msgid "At least 12 characters. A sentence of several words is easy to remember and hard to guess."
 msgstr "Au moins 12 caractères. Une phrase de plusieurs mots est facile à retenir et difficile à deviner."
+
+msgid "Attempts"
+msgstr "Tentatives"
 
 #, python-format
 msgid "Available on %(date)s"
@@ -216,8 +350,51 @@ msgstr "Retour à l'accueil"
 msgid "Balance"
 msgstr "Solde"
 
+msgid "Balance left if approved"
+msgstr "Solde restant si approuvée"
+
+#, python-format
+msgid "Balance left on %(date)s"
+msgstr "Solde restant le %(date)s"
+
+msgid "Calendar"
+msgstr "Calendrier"
+
 msgid "Cancel"
 msgstr "Annuler"
+
+msgid "Cancel this absence"
+msgstr "Annuler cette absence"
+
+msgid "Cancellation"
+msgstr "Annulation"
+
+msgid "Cancellation accepted"
+msgstr "Annulation acceptée"
+
+msgid "Cancellation accepted."
+msgstr "Annulation acceptée."
+
+msgid "Cancellation asked"
+msgstr "Annulation demandée"
+
+msgid "Cancellation asked: the administrator will decide."
+msgstr "Annulation demandée : l'administrateur décidera."
+
+msgid "Cancellation refused"
+msgstr "Annulation refusée"
+
+msgid "Cancellation refused."
+msgstr "Annulation refusée."
+
+msgid "Cancellation requested"
+msgstr "Annulation demandée"
+
+msgid "Cancellation requested (to you)"
+msgstr "Annulation demandée (à vous)"
+
+msgid "Cancellations to decide"
+msgstr "Annulations à décider"
 
 msgid "Cancelled"
 msgstr "Annulée"
@@ -232,6 +409,12 @@ msgstr "Report de l'année précédente"
 msgid "Change my password"
 msgstr "Changer mon mot de passe"
 
+msgid "Change the dates"
+msgstr "Modifier les dates"
+
+msgid "Change the dates, or ask the administrator."
+msgstr "Modifiez les dates, ou adressez-vous à l'administrateur."
+
 msgid "Change the password"
 msgstr "Changer le mot de passe"
 
@@ -243,6 +426,9 @@ msgstr ""
 "Modifier les jours de congé par an ou la méthode des jours fériés recalcule le droit annuel et "
 "les heures compensatoires de tous les employés pour toutes les années non clôturées. Certains "
 "employés pourraient se retrouver avec un solde négatif."
+
+msgid "Check"
+msgstr "Vérifier"
 
 msgid "Check the values below, then confirm."
 msgstr "Vérifiez les valeurs ci-dessous, puis confirmez."
@@ -261,6 +447,9 @@ msgstr "Choisir mon mot de passe"
 
 msgid "Choose the kind of balance."
 msgstr "Choisissez le type de solde."
+
+msgid "Choose the type of absence."
+msgstr "Choisissez le type d'absence."
 
 msgid "Choose your password"
 msgstr "Choisissez votre mot de passe"
@@ -298,12 +487,21 @@ msgstr "Code"
 msgid "Code of the authenticator app"
 msgstr "Code de l'application d'authentification"
 
+msgid "Coming and current absences"
+msgstr "Absences en cours et à venir"
+
 msgid "Compensatory hours (start balance)"
 msgstr "Heures compensatoires (solde de démarrage)"
 
 #, python-format
 msgid "Compensatory: %(holiday)s"
 msgstr "Compensatoire : %(holiday)s"
+
+msgid "Confirm"
+msgstr "Confirmer"
+
+msgid "Confirm the cancellation"
+msgstr "Confirmer l'annulation"
 
 msgid "Confirm the changes"
 msgstr "Confirmer les modifications"
@@ -316,6 +514,12 @@ msgstr "Confirmez le mot de passe"
 
 msgid "Confirm the suspension"
 msgstr "Confirmer la suspension"
+
+msgid "Confirmed"
+msgstr "Confirmée"
+
+msgid "Confirming a sickness gives back the vacation days it covers."
+msgstr "Confirmer une maladie rend les jours de congé qu'elle couvre."
 
 msgid "Continue"
 msgstr "Continuer"
@@ -332,14 +536,34 @@ msgstr "Créer le cabinet"
 msgid "Create the employee"
 msgstr "Créer l'employé"
 
+msgid "Created"
+msgstr "Créé"
+
 msgid "Current password"
 msgstr "Mot de passe actuel"
 
 msgid "Data protection"
 msgstr "Protection des données"
 
+msgid "Dates"
+msgstr "Dates"
+
 msgid "Day"
 msgstr "Jour"
+
+msgid "Decided by"
+msgstr "Décidé par"
+
+msgid "Decision"
+msgstr "Décision"
+
+msgid "Declare a sickness"
+msgstr "Déclarer une maladie"
+
+msgid "Declaring it here does not replace notifying your employer nor sending the medical certificate."
+msgstr ""
+"La déclarer ici ne remplace pas l'avertissement de votre employeur ni l'envoi du certificat "
+"médical."
 
 msgid ""
 "Default for every employee; can be changed per employee. A change recalculates the years not "
@@ -363,11 +587,20 @@ msgstr "Appareil"
 msgid "Easter Monday"
 msgstr "Lundi de Pâques"
 
+msgid "Email"
+msgstr "Email"
+
 msgid "Email address"
 msgstr "Adresse e-mail"
 
 msgid "Email of the administrator"
 msgstr "E-mail de l'administrateur"
+
+msgid "Emails not delivered"
+msgstr "Emails non distribués"
+
+msgid "Employee"
+msgstr "Employé"
 
 msgid "Employee created. The invitation has been sent."
 msgstr "Employé créé. L'invitation a été envoyée."
@@ -430,8 +663,17 @@ msgstr "Chaque jour férié consomme ce contingent :"
 msgid "Expires"
 msgstr "Expire"
 
+msgid "Expiring balances and year-end closures will appear here."
+msgstr "Les soldes qui expirent et les clôtures de fin d'année apparaîtront ici."
+
 msgid "Expiry date"
 msgstr "Date d'expiration"
+
+msgid "Failed"
+msgstr "Échec"
+
+msgid "First day"
+msgstr "Premier jour"
 
 msgid "First year of work"
 msgstr "Première année de travail"
@@ -452,6 +694,9 @@ msgstr "Mot de passe oublié ?"
 
 msgid "Forgotten password"
 msgstr "Mot de passe oublié"
+
+msgid "Fost"
+msgstr "Acc"
 
 msgid "Fostering leave"
 msgstr "Congé d'accueil"
@@ -485,6 +730,16 @@ msgstr "Congé parental à temps plein"
 msgid "Generate new codes"
 msgstr "Générer de nouveaux codes"
 
+msgid ""
+"Give the first day and the expected last day. The administrator confirms it and can correct or "
+"extend it."
+msgstr ""
+"Indiquez le premier jour et le dernier jour prévu. L'administrateur la confirme et peut la "
+"corriger ou la prolonger."
+
+msgid "Green: nobody at the same position coincides"
+msgstr "Vert : personne du même poste ne coïncide"
+
 #, python-format
 msgid "Hello %(name)s"
 msgstr "Bonjour %(name)s"
@@ -508,6 +763,12 @@ msgstr "Heures"
 msgid "Hours / week"
 msgstr "Heures / semaine"
 
+msgid "Hours deducted"
+msgstr "Heures décomptées"
+
+msgid "Hours not worked"
+msgstr "Heures non travaillées"
+
 msgid "Hours with up to two decimals (7,5). Leave 0 for days off: their presence is ignored."
 msgstr ""
 "Heures avec au plus deux décimales (7,5). Laissez 0 pour les jours non travaillés : leur présence"
@@ -515,6 +776,9 @@ msgstr ""
 
 msgid "Hours: must be more than 0."
 msgstr "Heures : doit être supérieur à 0."
+
+msgid "I accept a negative balance for this vacation."
+msgstr "J'accepte un solde négatif pour ce congé."
 
 msgid "I accept the"
 msgstr "J'accepte les"
@@ -565,18 +829,38 @@ msgstr "Fête du Travail"
 msgid "Last activity"
 msgstr "Dernière activité"
 
+msgid "Last day"
+msgstr "Dernier jour"
+
 msgid "Learn more"
 msgstr "En savoir plus"
 
 msgid "Leave"
 msgstr "Congés"
 
+msgid "Leave approved"
+msgstr "Congé approuvé"
+
 #, python-format
 msgid "Leave empty to use the clinic's default (%(days)s)."
 msgstr "Laissez vide pour utiliser la valeur du cabinet (%(days)s)."
 
+#, python-format
+msgid "Leave from %(start)s to %(end)s has been recorded for you."
+msgstr "Un congé du %(start)s au %(end)s a été enregistré pour vous."
+
 msgid "Leave management"
 msgstr "Gestion des congés"
+
+msgid "Leave request rejected"
+msgstr "Demande de congé refusée"
+
+msgid ""
+"Leave the last day empty for a single day. A half day is only possible on a day worked morning "
+"and afternoon."
+msgstr ""
+"Laissez le dernier jour vide pour un seul jour. Une demi-journée n'est possible qu'un jour "
+"travaillé matin et après-midi."
 
 msgid "Legal information"
 msgstr "Informations légales"
@@ -589,6 +873,9 @@ msgstr "Déconnexion"
 
 msgid "Log out without accepting"
 msgstr "Se déconnecter sans accepter"
+
+msgid "Mat"
+msgstr "Mat"
 
 msgid "Maternity leave"
 msgstr "Congé de maternité"
@@ -608,8 +895,14 @@ msgstr "Minimum de présents (facultatif)"
 msgid "Monday"
 msgstr "Lundi"
 
+msgid "Morning"
+msgstr "Matin"
+
 msgid "Morning only"
 msgstr "Matin seulement"
+
+msgid "My absences"
+msgstr "Mes absences"
 
 msgid "My account"
 msgstr "Mon compte"
@@ -632,8 +925,14 @@ msgstr "Fête nationale"
 msgid "Navigation"
 msgstr "Navigation"
 
+msgid "Negative balance accepted"
+msgstr "Solde négatif accepté"
+
 msgid "New Year's Day"
 msgstr "Jour de l'An"
+
+msgid "New absence request"
+msgstr "Nouvelle demande d'absence"
 
 msgid "New clinic"
 msgstr "Nouveau cabinet"
@@ -641,23 +940,50 @@ msgstr "Nouveau cabinet"
 msgid "New employee"
 msgstr "Nouvel employé"
 
+msgid "New leave request"
+msgstr "Nouvelle demande de congé"
+
 msgid "New password"
 msgstr "Nouveau mot de passe"
 
 msgid "New position"
 msgstr "Nouveau poste"
 
+msgid "New request (to you)"
+msgstr "Nouvelle demande (à vous)"
+
 msgid "New schedule (contract change)"
 msgstr "Nouvel horaire (changement de contrat)"
+
+msgid "Next month"
+msgstr "Mois suivant"
+
+msgid "No absence planned."
+msgstr "Aucune absence prévue."
+
+msgid "No absence this year."
+msgstr "Aucune absence cette année."
+
+msgid "No absence yet."
+msgstr "Aucune absence pour l'instant."
 
 msgid "No balance."
 msgstr "Aucun solde."
 
+msgid "No cancellation is awaiting a decision."
+msgstr "Aucune annulation n'attend de décision."
+
 msgid "No clinic yet."
 msgstr "Aucun cabinet pour le moment."
 
+msgid "No decision is pending."
+msgstr "Aucune décision en attente."
+
 msgid "No employee yet."
 msgstr "Aucun employé pour le moment."
+
+msgid "No employee."
+msgstr "Aucun employé."
 
 #, python-format
 msgid "No entitlement for %(year)s: the application follows this employee from %(date)s."
@@ -672,11 +998,32 @@ msgstr "Aucun poste pour le moment : ajoutez-en un avant de créer des employés
 msgid "No start balance."
 msgstr "Aucun solde de démarrage."
 
+msgid "No working day of the employee in this period."
+msgstr "Aucun jour travaillé par l'employé sur cette période."
+
 msgid "Nobody of the clinic can log in while it is suspended. Data is kept."
 msgstr "Personne du cabinet ne peut se connecter pendant la suspension. Les données sont conservées."
 
 msgid "Nothing"
 msgstr "Rien"
+
+msgid "Nothing to decide."
+msgstr "Rien à décider."
+
+#, python-format
+msgid "On %(date)s the employee works only a morning or an afternoon: only the full day can be requested."
+msgstr ""
+"Le %(date)s, l'employé ne travaille que le matin ou l'après-midi : seule la journée entière peut "
+"être demandée."
+
+msgid "On the first day"
+msgstr "Le premier jour"
+
+msgid "On the last day"
+msgstr "Le dernier jour"
+
+msgid "Only an approved absence can be cancelled."
+msgstr "Seule une absence approuvée peut être annulée."
 
 msgid ""
 "Only for an employee created by mistake: the invitation stops working and the schedules and start"
@@ -688,6 +1035,9 @@ msgstr ""
 msgid "Open sessions"
 msgstr "Sessions ouvertes"
 
+msgid "Open the application"
+msgstr "Ouvrir l'application"
+
 msgid "Opened"
 msgstr "Ouverte le"
 
@@ -696,6 +1046,9 @@ msgstr "Ou saisissez cette clé à la main :"
 
 msgid "Page not found."
 msgstr "Page introuvable."
+
+msgid "Par"
+msgstr "Par"
 
 msgid "Password"
 msgstr "Mot de passe"
@@ -711,11 +1064,6 @@ msgstr "En attente"
 
 msgid "Pending compensatory hours"
 msgstr "Heures compensatoires en attente"
-
-msgid "Pending requests, sick leaves to confirm, expiring balances and closures will appear here."
-msgstr ""
-"Les demandes en attente, les maladies à confirmer, les soldes qui expirent et les clôtures "
-"apparaîtront ici."
 
 msgid "Position"
 msgstr "Poste"
@@ -735,14 +1083,39 @@ msgstr "Postes"
 msgid "Presence"
 msgstr "Présence"
 
+msgid "Previous month"
+msgstr "Mois précédent"
+
 msgid "QR code to scan with the authenticator app"
 msgstr "QR code à scanner avec l'application d'authentification"
 
 msgid "Reactivate the clinic"
 msgstr "Réactiver le cabinet"
 
+msgid "Reason"
+msgstr "Motif"
+
+msgid "Reason for the rejection (seen by the employee)"
+msgstr "Motif du refus (visible par l'employé)"
+
+#, python-format
+msgid "Reason: %(reason)s"
+msgstr "Motif : %(reason)s"
+
+msgid "Recipient"
+msgstr "Destinataire"
+
 msgid "Record"
 msgstr "Fiche"
+
+msgid "Record an absence"
+msgstr "Enregistrer une absence"
+
+msgid "Record the absence"
+msgstr "Enregistrer l'absence"
+
+msgid "Recorded as approved (a sickness as confirmed). The employee receives an email."
+msgstr "Enregistrée comme approuvée (une maladie comme confirmée). L'employé reçoit un email."
 
 #, python-format
 msgid "Recovery code used. %(count)s codes left: generate new ones from your account."
@@ -753,6 +1126,15 @@ msgstr ""
 msgid "Recovery codes"
 msgstr "Codes de récupération"
 
+msgid "Red: below the position's minimum if approved"
+msgstr "Rouge : sous le minimum du poste si approuvée"
+
+msgid "Refuse the cancellation"
+msgstr "Refuser l'annulation"
+
+msgid "Reject"
+msgstr "Refuser"
+
 msgid "Rejected"
 msgstr "Refusée"
 
@@ -761,6 +1143,36 @@ msgstr "Remplacer"
 
 msgid "Replace the administrator"
 msgstr "Remplacer l'administrateur"
+
+msgid "Request approved"
+msgstr "Demande approuvée"
+
+msgid "Request approved."
+msgstr "Demande approuvée."
+
+msgid "Request cancelled"
+msgstr "Demande annulée"
+
+msgid "Request cancelled (to you)"
+msgstr "Demande annulée (à vous)"
+
+msgid "Request cancelled."
+msgstr "Demande annulée."
+
+msgid "Request leave"
+msgstr "Demander un congé"
+
+msgid "Request rejected"
+msgstr "Demande refusée"
+
+msgid "Request rejected."
+msgstr "Demande refusée."
+
+msgid "Request sent to the administrator."
+msgstr "Demande envoyée à l'administrateur."
+
+msgid "Requests to decide"
+msgstr "Demandes à décider"
 
 msgid "Required for a carryover and for compensatory hours; not used for vacation already taken."
 msgstr "Obligatoire pour un report et pour des heures compensatoires ; inutile pour des congés déjà pris."
@@ -789,6 +1201,12 @@ msgstr "Durée de conservation"
 msgid "Retention period (years after the end of contract)"
 msgstr "Durée de conservation (années après la fin du contrat)"
 
+msgid "Retrying"
+msgstr "Nouvel essai prévu"
+
+msgid "Same position, day by day"
+msgstr "Même poste, jour par jour"
+
 msgid "Saturday"
 msgstr "Samedi"
 
@@ -813,8 +1231,30 @@ msgstr "Horaire supprimé."
 msgid "Schedules"
 msgstr "Horaires"
 
+msgid "See the details in the application:"
+msgstr "Voir le détail dans l'application :"
+
+msgid "Send again"
+msgstr "Renvoyer"
+
+msgid "Send the cancellation request"
+msgstr "Envoyer la demande d'annulation"
+
+msgid "Send the declaration"
+msgstr "Envoyer la déclaration"
+
 msgid "Send the link"
 msgstr "Envoyer le lien"
+
+msgid "Send the request"
+msgstr "Envoyer la demande"
+
+msgid "Sent on"
+msgstr "Envoyée le"
+
+#, python-format
+msgid "Sent on %(date)s"
+msgstr "Envoyée le %(date)s"
 
 msgid "Service needs or other employees' wishes"
 msgstr "Besoins du service ou désirs justifiés d'autres salariés"
@@ -831,11 +1271,20 @@ msgstr "Paramètres enregistrés."
 msgid "Show"
 msgstr "Afficher"
 
+msgid "Sick"
+msgstr "Mal"
+
 msgid "Sickness or accident"
 msgstr "Maladie ou accident"
 
+msgid "Sicknesses to confirm"
+msgstr "Maladies à confirmer"
+
 msgid "Skip to content"
 msgstr "Aller au contenu"
+
+msgid "SpL"
+msgstr "CE"
 
 msgid "Special leave"
 msgstr "Congé extraordinaire"
@@ -871,6 +1320,9 @@ msgstr "Statut"
 msgid "Still to come in %(year)s"
 msgstr "Encore à venir en %(year)s"
 
+msgid "Summary"
+msgstr "Récapitulatif"
+
 msgid "Sunday"
 msgstr "Dimanche"
 
@@ -887,6 +1339,15 @@ msgstr "Suspension"
 msgid "Taken before the start date: %(hours)s."
 msgstr "Pris avant la date de démarrage : %(hours)s."
 
+msgid "Taken from"
+msgstr "Pris sur"
+
+msgid "Team"
+msgstr "Équipe"
+
+msgid "Team calendar"
+msgstr "Calendrier de l'équipe"
+
 msgid "Team calendar: names and dates, never the type"
 msgstr "Calendrier de l'équipe : noms et dates, jamais le type"
 
@@ -902,6 +1363,29 @@ msgstr "L'administrateur reçoit un e-mail pour choisir son mot de passe."
 msgid "The anti-robot check failed. Please try again."
 msgstr "La vérification anti-robot a échoué. Veuillez réessayer."
 
+msgid "The balance is not enough for this vacation."
+msgstr "Le solde ne suffit pas pour ce congé."
+
+#, python-format
+msgid "The balance is short of %(hours)s for this vacation."
+msgstr "Il manque %(hours)s au solde pour ce congé."
+
+#, python-format
+msgid "The cancellation of your absence from %(start)s to %(end)s has been accepted."
+msgstr "L'annulation de votre absence du %(start)s au %(end)s a été acceptée."
+
+#, python-format
+msgid "The cancellation of your absence from %(start)s to %(end)s has been refused: it remains approved."
+msgstr "L'annulation de votre absence du %(start)s au %(end)s a été refusée : elle reste approuvée."
+
+#, python-format
+msgid "The cancellation of your leave from %(start)s to %(end)s has been accepted."
+msgstr "L'annulation de votre congé du %(start)s au %(end)s a été acceptée."
+
+#, python-format
+msgid "The cancellation of your leave from %(start)s to %(end)s has been refused: it remains approved."
+msgstr "L'annulation de votre congé du %(start)s au %(end)s a été refusée : il reste approuvé."
+
 msgid ""
 "The current administrator is deactivated and their sessions closed; their name stays in the "
 "history. The new one receives an invitation."
@@ -911,6 +1395,13 @@ msgstr ""
 
 msgid "The current password is incorrect."
 msgstr "Le mot de passe actuel est incorrect."
+
+msgid "The email will be sent again."
+msgstr "L'email sera renvoyé."
+
+#, python-format
+msgid "The employee asks to cancel this absence (%(date)s)."
+msgstr "L'employé demande l'annulation de cette absence (%(date)s)."
 
 msgid "The employee receives an email to choose their password."
 msgstr "L'employé reçoit un e-mail pour choisir son mot de passe."
@@ -933,8 +1424,18 @@ msgstr "L'e-mail d'invitation n'a pas pu être envoyé. Réessayez avec « Renvo
 msgid "The invitation has been sent again."
 msgstr "L'invitation a été renvoyée."
 
+msgid "The last day cannot be before the first day."
+msgstr "Le dernier jour ne peut pas précéder le premier."
+
 msgid "The minimum present is optional: below it, the approval traffic light turns red."
 msgstr "Le minimum de présents est facultatif : en dessous, le feu de validation passe au rouge."
+
+msgid ""
+"The operation itself is saved. Emails are retried automatically; after several failures they stop"
+" and can be sent again."
+msgstr ""
+"L'opération elle-même est enregistrée. Les emails sont réessayés automatiquement ; après "
+"plusieurs échecs, ils s'arrêtent et peuvent être renvoyés."
 
 #, python-format
 msgid "The password cannot be longer than %(max)s characters."
@@ -974,6 +1475,24 @@ msgstr ""
 
 msgid "The two passwords do not match."
 msgstr "Les deux mots de passe ne correspondent pas."
+
+msgid "There is already an absence at your position on these days."
+msgstr "Il y a déjà une absence à votre poste ces jours-là."
+
+msgid "These dates are outside the employment contract."
+msgstr "Ces dates sont en dehors du contrat de travail."
+
+msgid "These dates contain no working day (days off and holidays)."
+msgstr "Ces dates ne contiennent aucun jour travaillé (jours libres et fériés)."
+
+msgid "This absence cannot be cancelled from here."
+msgstr "Cette absence ne peut pas être annulée d'ici."
+
+msgid "This absence cannot be confirmed."
+msgstr "Cette absence ne peut pas être confirmée."
+
+msgid "This absence is not deducted from the vacation balance."
+msgstr "Cette absence n'est pas décomptée du solde de congés."
 
 msgid "This administrator has already activated their account."
 msgstr "Cet administrateur a déjà activé son compte."
@@ -1016,8 +1535,20 @@ msgstr ""
 msgid "This position is held by employees: move them first."
 msgstr "Des employés occupent ce poste : changez-les d'abord de poste."
 
+msgid "This request is no longer pending."
+msgstr "Cette demande n'est plus en attente."
+
+msgid "This year is closed: the absence cannot be entered."
+msgstr "Cette année est clôturée : l'absence ne peut pas être saisie."
+
 msgid "Thursday"
 msgstr "Jeudi"
+
+msgid "To confirm"
+msgstr "À confirmer"
+
+msgid "To decide"
+msgstr "À décider"
 
 msgid "To start: check the clinic settings, create the positions, then the employees."
 msgstr "Pour commencer : vérifiez les paramètres du cabinet, créez les postes, puis les employés."
@@ -1039,11 +1570,23 @@ msgstr ""
 "application d'authentification (par exemple Aegis, Google Authenticator ou 1Password), puis "
 "saisissez le code qu'elle affiche."
 
+msgid "Type"
+msgstr "Type"
+
 msgid "Usable from"
 msgstr "Utilisable à partir du"
 
+msgid "Vac"
+msgstr "C"
+
 msgid "Vacation"
 msgstr "Congé annuel"
+
+#, python-format
+msgid "Vacation before the start date in the application (%(date)s) is entered as a start balance."
+msgstr ""
+"Les congés antérieurs à la date de démarrage dans l'application (%(date)s) se saisissent comme "
+"solde de démarrage."
 
 msgid "Vacation days per year"
 msgstr "Jours de congé par an"
@@ -1112,6 +1655,12 @@ msgstr ""
 msgid "Without cap (more favourable)"
 msgstr "Sans plafond (plus favorable)"
 
+msgid "Working days"
+msgstr "Jours travaillés"
+
+msgid "Working days covered"
+msgstr "Jours travaillés concernés"
+
 msgid ""
 "Write these codes down and keep them somewhere safe: they are shown only once. Each one replaces "
 "a code of the authenticator app once, if you lose access to it."
@@ -1125,12 +1674,54 @@ msgstr "Année"
 msgid "You must accept the terms of use to continue."
 msgstr "Vous devez accepter les conditions générales d'utilisation pour continuer."
 
+msgid "Your absence"
+msgstr "Votre absence"
+
+#, python-format
+msgid "Your absence from %(start)s to %(end)s has been cancelled by the administrator."
+msgstr "Votre absence du %(start)s au %(end)s a été annulée par l'administrateur."
+
+#, python-format
+msgid "Your absence from %(start)s to %(end)s has been confirmed."
+msgstr "Votre absence du %(start)s au %(end)s a été confirmée."
+
+#, python-format
+msgid "Your absence has been changed: it now runs from %(start)s to %(end)s."
+msgstr "Votre absence a été modifiée : elle va désormais du %(start)s au %(end)s."
+
+#, python-format
+msgid "Your absence request from %(start)s to %(end)s has been approved."
+msgstr "Votre demande d'absence du %(start)s au %(end)s a été approuvée."
+
+#, python-format
+msgid "Your absence request from %(start)s to %(end)s has been rejected."
+msgstr "Votre demande d'absence du %(start)s au %(end)s a été refusée."
+
 #, python-format
 msgid "Your account on %(app)s"
 msgstr "Votre compte sur %(app)s"
 
+#, python-format
+msgid "Your balance is not enough for this request: %(hours)s missing."
+msgstr "Votre solde ne suffit pas pour cette demande : il manque %(hours)s."
+
 msgid "Your employee record is not set up yet."
 msgstr "Votre fiche d'employé n'est pas encore configurée."
+
+msgid "Your leave"
+msgstr "Votre congé"
+
+#, python-format
+msgid "Your leave from %(start)s to %(end)s has been cancelled by the administrator."
+msgstr "Votre congé du %(start)s au %(end)s a été annulé par l'administrateur."
+
+#, python-format
+msgid "Your leave request from %(start)s to %(end)s has been approved."
+msgstr "Votre demande de congé du %(start)s au %(end)s a été approuvée."
+
+#, python-format
+msgid "Your leave request from %(start)s to %(end)s has been rejected."
+msgstr "Votre demande de congé du %(start)s au %(end)s a été refusée."
 
 msgid "Your other sessions will be closed."
 msgstr "Vos autres sessions seront fermées."
@@ -1141,14 +1732,32 @@ msgstr "Votre mot de passe a été modifié. Vous pouvez vous connecter."
 msgid "Your password is saved. You can now log in."
 msgstr "Votre mot de passe est enregistré. Vous pouvez vous connecter."
 
+msgid "absent"
+msgstr "absent(e)"
+
+msgid "afternoon"
+msgstr "après-midi"
+
+msgid "am"
+msgstr "mat."
+
 msgid "and have read the"
 msgstr "et j'ai pris connaissance des"
+
+msgid "approved"
+msgstr "validée"
 
 msgid "data protection information"
 msgstr "informations sur la protection des données"
 
 msgid "e.g. Medical secretary"
 msgstr "p. ex. Secrétaire médicale"
+
+msgid "from the afternoon"
+msgstr "à partir de l'après-midi"
+
+msgid "half day"
+msgstr "demi-journée"
 
 msgid ""
 "if it falls on a day off, they receive compensatory leave equal to their average daily working "
@@ -1162,11 +1771,38 @@ msgstr ""
 "s'il tombe un jour travaillé, le salarié est libéré ce jour-là et consomme les heures prévues ce "
 "jour ;"
 
+#, python-format
+msgid "minimum %(n)s"
+msgstr "minimum %(n)s"
+
+#, python-format
+msgid "minimum %(n)s present"
+msgstr "minimum %(n)s présents"
+
+msgid "morning"
+msgstr "matin"
+
+msgid "pending"
+msgstr "en attente"
+
+msgid "pm"
+msgstr "a.-m."
+
+msgid "public holiday"
+msgstr "jour férié"
+
+#, python-format
+msgid "sent on %(date)s"
+msgstr "envoyée le %(date)s"
+
 msgid "terms of use"
 msgstr "conditions générales d'utilisation"
 
 msgid "this session"
 msgstr "cette session"
+
+msgid "until the morning"
+msgstr "jusqu'au matin"
 
 msgid "upcoming"
 msgstr "à venir"

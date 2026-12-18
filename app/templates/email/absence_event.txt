@@ -1,0 +1,11 @@
+{{ _("Hello %(name)s,", name=full_name) }}
+
+{% include "_absence_lines.txt" %}
+{% if reason %}
+{{ _("Reason: %(reason)s", reason=reason) }}
+{% endif %}
+{{ _("See the details in the application:") }}
+{{ link }}
+
+--
+Arrakis IT Services · https://www.arrakis.lu

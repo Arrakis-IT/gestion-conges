@@ -17,10 +17,16 @@ from app.engine.enums import BucketKind
 from app.engine.schedule import WeekSchedule
 from app.i18n import format_number
 from app.i18n import gettext as _
-from app.labels import BUCKET_KIND_LABELS, PRESENCE_LABELS, WEEKDAY_LABELS
+from app.labels import (
+    ABSENCE_KIND_LABELS,
+    ABSENCE_STATUS_LABELS,
+    BUCKET_KIND_LABELS,
+    PRESENCE_LABELS,
+    WEEKDAY_LABELS,
+)
 from app.models import BalanceBucket, Employee, Position, User
 from app.repositories.scope import get_or_404
-from app.services import balances, schedules, staff
+from app.services import absences, balances, schedules, staff
 from app.services.auth import send_invitation
 from app.services.forms import (
     FormError,
@@ -215,6 +221,13 @@ async def _detail(
         "years": years,
         "base_url": _url(employee),
         "deletable": await staff.can_delete_employee(db, employee, user),
+        "absences": [
+            a
+            for a in await absences.own_absences(db, employee)
+            if a.start_date.year <= year <= a.end_date.year
+        ],
+        "kind_labels": ABSENCE_KIND_LABELS,
+        "status_labels": ABSENCE_STATUS_LABELS,
         "default_days": auth.own_clinic.default_annual_days,
         "today": today,
         "errors": errors or {},
@@ -291,6 +304,92 @@ async def delete_employee(
     await db.commit()
     response = RedirectResponse("/employes", status_code=303)
     set_flash(response, _("Employee deleted."))
+    return response
+
+
+# --- Absences recorded by the administrator ----------------------------------------------
+
+
+async def _absence_page(
+    request: Request,
+    employee: Employee,
+    user: User,
+    *,
+    form: dict[str, str] | None = None,
+    error: str | None = None,
+    preview: absences.Preview | None = None,
+    missing: Decimal | None = None,
+    status_code: int = 200,
+) -> Response:
+    context = {
+        "employee": employee,
+        "user": user,
+        "kinds": {k: ABSENCE_KIND_LABELS[k] for k in absences.ADMIN_KINDS},
+        "form": form or {"start_date": today_local().isoformat(), "kind": "vacation"},
+        "error": error,
+        "preview": preview,
+        "missing": missing,
+    }
+    return render(request, "employees/absence_new.html", context, status_code)
+
+
+@router.get("/{employee_id}/absences/nouvelle")
+async def new_absence(
+    request: Request, employee_id: str, auth: AdminAuth, db: DbSession
+) -> Response:
+    """Record an absence directly (any type; already approved)."""
+    employee, user = await _employee(db, employee_id)
+    return await _absence_page(request, employee, user)
+
+
+@router.post("/{employee_id}/absences")
+async def record_absence(
+    request: Request, employee_id: str, auth: AdminAuth, db: DbSession
+) -> Response:
+    """First post: what it costs. Second post (confirm=1): record it; a negative balance
+    needs an express confirmation."""
+    employee, user = await _employee(db, employee_id)
+    form = await _form(request)
+    today = today_local()
+    try:
+        data = absences.parse_input(form, absences.ADMIN_KINDS)
+        if form.get("confirm") != "1":
+            cost = await absences.preview(
+                db, employee, auth.own_clinic, data, today, approved_only=True
+            )
+            return await _absence_page(request, employee, user, form=form, preview=cost)
+        await absences.record(
+            db,
+            employee,
+            user,
+            auth.user,
+            auth.own_clinic,
+            data,
+            today,
+            confirm_negative=form.get("confirm_negative") == "1",
+            request=request,
+        )
+    except absences.NegativeBalanceError as exc:
+        cost = await absences.preview(
+            db, employee, auth.own_clinic, data, today, approved_only=True
+        )
+        return await _absence_page(
+            request,
+            employee,
+            user,
+            form=form,
+            error=str(exc),
+            preview=cost,
+            missing=exc.missing,
+            status_code=400,
+        )
+    except FormError as exc:
+        return await _absence_page(
+            request, employee, user, form=form, error=str(exc), status_code=400
+        )
+    await db.commit()
+    response = RedirectResponse(_url(employee), status_code=303)
+    set_flash(response, _("Absence recorded."))
     return response
 
 

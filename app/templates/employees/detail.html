@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "partials/_week.html" import week_fields with context %}
+{% from "partials/_absence_macros.html" import absence_period, status_badge with context %}
 {% block title %}{{ user.full_name }}{% endblock %}
 {% block content %}
 <section class="panel">
@@ -17,6 +18,22 @@
   <h2>{{ _("Balance") }}</h2>
   {% include "partials/_balance.html" %}
   <p class="muted small">{{ _("Vacation requests are not deducted yet.") }}</p>
+</section>
+
+<section class="panel narrow" id="absences">
+  <div class="panel-header">
+    <h2>{{ _("Absences %(year)s", year=balance.year) }}</h2>
+    <a href="/employes/{{ employee.id }}/absences/nouvelle" class="button">{{ _("Record an absence") }}</a>
+  </div>
+  {% if absences %}
+  <ul class="request-list">
+    {% for a in absences %}
+      <li><a href="/validation/{{ a.id }}"><strong>{{ kind_labels[a.kind] | tr }}</strong></a> · {{ status_badge(a, status_labels) }}<div class="small">{{ absence_period(a) }}</div></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+    <p class="muted small">{{ _("No absence this year.") }}</p>
+  {% endif %}
 </section>
 
 <section class="panel narrow">

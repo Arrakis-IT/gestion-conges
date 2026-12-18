@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Team calendar") }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>{{ _("Team calendar") }}</h1>
+  <p class="muted small">{{ _("Approved absences of your colleagues. The type of absence is never shown.") }}</p>
+  {% set for_admin = false %}
+  {% include "partials/_month.html" %}
+</section>
+{% endblock %}

@@ -17,11 +17,13 @@ import sys
 from collections.abc import Coroutine, Sequence
 from typing import Any
 
+from app.config import get_settings
 from app.db import dispose_engine, get_sessionmaker
 from app.engine.enums import Role
 from app.models import User
-from app.services import audit
+from app.services import audit, outbox
 from app.services.clinics import email_taken
+from app.services.mail import get_mail_sender
 from app.services.security import hash_password, validate_new_password
 
 
@@ -61,6 +63,18 @@ async def create_superadmin(email: str, full_name: str, password: str) -> int:
     return 0
 
 
+async def send_emails() -> int:
+    """Send every queued email that is due (for a process without the worker)."""
+    settings = get_settings()
+    sent = 0
+    while handled := await outbox.send_due(get_sessionmaker(), get_mail_sender(), settings):
+        sent += handled
+        if handled < outbox.BATCH_SIZE:
+            break
+    print(f"{sent} queued email(s) handled.")
+    return 0
+
+
 async def _run(task: Coroutine[Any, Any, int]) -> int:
     try:
         return await task
@@ -78,7 +92,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     create.add_argument(
         "--password-stdin", action="store_true", help="read the password from stdin"
     )
+    commands.add_parser("send-emails", help="send the queued emails that are due")
     args = parser.parse_args(argv)
+    if args.command == "send-emails":
+        return asyncio.run(_run(send_emails()))
     if args.command == "create-superadmin":
         if "@" not in args.email or len(args.name.strip()) < 2:
             parser.error("a valid --email and --name are required")

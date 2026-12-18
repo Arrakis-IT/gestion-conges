@@ -161,6 +161,30 @@ Not taken from the law nor from an explicit request; kept easy to change
 - **Arrakis panel:** shows each clinic's administrator (name, e-mail, invitation pending), the
   number of non-archived employees and the last activity (latest page view of any account of
   the clinic). Nothing else about employees.
+- **Requests:** the employee requests vacation or special leave from today on (the cost and
+  the balance left on the first day are shown before sending) and declares a sickness for any
+  day of the contract. Half days (first day from the afternoon, last day until the morning)
+  for every type. An absence lasts three years at most. Vacation before the start date is a
+  start balance, not an absence; closed years refuse new absences.
+- **Overlaps:** an employee never has two absences on the same half day, except a sickness
+  within a vacation (pending or approved): once the sickness is confirmed, those vacation days
+  are given back.
+- **Cancellations:** the employee cancels a pending request or declared sickness, and asks
+  the administrator to cancel an approved vacation or special leave not over yet; a confirmed
+  sickness or a family leave is cancelled by the administrator only. The administrator can
+  cancel any approved absence.
+- **Administrator entries** (any type, past dates included) are approved directly (a sickness
+  is confirmed) and the employee gets an e-mail. Approving or recording beyond the balance
+  needs an express checkbox; the balance the administrator sees ignores the employee's other
+  pending requests.
+- **What colleagues see:** the anonymous notice and the team calendar use approved (or
+  confirmed) absences only; the notice appears in "anonymous notice" mode, the calendar (whole
+  team, "absent(e)" only) in "team calendar" mode.
+- **E-mail queue:** absence e-mails are queued in the transaction of the operation and sent
+  by a worker in the app process every `OUTBOX_INTERVAL_SECONDS` (30 s; `python -m app.cli
+  send-emails` does one pass). A failure is retried after 1 min, 5 min, 15 min, 1 h, 3 h,
+  6 h, then every 12 h, up to `MAIL_MAX_ATTEMPTS` (8); the e-mail is then shown as failed on
+  the administrator's home page, with "Renvoyer".
 
 ## Calculation engine
 

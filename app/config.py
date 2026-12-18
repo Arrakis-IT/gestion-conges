@@ -50,6 +50,9 @@ class Settings(BaseSettings):
     mail_sender_name: str = "Arrakis IT - Gestion des congés"
     # Failed emails are retried with a growing delay, up to this many attempts.
     mail_max_attempts: int = 8
+    # The app sends queued emails every this many seconds (0: no worker in this process, e.g.
+    # tests; the "send-emails" command can then be run by the daily task).
+    outbox_interval_seconds: int = 30
 
     # Dev email override (Mailpit)
     mail_dev_host: str | None = None

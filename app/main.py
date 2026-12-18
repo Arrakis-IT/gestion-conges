@@ -3,6 +3,7 @@
 
 """FastAPI application factory."""
 
+import asyncio
 import logging
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
@@ -18,7 +19,7 @@ from starlette.responses import Response
 
 from app import i18n
 from app.config import get_settings
-from app.db import dispose_engine
+from app.db import dispose_engine, get_sessionmaker
 from app.dependencies import RedirectError
 from app.i18n import gettext as _
 from app.middleware.client_ip import ClientIPMiddleware
@@ -26,7 +27,21 @@ from app.middleware.csrf import CSRFCookieMiddleware, verify_csrf
 from app.middleware.rate_limit import limiter
 from app.middleware.security_headers import SecurityHeadersMiddleware
 from app.observability import app_version, init_sentry
-from app.routers import account, admin, auth, clinic, employees, health, legal, pages, pwa
+from app.routers import (
+    absences,
+    account,
+    admin,
+    approvals,
+    auth,
+    clinic,
+    employees,
+    health,
+    legal,
+    pages,
+    pwa,
+)
+from app.services import outbox
+from app.services.mail import get_mail_sender
 from app.templating import APP_NAME, render
 from app.utils.logging import configure_logging
 
@@ -38,8 +53,16 @@ STATIC_DIR = Path(__file__).parent / "static"
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Startup / shutdown hooks."""
-    logger.info("Application starting (env=%s)", get_settings().app_env)
+    settings = get_settings()
+    logger.info("Application starting (env=%s)", settings.app_env)
+    worker = None
+    if settings.outbox_interval_seconds > 0:
+        worker = asyncio.create_task(
+            outbox.run_worker(get_sessionmaker(), get_mail_sender(), settings)
+        )
     yield
+    if worker is not None:
+        await outbox.stop_worker(worker)
     await dispose_engine()
     logger.info("Application stopped")
 
@@ -133,6 +156,8 @@ def create_app() -> FastAPI:
     app.include_router(admin.router)
     app.include_router(clinic.router)
     app.include_router(employees.router)
+    app.include_router(absences.router)
+    app.include_router(approvals.router)
     app.include_router(legal.router)
     app.include_router(pages.router)
     return app

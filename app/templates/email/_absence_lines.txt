@@ -1,0 +1,28 @@
+{#- Message of an absence email (spec 10): never the type of absence, except vacation.
+    Context: event, vacation, start, end, employee_name, reason. -#}
+{%- set s = start | date -%}{%- set e = end | date -%}
+{%- if event == "request_submitted" -%}
+{%- if vacation %}{{ _("%(name)s requests leave from %(start)s to %(end)s.", name=employee_name, start=s, end=e) }}{% else %}{{ _("%(name)s requests an absence from %(start)s to %(end)s.", name=employee_name, start=s, end=e) }}{% endif -%}
+{%- elif event == "absence_declared" -%}
+{{ _("%(name)s has declared an absence from %(start)s to %(end)s.", name=employee_name, start=s, end=e) }}
+{%- elif event == "cancelled_by_employee" -%}
+{%- if vacation %}{{ _("%(name)s has cancelled their leave request from %(start)s to %(end)s.", name=employee_name, start=s, end=e) }}{% else %}{{ _("%(name)s has cancelled their absence from %(start)s to %(end)s.", name=employee_name, start=s, end=e) }}{% endif -%}
+{%- elif event == "cancellation_requested" -%}
+{%- if vacation %}{{ _("%(name)s asks to cancel their approved leave from %(start)s to %(end)s.", name=employee_name, start=s, end=e) }}{% else %}{{ _("%(name)s asks to cancel their approved absence from %(start)s to %(end)s.", name=employee_name, start=s, end=e) }}{% endif -%}
+{%- elif event == "approved" -%}
+{%- if vacation %}{{ _("Your leave request from %(start)s to %(end)s has been approved.", start=s, end=e) }}{% else %}{{ _("Your absence request from %(start)s to %(end)s has been approved.", start=s, end=e) }}{% endif -%}
+{%- elif event == "rejected" -%}
+{%- if vacation %}{{ _("Your leave request from %(start)s to %(end)s has been rejected.", start=s, end=e) }}{% else %}{{ _("Your absence request from %(start)s to %(end)s has been rejected.", start=s, end=e) }}{% endif -%}
+{%- elif event == "confirmed" -%}
+{{ _("Your absence from %(start)s to %(end)s has been confirmed.", start=s, end=e) }}
+{%- elif event == "updated" -%}
+{{ _("Your absence has been changed: it now runs from %(start)s to %(end)s.", start=s, end=e) }}
+{%- elif event == "recorded" -%}
+{%- if vacation %}{{ _("Leave from %(start)s to %(end)s has been recorded for you.", start=s, end=e) }}{% else %}{{ _("An absence from %(start)s to %(end)s has been recorded for you.", start=s, end=e) }}{% endif -%}
+{%- elif event == "cancellation_accepted" -%}
+{%- if vacation %}{{ _("The cancellation of your leave from %(start)s to %(end)s has been accepted.", start=s, end=e) }}{% else %}{{ _("The cancellation of your absence from %(start)s to %(end)s has been accepted.", start=s, end=e) }}{% endif -%}
+{%- elif event == "cancellation_refused" -%}
+{%- if vacation %}{{ _("The cancellation of your leave from %(start)s to %(end)s has been refused: it remains approved.", start=s, end=e) }}{% else %}{{ _("The cancellation of your absence from %(start)s to %(end)s has been refused: it remains approved.", start=s, end=e) }}{% endif -%}
+{%- elif event == "cancelled_by_admin" -%}
+{%- if vacation %}{{ _("Your leave from %(start)s to %(end)s has been cancelled by the administrator.", start=s, end=e) }}{% else %}{{ _("Your absence from %(start)s to %(end)s has been cancelled by the administrator.", start=s, end=e) }}{% endif -%}
+{%- endif -%}

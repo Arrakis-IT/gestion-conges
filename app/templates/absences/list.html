@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "partials/_absence_macros.html" import absence_period, status_badge with context %}
+{% block title %}{{ _("My absences") }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <h1>{{ _("My absences") }}</h1>
+    <div class="badges">
+      <a href="/absences/nouvelle" class="button primary">{{ _("Request leave") }}</a>
+      <a href="/absences/nouvelle?type=maladie" class="button">{{ _("Declare a sickness") }}</a>
+    </div>
+  </div>
+  <div class="table-scroll">
+  <table class="table">
+    <thead><tr><th>{{ _("Dates") }}</th><th>{{ _("Type") }}</th><th>{{ _("Status") }}</th><th>{{ _("Sent on") }}</th><th class="actions"><span class="visually-hidden">{{ _("Actions") }}</span></th></tr></thead>
+    <tbody>
+    {% for a in rows %}
+      <tr>
+        <td>{{ absence_period(a) }}</td>
+        <td>{{ kind_labels[a.kind] | tr }}</td>
+        <td>{{ status_badge(a, status_labels) }}
+          {% if a.rejection_reason %}<div class="small muted">{{ _("Reason: %(reason)s", reason=a.rejection_reason) }}</div>{% endif %}</td>
+        <td>{{ a.submitted_at | datetime("short") }}</td>
+        <td class="actions">
+          {% if can_cancel[a.id] %}
+          <details class="confirm">
+            <summary>{% if a.status.value == "pending" %}{{ _("Cancel") }}{% else %}{{ _("Ask to cancel") }}{% endif %}</summary>
+            <form method="post" action="/absences/{{ a.id }}/annuler">
+              {{ csrf_input(request) }}
+              <button type="submit" class="danger">{% if a.status.value == "pending" %}{{ _("Confirm the cancellation") }}{% else %}{{ _("Send the cancellation request") }}{% endif %}</button>
+            </form>
+          </details>
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="muted">{{ _("No absence yet.") }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

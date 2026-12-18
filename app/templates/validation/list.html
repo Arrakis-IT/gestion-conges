@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "partials/_absence_macros.html" import absence_period with context %}
+{% block title %}{{ _("To decide") }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>{{ _("To decide") }}</h1>
+  {% set sections = [
+    ("requests", _("Requests to decide")),
+    ("sicknesses", _("Sicknesses to confirm")),
+    ("cancellations", _("Cancellations to decide")),
+  ] %}
+  {% for key, title in sections %}
+    <h2>{{ title }} <span class="badge">{{ groups[key] | length }}</span></h2>
+    {% if groups[key] %}
+    <ul class="request-list">
+      {% for a, u in groups[key] %}
+        <li>
+          <a href="/validation/{{ a.id }}"><strong>{{ u.full_name }}</strong> — {{ kind_labels[a.kind] | tr }}</a>
+          <div class="small">{{ absence_period(a) }}</div>
+          <div class="small muted">{{ _("Sent on %(date)s", date=a.submitted_at | datetime("short")) }}</div>
+        </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="muted small">{{ _("Nothing to decide.") }}</p>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endblock %}

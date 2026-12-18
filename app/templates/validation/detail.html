@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% from "partials/_absence_macros.html" import absence_period, status_badge with context %}
+{% block title %}{{ user.full_name }} — {{ kind_labels[absence.kind] | tr }}{% endblock %}
+{% block content %}
+{% set pending = absence.status == AbsenceStatus.PENDING %}
+{% set icon, light_text = lights[staffing.light.value] %}
+<section class="panel narrow">
+  <p class="small"><a href="/validation">← {{ _("To decide") }}</a> · <a href="/employes/{{ employee.id }}">{{ user.full_name }}</a></p>
+  <h1>{{ user.full_name }}</h1>
+  <p><strong>{{ kind_labels[absence.kind] | tr }}</strong> · {{ status_badge(absence, status_labels) }}</p>
+  {% include "partials/_alert.html" %}
+
+  {% if absence.status in (AbsenceStatus.PENDING, AbsenceStatus.APPROVED) %}
+  <div class="light light-{{ staffing.light.value }}" role="status">
+    <span class="light-icon" aria-hidden="true">{{ icon }}</span>
+    <span>{{ light_text | tr }}</span>
+  </div>
+  {% endif %}
+
+  <dl class="facts">
+    <dt>{{ _("Dates") }}</dt><dd>{{ absence_period(absence) }}</dd>
+    <dt>{{ _("Sent on") }}</dt><dd>{{ absence.submitted_at | datetime("short") }}</dd>
+    <dt>{{ _("Position") }}</dt><dd>{{ staffing.position.name }}{% if staffing.position.min_present is not none %} · {{ _("minimum %(n)s present", n=staffing.position.min_present) }}{% endif %}</dd>
+    {% if cost %}
+      <dt>{{ _("Working days") }}</dt><dd>{{ cost.days | length }}</dd>
+      <dt>{% if cost.deducts %}{{ _("Hours deducted") }}{% else %}{{ _("Hours not worked") }}{% endif %}</dt><dd>{{ cost.hours | hours_days }}</dd>
+      {% if cost.deducts %}<dt>{{ _("Balance left if approved") }}</dt><dd>{{ cost.remaining | hours_days }}</dd>{% endif %}
+    {% endif %}
+    {% if decider %}<dt>{{ _("Decided by") }}</dt><dd>{{ decider.full_name }}, {{ absence.decided_at | datetime("short") }}</dd>{% endif %}
+    {% if absence.rejection_reason %}<dt>{{ _("Reason") }}</dt><dd>{{ absence.rejection_reason }}</dd>{% endif %}
+    {% if absence.negative_balance_confirmed %}<dt>{{ _("Balance") }}</dt><dd>{{ _("Negative balance accepted") }}</dd>{% endif %}
+  </dl>
+  {% if cost_error %}<div class="alert alert-warn" role="alert">{{ cost_error }}</div>{% endif %}
+  {% if cost and cost.missing > 0 %}<div class="alert alert-warn" role="alert">{{ _("The balance is short of %(hours)s for this vacation.", hours=cost.missing | hours) }}</div>{% endif %}
+  {% if is_sickness %}<p class="muted small">{{ _("Confirming a sickness gives back the vacation days it covers.") }}</p>{% endif %}
+</section>
+
+{% if absence.status in (AbsenceStatus.PENDING, AbsenceStatus.APPROVED) %}
+<section class="panel narrow">
+  <h2>{{ _("Same position, day by day") }}</h2>
+  {% if not staffing.result.days %}
+    <p class="muted small">{{ _("No working day of the employee in this period.") }}</p>
+  {% else %}
+  <ul class="day-lights">
+    {% for day in staffing.result.days %}
+      {% set d_icon, d_text = lights[day.light.value] %}
+      <li class="light-{{ day.light.value }}">
+        <div class="day-head"><span class="light-icon" aria-hidden="true">{{ d_icon }}</span> <strong>{{ day.date | date("EEEE d MMMM") }}</strong> <span class="visually-hidden">{{ d_text | tr }}</span></div>
+        {% for slot in day.slots %}
+          <div class="small">
+            {{ _("Morning") if slot.slot.value == "morning" else _("Afternoon") }} :
+            {{ ngettext("%(num)s present if approved", "%(num)s present if approved", slot.present_after) }}{% if slot.minimum is not none %} / {{ _("minimum %(n)s", n=slot.minimum) }}{% endif %}
+            {% for c in slot.coincidences %}
+              <div>· {{ staffing.name(c) }} — {% if c.confirmed %}<span class="badge ok">{{ _("approved") }}</span>{% else %}<span class="badge warn">{{ _("pending") }}</span>{% endif %} <span class="muted">{{ _("sent on %(date)s", date=c.submitted_at | datetime("short")) }}</span></div>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="panel narrow">
+  <h2>{{ _("Decision") }}</h2>
+  {% if pending and is_request %}
+    <form method="post" action="/validation/{{ absence.id }}/approuver" class="stack">
+      {{ csrf_input(request) }}
+      {% if (cost and cost.missing > 0) or missing %}
+        <div class="checkbox">
+          <input type="checkbox" id="confirm_negative" name="confirm_negative" value="1">
+          <label for="confirm_negative">{{ _("I accept a negative balance for this vacation.") }}</label>
+        </div>
+      {% endif %}
+      <button type="submit" class="primary">{{ _("Approve") }}</button>
+    </form>
+    <form method="post" action="/validation/{{ absence.id }}/refuser" class="stack">
+      {{ csrf_input(request) }}
+      <label for="reason">{{ _("Reason for the rejection (seen by the employee)") }}</label>
+      <textarea id="reason" name="reason" rows="2" maxlength="500" required>{{ reason }}</textarea>
+      <button type="submit" class="danger">{{ _("Reject") }}</button>
+    </form>
+  {% elif is_sickness and absence.status in (AbsenceStatus.PENDING, AbsenceStatus.APPROVED) %}
+    <form method="post" action="/validation/{{ absence.id }}/confirmer" class="stack">
+      {{ csrf_input(request) }}
+      {% set f = form if form.start_date else {"start_date": absence.start_date.isoformat(), "end_date": absence.end_date.isoformat(), "start_half": absence.start_half.value, "end_half": absence.end_half.value} %}
+      {% set kinds = {absence.kind: kind_labels[absence.kind]} %}
+      {% include "partials/_absence_fields.html" %}
+      <button type="submit" class="primary">{% if pending %}{{ _("Confirm") }}{% else %}{{ _("Change the dates") }}{% endif %}</button>
+    </form>
+  {% endif %}
+  {% if absence.cancellation_requested_at and absence.status == AbsenceStatus.APPROVED %}
+    <p>{{ _("The employee asks to cancel this absence (%(date)s).", date=absence.cancellation_requested_at | datetime("short")) }}</p>
+    <div class="badges">
+      <form method="post" action="/validation/{{ absence.id }}/annulation" class="inline">
+        {{ csrf_input(request) }}<input type="hidden" name="accept" value="1">
+        <button type="submit" class="primary">{{ _("Accept the cancellation") }}</button>
+      </form>
+      <form method="post" action="/validation/{{ absence.id }}/annulation" class="inline">
+        {{ csrf_input(request) }}<input type="hidden" name="accept" value="0">
+        <button type="submit">{{ _("Refuse the cancellation") }}</button>
+      </form>
+    </div>
+  {% endif %}
+  {% if absence.status == AbsenceStatus.APPROVED %}
+    <details class="confirm">
+      <summary>{{ _("Cancel this absence") }}</summary>
+      <form method="post" action="/validation/{{ absence.id }}/annuler">
+        {{ csrf_input(request) }}
+        <button type="submit" class="danger">{{ _("Confirm the cancellation") }}</button>
+      </form>
+    </details>
+  {% endif %}
+  {% if absence.status in (AbsenceStatus.REJECTED, AbsenceStatus.CANCELLED) %}
+    <p class="muted small">{{ _("No decision is pending.") }}</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{% if sickness %}{{ _("Declare a sickness") }}{% else %}{{ _("Request leave") }}{% endif %}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <p class="small"><a href="/absences">← {{ _("My absences") }}</a></p>
+  <h1>{% if sickness %}{{ _("Declare a sickness") }}{% else %}{{ _("Request leave") }}{% endif %}</h1>
+  {% if sickness %}
+    <div class="alert alert-warn" role="note"><strong>{{ _("Declaring it here does not replace notifying your employer nor sending the medical certificate.") }}</strong></div>
+    <p class="muted small">{{ _("Give the first day and the expected last day. The administrator confirms it and can correct or extend it.") }}</p>
+  {% endif %}
+  {% include "partials/_alert.html" %}
+  {% set f = form %}
+  <form method="post" action="/absences" class="stack">
+    {{ csrf_input(request) }}
+    {% include "partials/_absence_fields.html" %}
+    <button type="submit">{{ _("Check") }}</button>
+  </form>
+  {% if preview %}
+    {% include "partials/_preview.html" %}
+    {% if preview.missing <= 0 %}
+    <form method="post" action="/absences" class="stack">
+      {{ csrf_input(request) }}
+      {% include "partials/_hidden_period.html" %}
+      <input type="hidden" name="confirm" value="1">
+      <button type="submit" class="primary">{% if sickness %}{{ _("Send the declaration") }}{% else %}{{ _("Send the request") }}{% endif %}</button>
+    </form>
+    {% else %}
+      <p class="small">{{ _("Change the dates, or ask the administrator.") }}</p>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -13,7 +13,7 @@
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 
 import pytest
@@ -23,11 +23,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
 from app.db import get_sessionmaker
-from app.engine.enums import BucketKind, Role
+from app.engine.enums import AbsenceKind, AbsenceStatus, BucketKind, EmailStatus, Role
 from app.models import (
+    Absence,
     AuditLog,
     BalanceBucket,
     Clinic,
+    EmailOutbox,
     Employee,
     Position,
     User,
@@ -143,6 +145,9 @@ class World:
     position_b: uuid.UUID
     schedule_b: uuid.UUID
     bucket_b: uuid.UUID
+    absence_b: uuid.UUID  # pending vacation of clinic B
+    approved_b: uuid.UUID  # approved vacation of clinic B (cancellation asked)
+    email_b: uuid.UUID  # failed email of clinic B
 
 
 @pytest.fixture
@@ -165,6 +170,20 @@ async def world(db: AsyncSession) -> World:
         expires_on=date(2026, 3, 31),
     )
     db.add(bucket_b)
+    absence_b = _absence(b.id, record_b.id, AbsenceStatus.PENDING, date(2026, 9, 7))
+    approved_b = _absence(b.id, record_b.id, AbsenceStatus.APPROVED, date(2026, 10, 5))
+    approved_b.cancellation_requested_at = datetime.now(UTC)
+    email_b = EmailOutbox(
+        clinic_id=b.id,
+        user_id=admin_b.id,
+        to_address=admin_b.email,
+        template="request_submitted",
+        subject="s",
+        body_text="t",
+        status=EmailStatus.FAILED,
+        attempts=8,
+    )
+    db.add_all([absence_b, approved_b, email_b])
     session_b = await create_session(db, admin_b, get_settings())
     await db.commit()
     return World(
@@ -180,6 +199,20 @@ async def world(db: AsyncSession) -> World:
         position_b=record_b.position_id,
         schedule_b=later_b.id,
         bucket_b=bucket_b.id,
+        absence_b=absence_b.id,
+        approved_b=approved_b.id,
+        email_b=email_b.id,
+    )
+
+
+def _absence(clinic_id, employee_id, status, start) -> Absence:  # type: ignore[no-untyped-def]
+    return Absence(
+        clinic_id=clinic_id,
+        employee_id=employee_id,
+        kind=AbsenceKind.VACATION,
+        status=status,
+        start_date=start,
+        end_date=start + timedelta(days=1),
     )
 
 
@@ -215,6 +248,19 @@ ROUTE_CASES: dict[tuple[str, str], ParamsFor] = {
         {"employee_id": w.record_b, "bucket_id": w.bucket_b},
         {"employee_id": w.record_a, "bucket_id": w.bucket_b},
     ],
+    ("GET", "/employes/{employee_id}/absences/nouvelle"): lambda w: [{"employee_id": w.record_b}],
+    ("POST", "/employes/{employee_id}/absences"): lambda w: [{"employee_id": w.record_b}],
+    ("POST", "/absences/{absence_id}/annuler"): lambda w: [
+        {"absence_id": w.absence_b},
+        {"absence_id": w.approved_b},
+    ],
+    ("GET", "/validation/{absence_id}"): lambda w: [{"absence_id": w.absence_b}],
+    ("POST", "/validation/{absence_id}/approuver"): lambda w: [{"absence_id": w.absence_b}],
+    ("POST", "/validation/{absence_id}/refuser"): lambda w: [{"absence_id": w.absence_b}],
+    ("POST", "/validation/{absence_id}/confirmer"): lambda w: [{"absence_id": w.absence_b}],
+    ("POST", "/validation/{absence_id}/annulation"): lambda w: [{"absence_id": w.approved_b}],
+    ("POST", "/validation/{absence_id}/annuler"): lambda w: [{"absence_id": w.approved_b}],
+    ("POST", "/emails/{email_id}/renvoyer"): lambda w: [{"email_id": w.email_b}],
 }
 # Routes whose path parameter is not an identifier of clinic data (tested elsewhere).
 NOT_IDENTIFIERS = {
@@ -235,6 +281,12 @@ FORM_FIELDS = {
     "hours": "8",
     "expires_on": "2026-12-31",
     **{f"hours_{d}": "4" for d in range(5)},
+    "start_date": "2026-09-07",
+    "end_date": "2026-09-08",
+    "reason": "Motif",
+    "accept": "1",
+    "confirm": "1",
+    "confirm_negative": "1",
 }
 
 
@@ -297,6 +349,34 @@ async def test_requests_of_another_clinic_change_nothing(client, world):
         assert {s.id for s in record_b.schedules} >= {world.schedule_b}
         assert all(d.hours == 8 for s in record_b.schedules for d in s.days if d.weekday < 5)
         assert len(record_b.schedules) == 2
+        absence_b = await raw.get(Absence, world.absence_b)
+        assert absence_b is not None and absence_b.status == AbsenceStatus.PENDING
+        approved_b = await raw.get(Absence, world.approved_b)
+        assert approved_b is not None and approved_b.status == AbsenceStatus.APPROVED
+        assert approved_b.cancellation_requested_at is not None
+        email_b = await raw.get(EmailOutbox, world.email_b)
+        assert email_b is not None and email_b.status == EmailStatus.FAILED
+        # Nothing recorded for B's employee by A's administrator.
+        assert (
+            await raw.scalar(
+                select(func.count(Absence.id)).where(Absence.employee_id == world.record_b)
+            )
+            == 2
+        )
+
+
+async def test_absence_of_a_colleague_of_the_same_clinic_is_404(client, world):
+    """An employee cannot cancel a colleague's absence, even in their own clinic."""
+    a_id = (await world.db.get(User, world.admin_a.id)).clinic_id  # type: ignore[union-attr]
+    colleague = await make_employee(world.db, await world.db.get_one(Clinic, a_id))
+    absence = _absence(a_id, colleague.id, AbsenceStatus.PENDING, date(2026, 9, 7))
+    world.db.add(absence)
+    await world.db.commit()
+    await sign_in(client, world.db, world.employee_a)
+    response = await client.post(f"/absences/{absence.id}/annuler", data=with_csrf())
+    assert response.status_code == 404
+    await world.db.refresh(absence)
+    assert absence.status == AbsenceStatus.PENDING
 
 
 async def test_session_of_another_user_of_the_same_clinic_is_404(client, world):

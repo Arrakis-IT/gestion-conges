@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Record an absence") }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <p class="small"><a href="/employes/{{ employee.id }}">← {{ user.full_name }}</a></p>
+  <h1>{{ _("Record an absence") }}</h1>
+  <p class="muted small">{{ _("Recorded as approved (a sickness as confirmed). The employee receives an email.") }}</p>
+  {% include "partials/_alert.html" %}
+  {% set f = form %}
+  <form method="post" action="/employes/{{ employee.id }}/absences" class="stack">
+    {{ csrf_input(request) }}
+    {% include "partials/_absence_fields.html" %}
+    <button type="submit">{{ _("Check") }}</button>
+  </form>
+  {% if preview %}
+    {% include "partials/_preview.html" %}
+    <form method="post" action="/employes/{{ employee.id }}/absences" class="stack">
+      {{ csrf_input(request) }}
+      {% include "partials/_hidden_period.html" %}
+      <input type="hidden" name="confirm" value="1">
+      {% if preview.missing > 0 %}
+        <div class="checkbox">
+          <input type="checkbox" id="confirm_negative" name="confirm_negative" value="1">
+          <label for="confirm_negative">{{ _("I accept a negative balance for this vacation.") }}</label>
+        </div>
+      {% endif %}
+      <button type="submit" class="primary">{{ _("Record the absence") }}</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

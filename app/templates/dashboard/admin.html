@@ -4,12 +4,44 @@
 <section class="panel">
   <h1>{{ auth.clinic.name }}</h1>
   <div class="kpis">
+    <a class="kpi" href="/validation"><span class="kpi-label">{{ _("Requests to decide") }}</span><span class="kpi-value">{{ pending.requests | length }}</span></a>
+    <a class="kpi" href="/validation"><span class="kpi-label">{{ _("Sicknesses to confirm") }}</span><span class="kpi-value">{{ pending.sicknesses | length }}</span></a>
+    <a class="kpi" href="/validation"><span class="kpi-label">{{ _("Cancellations to decide") }}</span><span class="kpi-value">{{ pending.cancellations | length }}</span></a>
     <a class="kpi" href="/employes"><span class="kpi-label">{{ _("Employees") }}</span><span class="kpi-value">{{ employee_count }}</span></a>
-    <a class="kpi" href="/postes"><span class="kpi-label">{{ _("Positions") }}</span><span class="kpi-value">{{ position_count }}</span></a>
   </div>
   {% if not position_count %}
     <p>{{ _("To start: check the clinic settings, create the positions, then the employees.") }}</p>
   {% endif %}
-  <p class="muted">{{ _("Pending requests, sick leaves to confirm, expiring balances and closures will appear here.") }}</p>
+  <p class="muted small">{{ _("Expiring balances and year-end closures will appear here.") }}</p>
 </section>
+{% if emails %}
+<section class="panel">
+  <h2>{{ _("Emails not delivered") }}</h2>
+  <p class="muted small">{{ _("The operation itself is saved. Emails are retried automatically; after several failures they stop and can be sent again.") }}</p>
+  <div class="table-scroll">
+  <table class="table">
+    <thead><tr><th>{{ _("Email") }}</th><th>{{ _("Recipient") }}</th><th>{{ _("Created") }}</th><th>{{ _("Attempts") }}</th><th>{{ _("Status") }}</th><th class="actions"><span class="visually-hidden">{{ _("Actions") }}</span></th></tr></thead>
+    <tbody>
+    {% for e in emails %}
+      <tr>
+        <td>{{ (email_labels.get(e.template) or e.template) | tr }}</td>
+        <td>{{ e.to_address }}</td>
+        <td>{{ e.created_at | datetime("short") }}</td>
+        <td class="num">{{ e.attempts }}</td>
+        <td>{% if e.status == EmailStatus.FAILED %}<span class="badge warn">{{ _("Failed") }}</span>{% else %}<span class="badge">{{ _("Retrying") }}</span>{% endif %}</td>
+        <td class="actions">
+          {% if e.status == EmailStatus.FAILED %}
+          <form method="post" action="/emails/{{ e.id }}/renvoyer" class="inline">
+            {{ csrf_input(request) }}
+            <button type="submit">{{ _("Send again") }}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

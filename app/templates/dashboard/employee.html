@@ -1,12 +1,35 @@
 {% extends "base.html" %}
+{% from "partials/_absence_macros.html" import absence_period, status_badge with context %}
 {% block title %}{{ _("Home") }}{% endblock %}
 {% block content %}
 <section class="panel narrow">
   <h1>{{ _("My leave") }}</h1>
   {% if balance %}
+    <div class="badges actions-bar">
+      <a href="/absences/nouvelle" class="button primary">{{ _("Request leave") }}</a>
+      <a href="/absences/nouvelle?type=maladie" class="button">{{ _("Declare a sickness") }}</a>
+      {% if team_calendar %}<a href="/equipe" class="button">{{ _("Team calendar") }}</a>{% endif %}
+    </div>
     {% include "partials/_balance.html" %}
   {% else %}
     <p class="muted">{{ _("Your employee record is not set up yet.") }}</p>
   {% endif %}
 </section>
+{% if balance %}
+<section class="panel narrow">
+  <div class="panel-header">
+    <h2>{{ _("Coming and current absences") }}</h2>
+    <a href="/absences" class="small">{{ _("All my absences") }}</a>
+  </div>
+  {% if upcoming %}
+  <ul class="request-list">
+    {% for a in upcoming %}
+      <li><strong>{{ kind_labels[a.kind] | tr }}</strong> · {{ status_badge(a, status_labels) }}<div class="small">{{ absence_period(a) }}</div></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+    <p class="muted small">{{ _("No absence planned.") }}</p>
+  {% endif %}
+</section>
+{% endif %}
 {% endblock %}

@@ -148,3 +148,13 @@ def require_admin(auth: ClinicAuth) -> AuthContext:
 
 
 AdminAuth = Annotated[AuthContext, Depends(require_admin)]
+
+
+def require_employee(auth: ClinicAuth) -> AuthContext:
+    """Employee of a clinic (the administrator has no requests of their own)."""
+    if auth.user.is_admin:
+        raise HTTPException(status.HTTP_404_NOT_FOUND)
+    return auth
+
+
+EmployeeAuth = Annotated[AuthContext, Depends(require_employee)]

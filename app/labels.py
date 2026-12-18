@@ -80,3 +80,36 @@ WEEKDAY_LABELS: tuple[str, ...] = (
     gettext_noop("Saturday"),
     gettext_noop("Sunday"),
 )
+
+# Traffic light of the approval screen: always shown with its text (never by colour only).
+LIGHT_LABELS: dict[int, tuple[str, str]] = {
+    0: ("✓", gettext_noop("Green: nobody at the same position coincides")),
+    1: ("!", gettext_noop("Amber: someone coincides, the minimum is respected")),
+    2: ("✕", gettext_noop("Red: below the position's minimum if approved")),
+}
+
+# Queued emails, as shown to the administrator when one fails (never the absence type).
+EMAIL_EVENT_LABELS: dict[str, str] = {
+    "request_submitted": gettext_noop("New request (to you)"),
+    "absence_declared": gettext_noop("Absence declared (to you)"),
+    "cancelled_by_employee": gettext_noop("Request cancelled (to you)"),
+    "cancellation_requested": gettext_noop("Cancellation requested (to you)"),
+    "approved": gettext_noop("Request approved"),
+    "rejected": gettext_noop("Request rejected"),
+    "confirmed": gettext_noop("Absence confirmed"),
+    "updated": gettext_noop("Absence changed"),
+    "recorded": gettext_noop("Absence recorded"),
+    "cancellation_accepted": gettext_noop("Cancellation accepted"),
+    "cancellation_refused": gettext_noop("Cancellation refused"),
+    "cancelled_by_admin": gettext_noop("Absence cancelled"),
+}
+
+# Short codes of the administrator's calendar (with a legend).
+ABSENCE_KIND_CODES: dict[AbsenceKind, str] = {
+    AbsenceKind.VACATION: gettext_noop("Vac"),
+    AbsenceKind.SPECIAL_LEAVE: gettext_noop("SpL"),
+    AbsenceKind.SICKNESS: gettext_noop("Sick"),
+    AbsenceKind.MATERNITY: gettext_noop("Mat"),
+    AbsenceKind.FOSTERING: gettext_noop("Fost"),
+    AbsenceKind.PARENTAL_FULL: gettext_noop("Par"),
+}

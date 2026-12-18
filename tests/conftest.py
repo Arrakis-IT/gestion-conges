@@ -27,6 +27,7 @@ os.environ["APP_BASE_URL"] = "http://testserver"
 os.environ["SENTRY_DSN"] = ""
 os.environ["TRUSTED_PROXIES"] = ""
 os.environ["DEFAULT_LOCALE"] = "fr"
+os.environ["OUTBOX_INTERVAL_SECONDS"] = "0"  # tests run the queue explicitly
 
 from alembic.config import Config
 from httpx import ASGITransport, AsyncClient, Response

@@ -486,6 +486,29 @@ el README:
   avisa del recálculo y de posibles saldos negativos.
 - «Última actividad» del panel de Arrakis: la última página vista por cualquier cuenta del
   consultorio. «Número de empleados»: fichas no archivadas.
+- Solicitudes del empleado: vacaciones y permisos desde hoy (antes de enviar ve las horas y el
+  saldo restante el primer día); la enfermedad, cualquier día del contrato. Medias jornadas en
+  todos los tipos. Una ausencia dura como máximo tres años. Las vacaciones anteriores al
+  arranque son saldo inicial, no ausencias; un año cerrado no admite ausencias nuevas.
+- Solapamientos: nunca dos ausencias del mismo empleado en la misma media jornada, salvo una
+  enfermedad dentro de unas vacaciones (pendientes o aprobadas), que las devuelve al
+  confirmarse.
+- Anulaciones: el empleado anula una solicitud pendiente o una enfermedad declarada y pide la
+  anulación de vacaciones o permisos aprobados que no han terminado; una enfermedad confirmada
+  o un permiso familiar solo los anula el administrador, que puede anular cualquier ausencia
+  aprobada.
+- Ausencias registradas por el administrador (cualquier tipo, también fechas pasadas): quedan
+  aprobadas (la enfermedad, confirmada) y el empleado recibe un email. Aprobar o registrar por
+  encima del saldo exige marcar la casilla de saldo negativo; el saldo que ve el administrador
+  no cuenta las demás solicitudes pendientes del empleado.
+- Compañeros: el aviso anónimo y el calendario del equipo solo usan ausencias aprobadas o
+  confirmadas. El aviso aparece en el modo «aviso anónimo»; el calendario (todo el equipo,
+  solo «absent(e)»), en el modo «calendario del equipo».
+- Cola de emails: los emails de ausencias se guardan en la misma transacción y los envía un
+  proceso de la app cada 30 s (`OUTBOX_INTERVAL_SECONDS`; `python -m app.cli send-emails` hace
+  una pasada). Reintentos a 1 min, 5 min, 15 min, 1 h, 3 h, 6 h y luego cada 12 h, hasta
+  `MAIL_MAX_ATTEMPTS` (8); después aparece como fallido en el inicio del administrador, con
+  «Renvoyer».
 
 ## 18. Fuentes legales
 

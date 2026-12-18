@@ -677,3 +677,36 @@ legend { font-weight: 600; padding: 0 4px; }
 .week-table th[scope="row"] label { margin: 0; text-transform: none; letter-spacing: normal; font-size: 14px; }
 .year-selector { display: flex; gap: 6px; align-items: center; margin: 0 0 12px; }
 .year-selector select { width: auto; }
+
+/* --- Absences (phase 5) ------------------------------------------------------------ */
+.actions-bar { margin: 0 0 12px; }
+.preview { margin-top: 16px; }
+.request-list { list-style: none; margin: 0; padding: 0; }
+.request-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.request-list li:last-child { border-bottom: none; }
+/* Traffic light: colour AND icon AND text (never colour only). */
+.light { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 4px; margin: 8px 0 12px; font-weight: 600; }
+.light-icon { display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 50%; font-weight: 700; color: #fff; flex: none; }
+.light.light-0 { background: var(--accent-soft); color: var(--accent); }
+.light.light-1 { background: var(--warn-soft); color: var(--warn); }
+.light.light-2 { background: var(--err-soft); color: var(--err); }
+.light-0 .light-icon { background: var(--accent); }
+.light-1 .light-icon { background: var(--warn); }
+.light-2 .light-icon { background: var(--err); }
+.day-lights { list-style: none; margin: 0; padding: 0; }
+.day-lights li { padding: 8px 10px; border-left: 4px solid var(--line); margin-bottom: 6px; background: var(--surface); }
+.day-lights li.light-0 { border-left-color: var(--accent); }
+.day-lights li.light-1 { border-left-color: var(--warn); }
+.day-lights li.light-2 { border-left-color: var(--err); }
+.day-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.day-head .light-icon { width: 22px; height: 22px; font-size: 13px; }
+/* Team calendar */
+.team-calendar th, .team-calendar td { padding: 4px 3px; text-align: center; font-size: 12px; min-width: 30px; }
+.team-calendar th[scope="row"] { text-align: left; min-width: 140px; }
+.team-calendar .day .dow { display: block; color: var(--ink-faint); font-weight: 400; }
+.team-calendar .weekend { background: var(--weekend); }
+.team-calendar .holiday { background: var(--holiday); }
+.team-calendar td.absent { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.team-calendar td.absent.pending { background: var(--warn-soft); color: var(--warn); }
+.team-calendar td.absent .small { display: block; font-weight: 400; }
+.pager h2 { margin: 0; }

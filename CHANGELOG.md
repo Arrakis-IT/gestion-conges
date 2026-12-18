@@ -27,6 +27,22 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Requests and absences (phase 5): vacation and special leave requests with the cost and
+  the balance left shown before sending; sickness declaration with the reminder that it does
+  not replace the employer notice nor the medical certificate; pending requests reserve
+  hours, approved ones consume them, confirmed sicknesses give vacation days back.
+- Approval screen: days, hours, balance left, submission date, colleagues of the same position
+  day by day ("validée" / "en attente", with their submission date) and the traffic light per
+  half day and overall (colour, icon and text); approval re-checks balance and overlaps in one
+  transaction; a negative balance needs an express confirmation; rejection with a proposed,
+  editable reason that names neither the colleague nor the type.
+- Sickness confirmation with date correction or extension; cancellations (employee, request
+  to cancel an approved absence, administrator); administrator entries of every type.
+- E-mail queue with retries and failures shown to the administrator (resend); e-mails never
+  name the absence type except vacation.
+- Monthly calendar for the administrator (filter by position, holidays) and team calendar for
+  employees ("absent(e)" only), or the anonymous notice, as configured.
+- Holiday method explained under "En savoir plus" in the clinic settings.
 - Start date in the application required for an employee hired before being added (proposed
   1 January of the current year), the hire date otherwise. Migration `0003` sets it for the
   existing employees and flags the defaulted ones for review on their record.

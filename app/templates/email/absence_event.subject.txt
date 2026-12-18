@@ -1,0 +1,6 @@
+{%- if event in ("request_submitted", "absence_declared", "cancelled_by_employee", "cancellation_requested") -%}
+{%- if vacation and event == "request_submitted" %}{{ _("New leave request") }}{% elif event == "request_submitted" %}{{ _("New absence request") }}{% elif event == "absence_declared" %}{{ _("Absence declared") }}{% elif event == "cancelled_by_employee" %}{{ _("Request cancelled") }}{% else %}{{ _("Cancellation requested") }}{% endif %} — {{ employee_name }}
+{%- elif event == "approved" %}{% if vacation %}{{ _("Leave approved") }}{% else %}{{ _("Absence approved") }}{% endif %}
+{%- elif event == "rejected" %}{% if vacation %}{{ _("Leave request rejected") }}{% else %}{{ _("Absence request rejected") }}{% endif %}
+{%- elif event in ("confirmed", "updated", "recorded") %}{% if vacation %}{{ _("Your leave") }}{% else %}{{ _("Your absence") }}{% endif %}
+{%- else %}{{ _("Cancellation") }}{% endif %}

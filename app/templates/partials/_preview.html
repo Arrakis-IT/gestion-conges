@@ -1,0 +1,27 @@
+{#- What an absence costs. `preview`: services.absences.Preview, `missing`: hours over the
+    balance the administrator must confirm (optional). -#}
+<div class="preview" aria-live="polite">
+  <h2>{{ _("Summary") }}</h2>
+  <dl class="facts">
+    <dt>{{ _("Working days covered") }}</dt><dd>{{ preview.days | length }}</dd>
+    <dt>{% if preview.deducts %}{{ _("Hours deducted") }}{% else %}{{ _("Hours not worked") }}{% endif %}</dt><dd>{{ preview.hours | hours_days }}</dd>
+    {% if preview.deducts %}
+      <dt>{{ _("Balance left on %(date)s", date=preview.data.start | date) }}</dt><dd>{{ preview.remaining | hours_days }}</dd>
+    {% endif %}
+  </dl>
+  {% if not preview.deducts and preview.data.kind.value != "vacation" %}
+    <p class="muted small">{{ _("This absence is not deducted from the vacation balance.") }}</p>
+  {% endif %}
+  {% if preview.by_bucket %}
+    <table class="table">
+      <thead><tr><th>{{ _("Taken from") }}</th><th class="num">{{ _("Hours") }}</th></tr></thead>
+      <tbody>{% for label, h in preview.by_bucket %}<tr><td>{{ label }}</td><td class="num">{{ h | hours }}</td></tr>{% endfor %}</tbody>
+    </table>
+  {% endif %}
+  {% if preview.missing > 0 %}
+    <div class="alert alert-warn" role="alert">{{ _("The balance is short of %(hours)s for this vacation.", hours=preview.missing | hours) }}</div>
+  {% endif %}
+  {% if preview.peer_notice %}
+    <div class="alert alert-warn" role="note">{{ _("There is already an absence at your position on these days.") }}</div>
+  {% endif %}
+</div>

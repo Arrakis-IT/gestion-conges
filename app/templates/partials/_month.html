@@ -1,0 +1,60 @@
+{#- Monthly calendar. `month`: services.calendar.Month, `base_url`, `extra_query` (e.g.
+    "&poste=…"), `for_admin`: show types (`kind_codes`, `kind_labels`) and pending
+    requests. In the employees' view cells carry no type at all (spec 9). -#}
+{% set prev_m = month.previous.strftime("%Y-%m") %}{% set next_m = month.next.strftime("%Y-%m") %}
+<div class="pager">
+  <a href="{{ base_url }}?mois={{ prev_m }}{{ extra_query or '' }}" class="button">← {{ _("Previous month") }}</a>
+  <h2 class="capitalize">{{ month.first | date("LLLL yyyy") }}</h2>
+  <a href="{{ base_url }}?mois={{ next_m }}{{ extra_query or '' }}" class="button">{{ _("Next month") }} →</a>
+</div>
+<div class="table-scroll">
+<table class="table team-calendar">
+  <caption class="visually-hidden">{{ _("Absences of %(month)s", month=month.first | date("LLLL yyyy")) }}</caption>
+  <thead>
+    <tr>
+      <th scope="col">{{ _("Employee") }}</th>
+      {% for d in month.days %}
+        {% set holiday = month.holidays.get(d) %}
+        <th scope="col" class="day {{ 'weekend' if d.weekday() >= 5 }} {{ 'holiday' if holiday }}" {% if holiday %}title="{{ holiday | tr }}"{% endif %}>
+          <span class="dow">{{ d | date("EEEEE") }}</span><span>{{ d.day }}</span>{% if holiday %}<span class="visually-hidden">{{ holiday | tr }}</span><span aria-hidden="true">*</span>{% endif %}
+        </th>
+      {% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in month.rows %}
+    <tr>
+      <th scope="row" class="nowrap">{{ row.name }}{% if for_admin %}<div class="small muted">{{ row.position }}</div>{% endif %}</th>
+      {% for d in month.days %}
+        {% set cell = row.cells.get(d) %}
+        {% set holiday = month.holidays.get(d) %}
+        {% if cell %}
+          {% set half = "" if cell.half.value == "full" else ("½" ~ (_("am") if cell.half.value == "morning" else _("pm"))) %}
+          {% if for_admin %}
+            <td class="absent {{ 'pending' if cell.pending }}" title="{{ kind_labels[cell.kind] | tr }}{% if cell.pending %} — {{ _('pending') }}{% endif %}">
+              <a href="/validation/{{ cell.absence_id }}">{{ kind_codes[cell.kind] | tr }}{% if cell.pending %}?{% endif %}</a>{% if half %}<span class="small">{{ half }}</span>{% endif %}
+            </td>
+          {% else %}
+            <td class="absent" title="{{ _('absent') }}">{{ _("Abs.") }}{% if half %}<span class="small">{{ half }}</span>{% endif %}</td>
+          {% endif %}
+        {% else %}
+          <td class="{{ 'weekend' if d.weekday() >= 5 }} {{ 'holiday' if holiday }}"></td>
+        {% endif %}
+      {% endfor %}
+    </tr>
+  {% else %}
+    <tr><td colspan="{{ month.days | length + 1 }}" class="muted">{{ _("No employee.") }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="legend small">
+  {% if for_admin %}
+    {% for kind, code in kind_codes.items() %}<span class="legend-item"><strong>{{ code | tr }}</strong> {{ kind_labels[kind] | tr }}</span>{% endfor %}
+    <span class="legend-item"><strong>?</strong> {{ _("pending") }}</span>
+  {% else %}
+    <span class="legend-item"><strong>{{ _("Abs.") }}</strong> {{ _("absent") }}</span>
+  {% endif %}
+  <span class="legend-item"><strong>½{{ _("am") }} / ½{{ _("pm") }}</strong> {{ _("half day") }}</span>
+  <span class="legend-item"><strong>*</strong> {{ _("public holiday") }}</span>
+</p>

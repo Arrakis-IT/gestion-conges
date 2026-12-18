@@ -1,0 +1,17 @@
+{#- Helpers for absences. Import "with context" (they use _ and the filters). -#}
+
+{%- macro period_text(start, end, start_half, end_half) -%}
+{%- if start == end -%}
+  {{ start | date }}{% if start_half.value == "afternoon" %} ({{ _("afternoon") }}){% elif end_half.value == "morning" %} ({{ _("morning") }}){% endif %}
+{%- else -%}
+  {{ _("%(start)s to %(end)s", start=start | date, end=end | date) }}{% if start_half.value == "afternoon" or end_half.value == "morning" %} ({% if start_half.value == "afternoon" %}{{ _("from the afternoon") }}{% endif %}{% if start_half.value == "afternoon" and end_half.value == "morning" %}, {% endif %}{% if end_half.value == "morning" %}{{ _("until the morning") }}{% endif %}){% endif %}
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro absence_period(a) -%}{{ period_text(a.start_date, a.end_date, a.start_half, a.end_half) }}{%- endmacro -%}
+
+{%- macro status_badge(a, labels) -%}
+  {%- set cls = {"pending": "warn", "approved": "ok"}.get(a.status.value, "") -%}
+  <span class="badge {{ cls }}">{% if a.kind.value == "sickness" and a.status.value == "pending" %}{{ _("To confirm") }}{% elif a.kind.value == "sickness" and a.status.value == "approved" %}{{ _("Confirmed") }}{% else %}{{ labels[a.status] | tr }}{% endif %}</span>
+  {%- if a.cancellation_requested_at %} <span class="badge warn">{{ _("Cancellation asked") }}</span>{% endif -%}
+{%- endmacro -%}

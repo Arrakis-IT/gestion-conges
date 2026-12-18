@@ -7,9 +7,11 @@ Derived figures (annual entitlement, compensatory hours of holidays) are never s
 are recomputed from the schedules, the holidays and the administrator's decisions (initial
 balances, extensions, closures).
 
-Vacation requests are not allocated yet (phase 5): every bucket is shown whole.
+Pending vacations reserve hours and approved ones consume them, bucket by bucket (spec
+6.4); confirmed sicknesses give back the vacation days they cover (spec 7.4).
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
@@ -18,10 +20,11 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.engine.compensatory import compensatory_entries
-from app.engine.consumption import Bucket, BucketCategory, allocate
+from app.engine.consumption import BalanceResult, Bucket, BucketCategory, VacationRequest, allocate
 from app.engine.dates import DateRange
 from app.engine.entitlement import Entitlement, annual_entitlement
 from app.engine.enums import AbsenceKind, AbsenceStatus, BucketKind
+from app.engine.periods import Period
 from app.engine.schedule import ZERO, Contract
 from app.i18n import gettext as _
 from app.models import Absence, BalanceBucket, Clinic, CompensatoryExtension, Employee
@@ -64,6 +67,8 @@ class BalanceLine:
     valid_from: date
     expires_on: date | None
     holiday: bool = False  # compensatory hours of a public holiday (computed)
+    consumed: Decimal = ZERO  # by approved vacations
+    reserved: Decimal = ZERO  # by pending requests
 
     def status(self, on: date) -> str:
         """ "upcoming" (not usable yet) or "available"."""
@@ -99,6 +104,11 @@ class BalanceSummary:
         """Hours usable later in the year (start balances not usable yet, compensatory
         hours of holidays still to come)."""
         return sum((line.remaining for line in self.lines if line.valid_from > self.on), ZERO)
+
+    @property
+    def reserved(self) -> Decimal:
+        """Hours reserved by pending requests."""
+        return sum((line.reserved for line in self.lines), ZERO)
 
     @property
     def is_past(self) -> bool:
@@ -160,14 +170,75 @@ def reference_day(year: int, today: date, managed_from: date) -> date:
     return day
 
 
-async def summary(
-    db: AsyncSession, employee: Employee, clinic: Clinic, year: int, today: date
-) -> BalanceSummary:
-    """Buckets of the employee for `year` not expired on the reference day."""
+@dataclass
+class Ledger:
+    """Every bucket of the employee, from the start year to the last year with a request,
+    with every pending or approved vacation allocated chronologically (spec 6.4)."""
+
+    contract: Contract
+    result: BalanceResult
+    entitlements: dict[int, Entitlement]
+    taken: dict[int, Decimal]
+    holiday_ids: set[str]
+
+    @property
+    def deficit(self) -> Decimal:
+        """Hours no bucket covers."""
+        return self.result.deficit
+
+
+def period_of(absence: Absence) -> Period:
+    """Engine period of a stored absence."""
+    return Period(absence.start_date, absence.end_date, absence.start_half, absence.end_half)
+
+
+async def stored_requests(db: AsyncSession, employee: Employee) -> list[VacationRequest]:
+    """Pending and approved vacations of the employee, in submission order."""
+    rows = (
+        await db.scalars(
+            select(Absence)
+            .where(
+                Absence.employee_id == employee.id,
+                Absence.kind == AbsenceKind.VACATION,
+                Absence.status.in_((AbsenceStatus.PENDING, AbsenceStatus.APPROVED)),
+            )
+            .order_by(Absence.submitted_at, Absence.id)
+        )
+    ).all()
+    return [
+        VacationRequest(str(a.id), period_of(a), a.status, order=index)
+        for index, a in enumerate(rows)
+    ]
+
+
+async def confirmed_sicknesses(db: AsyncSession, employee: Employee) -> list[Period]:
+    """Confirmed sicknesses: the vacation days they cover are given back (spec 7.4)."""
+    rows = (
+        await db.scalars(
+            select(Absence).where(
+                Absence.employee_id == employee.id,
+                Absence.kind == AbsenceKind.SICKNESS,
+                Absence.status == AbsenceStatus.APPROVED,
+            )
+        )
+    ).all()
+    return [period_of(a) for a in rows]
+
+
+async def ledger(
+    db: AsyncSession,
+    employee: Employee,
+    clinic: Clinic,
+    today: date,
+    requests: Sequence[VacationRequest] | None = None,
+) -> Ledger:
+    """Allocate `requests` (default: the stored pending and approved vacations) over every
+    bucket of the employee."""
     contract = await contract_for(db, employee)
     managed_from = contract.managed_from
-    on = reference_day(year, today, managed_from)
-    year_start, year_end = date(year, 1, 1), date(year, 12, 31)
+    if requests is None:
+        requests = await stored_requests(db, employee)
+    last_year = max([today.year + 1, *(r.period.end.year for r in requests)])
     days = annual_days(employee, clinic)
     stored = (
         await db.scalars(select(BalanceBucket).where(BalanceBucket.employee_id == employee.id))
@@ -178,33 +249,33 @@ async def summary(
             select(CompensatoryExtension).where(CompensatoryExtension.employee_id == employee.id)
         )
     }
-
-    taken = sum(
-        (b.hours for b in stored if b.kind == BucketKind.TAKEN_BEFORE_START and b.year == year),
-        ZERO,
-    )
-    adjustments = sum(
-        (b.hours for b in stored if b.kind == BucketKind.ADJUSTMENT and b.year == year), ZERO
-    )
     buckets: list[Bucket] = []
     holiday_ids: set[str] = set()
-    # No entitlement before the start year: the start balances stand for it.
-    entitlement = annual_entitlement(contract, days, year) if year >= managed_from.year else None
-    if entitlement is not None:
+    entitlements: dict[int, Entitlement] = {}
+    taken: dict[int, Decimal] = {}
+    # No entitlement before the start year (spec 8.1): the start balances stand for it.
+    for year in range(managed_from.year, last_year + 1):
+        taken[year] = sum(
+            (b.hours for b in stored if b.kind == BucketKind.TAKEN_BEFORE_START and b.year == year),
+            ZERO,
+        )
+        adjustments = sum(
+            (b.hours for b in stored if b.kind == BucketKind.ADJUSTMENT and b.year == year), ZERO
+        )
+        entitlement = annual_entitlement(contract, days, year)
+        entitlements[year] = entitlement
         buckets.append(
             Bucket(
                 id=f"annual:{year}",
                 category=BucketCategory.ANNUAL,
-                hours=max(entitlement.hours - taken + adjustments, ZERO),
-                valid_from=year_start,
-                expires_on=year_end,
+                hours=max(entitlement.hours - taken[year] + adjustments, ZERO),
+                valid_from=date(year, 1, 1),
+                expires_on=date(year, 12, 31),
                 label=_("Annual entitlement %(year)s", year=year),
             )
         )
-    # Compensatory hours of the previous year's holidays may still be valid (3 months);
-    # the engine credits only holidays from the start date (the ITM cap uses the whole year).
-    for entry_year in (year - 1, year):
-        for entry in compensatory_entries(contract, entry_year, clinic.holiday_method, extensions):
+        # Only holidays from the start date are credited (the ITM cap uses the whole year).
+        for entry in compensatory_entries(contract, year, clinic.holiday_method, extensions):
             if entry.credited_hours > 0:
                 bucket_id = f"holiday:{entry.holiday.date.isoformat()}:{entry.holiday.key}"
                 holiday_ids.add(bucket_id)
@@ -235,13 +306,19 @@ async def summary(
                 label=label,
             )
         )
+    result = allocate(contract, buckets, requests, await confirmed_sicknesses(db, employee))
+    return Ledger(contract, result, entitlements, taken, holiday_ids)
 
-    current = [
-        b
-        for b in buckets
-        if b.valid_from <= year_end and (b.expires_on is None or b.expires_on >= on)
-    ]
-    result = allocate(contract, current, [])
+
+async def summary(
+    db: AsyncSession, employee: Employee, clinic: Clinic, year: int, today: date
+) -> BalanceSummary:
+    """Buckets of the employee for `year` not expired on the reference day, net of the
+    pending (reserved) and approved (consumed) vacations."""
+    book = await ledger(db, employee, clinic, today)
+    managed_from = book.contract.managed_from
+    on = reference_day(year, today, managed_from)
+    year_end = date(year, 12, 31)
     lines = [
         BalanceLine(
             category=usage.bucket.category,
@@ -250,8 +327,21 @@ async def summary(
             remaining=usage.remaining,
             valid_from=usage.bucket.valid_from,
             expires_on=usage.bucket.expires_on,
-            holiday=usage.bucket.id in holiday_ids,
+            holiday=usage.bucket.id in book.holiday_ids,
+            consumed=usage.consumed,
+            reserved=usage.reserved,
         )
-        for usage in result.buckets
+        for usage in book.result.buckets
+        if usage.bucket.valid_from <= year_end
+        and (usage.bucket.expires_on is None or usage.bucket.expires_on >= on)
     ]
-    return BalanceSummary(year, on, today, managed_from, entitlement, days, taken, lines)
+    return BalanceSummary(
+        year,
+        on,
+        today,
+        managed_from,
+        book.entitlements.get(year),
+        annual_days(employee, clinic),
+        book.taken.get(year, ZERO),
+        lines,
+    )
