@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- sentry-sdk 3: collection configured through `data_collection` with everything off (the SDK
+  collects everything by default); a failing Sentry initialisation no longer stops the app.
+- fastapi 0.168, uvicorn 0.57, httpx 0.29.
+
 ### Removed
 
 - `python-dateutil` dependency (Easter is computed by the engine).

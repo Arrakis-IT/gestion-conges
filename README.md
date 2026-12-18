@@ -126,8 +126,10 @@ mandatory case of the specification (§6.5) is a test in `tests/unit/engine/`.
   concerned; colleagues and e-mails only see "absent(e)" / "une absence".
 - Technical logs contain no names, e-mails, absence types or tokens.
 - Third parties: Cloudflare Turnstile (login and password reset only) and optional server-side
-  Sentry in the EU region, with personal data filtered out before sending
-  (`app/observability.py`). No analytics, no external fonts or scripts.
+  Sentry in the EU region: sentry-sdk 3 `data_collection` entirely off, plus a `before_send`
+  filter (`app/observability.py`); a test checks the effective client configuration and that a
+  real error carrying personal data sends none of it. No analytics, no external fonts or
+  scripts.
 
 ## License
 
