@@ -88,6 +88,7 @@ async def test_employee_position_must_belong_to_the_same_clinic(db):
             user_id=user_a.id,
             position_id=position_b.id,
             hire_date=date(2026, 1, 1),
+            start_date=date(2026, 1, 1),
         )
     )
     with pytest.raises(IntegrityError):
@@ -101,7 +102,11 @@ async def _employee(db) -> Employee:
     db.add_all([position, user])
     await db.flush()
     employee = Employee(
-        clinic_id=clinic.id, user_id=user.id, position_id=position.id, hire_date=date(2026, 1, 1)
+        clinic_id=clinic.id,
+        user_id=user.id,
+        position_id=position.id,
+        hire_date=date(2026, 1, 1),
+        start_date=date(2026, 1, 1),
     )
     db.add(employee)
     await db.flush()

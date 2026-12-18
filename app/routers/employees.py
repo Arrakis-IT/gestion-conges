@@ -119,7 +119,7 @@ async def _new_page(
 ) -> Response:
     context = {
         "positions": await _positions(db),
-        "form": form or {},
+        "form": form or {"start_date": staff.default_start_date(today_local()).isoformat()},
         "error": error,
         "vals": _vals_from_form(form),
         "default_days": auth.own_clinic.default_annual_days,

@@ -129,17 +129,24 @@ Not taken from the law nor from an explicit request; kept easy to change
   absence falls in its period and no closed year covers it (data-entry mistakes); afterwards,
   only new versions can be added. Moving the hire date moves the first version, under the
   same condition.
-- **Start balances** (onboarding, §8.1) are usable from the start date (or the hire date): a
+- **Start date in the application:** required when the hire date is before the day the
+  employee is added (proposed: 1 January of the current year, editable, never before the hire
+  date). For a hire on that day or later, the start date is the hire date and is not asked.
+  The app never computes years it did not follow. Employees created earlier without one got
+  1 January of the current year (or the hire date when later, or when start balances were
+  already entered against it) through a data migration; their record shows a warning until
+  the administrator saves it.
+- **Start balances** (onboarding, §8.1) are usable from the start date: a
   carryover belongs to the year before the start, pending compensatory hours to the start
   year, and vacation taken before the start is deducted from the start year's entitlement
-  (only with a start date after 1 January). The start date cannot change while start
+  (only with a start date after 1 January and after the hire date). The start date cannot change while start
   balances exist.
 - **Before the start year** no annual entitlement or compensatory hours are computed: only the
   start balances count. With a future start date the balance available today is 0 and the
   record says from when the employee is followed. In the start year the entitlement is the
   full year's (minus the vacation already taken) and compensatory hours count from the start
   date, with the ITM cap computed on the whole year.
-- **Year selector** (record and home page): from the start year (or hire year) to the year
+- **Year selector** (record and home page): from the start year to the year
   after the current one, with no lower limit (data retention bounds it). Past years are view
   only, with the balance on 31 December. No selector for a single year, buttons up to 4 years,
   a drop-down list beyond. A year outside the range shows the current year, or the start year

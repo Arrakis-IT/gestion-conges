@@ -24,7 +24,7 @@
   <p class="muted small">{{ _("Leave empty to use the clinic's default (%(days)s).", days=default_days | number) }}</p>
 </div>
 <div>
-  <label for="start_date">{{ _("Start date in the application (optional)") }}</label>
+  <label for="start_date">{{ _("Start date in the application") }}</label>
   <input type="date" id="start_date" name="start_date" value="{{ f.start_date or '' }}">
-  <p class="muted small">{{ _("For an employee who already worked here: compensatory hours are generated from this date, and the start balances (carryover, pending compensatory hours, vacation already taken) are entered on the employee's page.") }}</p>
+  <p class="muted small">{{ _("Required when the hire date is in the past (proposed: 1 January of this year; not before the hire date). The application computes nothing before it: the carryover, pending compensatory hours and vacation already taken are entered as start balances on the employee's page. For a hire today or later, the start date is the hire date and this field is ignored.") }}</p>
 </div>

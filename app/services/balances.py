@@ -133,7 +133,7 @@ def selectable_years(employee: Employee, today: date) -> list[int]:
     """Years of the year selector: from the year the app starts following the employee
     (start date, or hire date) to the year after the current one. No lower limit: data
     retention bounds it."""
-    first = (employee.start_date or employee.hire_date).year
+    first = employee.start_date.year
     last = max(today.year + 1, first)
     return list(range(first, last + 1))
 

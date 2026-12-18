@@ -68,16 +68,22 @@ async def make_employee(
     clinic: Clinic,
     *,
     hire_date: date = date(2026, 1, 1),
+    start_date: date | None = None,
     schedule: bool = True,
     **user_kwargs: object,
 ) -> Employee:
-    """An employee (account + record + Monday–Friday 8 h schedule) of the clinic."""
+    """An employee (account + record + Monday–Friday 8 h schedule) of the clinic, followed
+    from `start_date` (default: the hire date)."""
     user = await make_user(db, role=Role.EMPLOYEE, clinic=clinic, **user_kwargs)  # type: ignore[arg-type]
     position = Position(clinic_id=clinic.id, name=f"Poste {next(_seq)}")
     db.add(position)
     await db.flush()
     employee = Employee(
-        clinic_id=clinic.id, user_id=user.id, position_id=position.id, hire_date=hire_date
+        clinic_id=clinic.id,
+        user_id=user.id,
+        position_id=position.id,
+        hire_date=hire_date,
+        start_date=start_date or hire_date,
     )
     db.add(employee)
     await db.flush()

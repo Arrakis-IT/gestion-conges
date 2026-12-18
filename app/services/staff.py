@@ -33,6 +33,7 @@ from app.services import audit, schedules
 from app.services.auth import invalidate_tokens, send_invitation
 from app.services.forms import FormError
 from app.services.mail import MailSender
+from app.timeutils import CLINIC_TZ, today_local
 
 # --- Email uniqueness (platform-wide) ---------------------------------------------------
 
@@ -182,7 +183,7 @@ class EmployeeInput:
     position_id: uuid.UUID
     hire_date: date
     annual_days: Decimal | None  # None: the clinic's default
-    start_date: date | None  # None: managed since the hire date
+    start_date: date | None  # as entered; see resolve_start_date
 
 
 async def list_employees(db: AsyncSession) -> list[tuple[Employee, User, Position]]:
@@ -199,13 +200,38 @@ async def list_employees(db: AsyncSession) -> list[tuple[Employee, User, Positio
     return [(row[0], row[1], row[2]) for row in rows]
 
 
+def default_start_date(today: date) -> date:
+    """Start date proposed for an employee hired before being added: 1 January of the
+    current year."""
+    return date(today.year, 1, 1)
+
+
+def added_on(employee: Employee) -> date:
+    """Day the record was created in the app (Luxembourg date)."""
+    return employee.created_at.astimezone(CLINIC_TZ).date()
+
+
+def resolve_start_date(data: EmployeeInput, added: date) -> date:
+    """The app never computes years it did not follow. Hired on or after the day the
+    record is created (`added`): the app follows the employee from the hire date and the
+    entered start date is ignored. Hired before: the start date is required and cannot be
+    before the hire date."""
+    if data.hire_date >= added:
+        return data.hire_date
+    if data.start_date is None:
+        raise FormError(
+            _("Start date in the application: required when the hire date is in the past.")
+        )
+    if data.start_date < data.hire_date:
+        raise FormError(_("The start date cannot be before the hire date."))
+    return data.start_date
+
+
 async def _check(db: AsyncSession, data: EmployeeInput, user_id: uuid.UUID | None) -> None:
     if await email_in_use(db, data.email, except_user=user_id):
         raise FormError(_("This email address is already used by an account."))
     if await db.get(Position, data.position_id) is None:
         raise FormError(_("Choose a position."))
-    if data.start_date is not None and data.start_date < data.hire_date:
-        raise FormError(_("The start date cannot be before the hire date."))
 
 
 async def create_employee(
@@ -222,6 +248,7 @@ async def create_employee(
     """Create the account, the record and the first schedule (from the hire date), and
     send the invitation. Returns (employee, invitation_sent). Caller commits."""
     await _check(db, data, None)
+    start_date = resolve_start_date(data, today_local())
     user = User(
         email=data.email,
         full_name=data.full_name,
@@ -237,7 +264,7 @@ async def create_employee(
         position_id=data.position_id,
         hire_date=data.hire_date,
         annual_days=data.annual_days,
-        start_date=data.start_date,
+        start_date=start_date,
     )
     employee.schedules = [schedules.new_version(employee, data.hire_date, week)]
     db.add(employee)
@@ -267,7 +294,8 @@ async def update_employee(
     """Change the record. A new hire date moves the first schedule; it is refused once
     absences or a closed year depend on the schedules. Caller commits."""
     await _check(db, data, user.id)
-    moved_start = (data.start_date or data.hire_date) != (employee.start_date or employee.hire_date)
+    start_date = resolve_start_date(data, added_on(employee))
+    moved_start = start_date != employee.start_date
     if moved_start and await start_buckets(db, employee):
         raise FormError(
             _("Start balances depend on the start date: delete them before changing it.")
@@ -290,7 +318,7 @@ async def update_employee(
             ("position", employee.position_id, data.position_id),
             ("hire_date", employee.hire_date, data.hire_date),
             ("annual_days", employee.annual_days, data.annual_days),
-            ("start_date", employee.start_date, data.start_date),
+            ("start_date", employee.start_date, start_date),
         )
         if old != new
     )
@@ -298,7 +326,8 @@ async def update_employee(
     employee.position_id = data.position_id
     employee.hire_date = data.hire_date
     employee.annual_days = data.annual_days
-    employee.start_date = data.start_date
+    employee.start_date = start_date
+    employee.start_date_to_review = False  # the administrator saw and saved it
     if changed:
         # Field names only: values may be personal data.
         audit.record(
@@ -388,14 +417,15 @@ def add_start_bucket(
         raise FormError(_("Choose the kind of balance."))
     if hours <= 0:
         raise FormError(_("Hours: must be more than 0."))
-    managed_from = employee.start_date or employee.hire_date
+    managed_from = employee.start_date
     if kind == BucketKind.TAKEN_BEFORE_START:
         expires_on = None
-        if employee.start_date is None or employee.start_date == date(
-            employee.start_date.year, 1, 1
-        ):
+        if employee.start_date in (employee.hire_date, date(employee.start_date.year, 1, 1)):
             raise FormError(
-                _("Vacation taken before the start only applies with a start date after 1 January.")
+                _(
+                    "Vacation taken before the start only applies with a start date after"
+                    " 1 January and after the hire date."
+                )
             )
     elif expires_on is None:
         raise FormError(_("Enter the expiry date."))

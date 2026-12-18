@@ -21,13 +21,16 @@
 
 <section class="panel narrow">
   <h2>{{ _("Record") }}</h2>
+  {% if employee.start_date_to_review %}
+    <div class="alert alert-warn" role="note">{{ _("The start date in the application was set automatically to %(date)s because the hire date is in the past. Check it, then save the record.", date=employee.start_date | date) }}</div>
+  {% endif %}
   {% if errors.details %}<div class="alert alert-error" role="alert">{{ errors.details }}</div>{% endif %}
   <form method="post" action="/employes/{{ employee.id }}" class="stack">
     {{ csrf_input(request) }}
     {% if errors.details %}{% set f = form %}{% else %}
     {% set f = {"full_name": user.full_name, "email": user.email, "position_id": employee.position_id|string,
                 "hire_date": employee.hire_date.isoformat(), "annual_days": (employee.annual_days | number) if employee.annual_days is not none else "",
-                "start_date": employee.start_date.isoformat() if employee.start_date else ""} %}
+                "start_date": employee.start_date.isoformat()} %}
     {% endif %}
     {% include "employees/_details_fields.html" %}
     <button type="submit" class="primary">{{ _("Save") }}</button>

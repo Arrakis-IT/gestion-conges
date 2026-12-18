@@ -158,13 +158,14 @@ async def test_page_says_when_following_starts(client, db):
         (date(2020, 1, 1), date(2027, 1, 1), [2027], 2027),
         # Past start: from the start year, not the hire year.
         (date(2020, 1, 1), date(2025, 3, 1), [2025, 2026, 2027], 2026),
-        # No start date: from the hire year, with no lower limit.
-        (date(2020, 1, 1), None, list(range(2020, 2028)), 2026),
-        (date(2026, 6, 1), None, [2026, 2027], 2026),
+        # Start date long ago: no lower limit.
+        (date(2020, 1, 1), date(2020, 1, 1), list(range(2020, 2028)), 2026),
+        # Hired today (no start date asked): the start is the hire date.
+        (TODAY, None, [2026, 2027], 2026),
     ],
 )
 def test_year_range(hire, start, expected, default):
-    employee = Employee(hire_date=hire, start_date=start)
+    employee = Employee(hire_date=hire, start_date=start or hire)
     years = balances.selectable_years(employee, TODAY)
     assert years == expected
     assert balances.pick_year(None, years, TODAY) == default
@@ -179,8 +180,7 @@ def _selector(text):
 
 async def _signed_in_employee(client, db, hire, start=None):
     clinic = await make_clinic(db)
-    employee = await make_employee(db, clinic, hire_date=hire)
-    employee.start_date = start
+    employee = await make_employee(db, clinic, hire_date=hire, start_date=start)
     await db.commit()
     admin = await make_user(db, role=Role.ADMIN, clinic=clinic)
     await sign_in(client, db, admin)

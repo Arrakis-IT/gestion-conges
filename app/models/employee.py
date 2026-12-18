@@ -8,6 +8,7 @@ from datetime import date, datetime
 from decimal import Decimal
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     Date,
     DateTime,
@@ -15,6 +16,7 @@ from sqlalchemy import (
     ForeignKeyConstraint,
     SmallInteger,
     UniqueConstraint,
+    false,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -45,7 +47,7 @@ class Employee(ClinicScoped, UUIDPrimaryKeyMixin, TimestampMixin, Base):
         ForeignKeyConstraint(["position_id", "clinic_id"], ["position.id", "position.clinic_id"]),
         UniqueConstraint("id", "clinic_id"),
         CheckConstraint("end_date IS NULL OR end_date >= hire_date", name="end_after_hire"),
-        CheckConstraint("start_date IS NULL OR start_date >= hire_date", name="start_after_hire"),
+        CheckConstraint("start_date >= hire_date", name="start_after_hire"),
         CheckConstraint("annual_days IS NULL OR annual_days >= 0", name="annual_days_positive"),
     )
 
@@ -58,9 +60,14 @@ class Employee(ClinicScoped, UUIDPrimaryKeyMixin, TimestampMixin, Base):
     end_date: Mapped[date | None] = mapped_column(Date)
     # NULL: the clinic's default.
     annual_days: Mapped[Decimal | None] = mapped_column(DAYS)
-    # Date the employee started being managed in the app (onboarding of an existing
-    # employee); NULL = since hire date. Compensatory days are generated from this date.
-    start_date: Mapped[date | None] = mapped_column(Date)
+    # Date the app starts following the employee: the hire date for a hire on or after the
+    # day the record is created, otherwise chosen by the administrator (onboarding of an
+    # existing employee, spec 8.1). No entitlement or compensatory hours before it.
+    start_date: Mapped[date] = mapped_column(Date, nullable=False)
+    # Start date set automatically by a data migration: the administrator should check it.
+    start_date_to_review: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=false()
+    )
     # Set when the contract has ended; the record is deleted after the retention period.
     archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 

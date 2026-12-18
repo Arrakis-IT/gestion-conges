@@ -27,6 +27,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Start date in the application required for an employee hired before being added (proposed
+  1 January of the current year), the hire date otherwise. Migration `0003` sets it for the
+  existing employees and flags the defaulted ones for review on their record.
 - Year selector on the employee record and the employee home page, from the start (or hire)
   year to next year; past years view only; drop-down list beyond 4 years.
 - Deletion of an employee created by mistake (never activated, no request or absence).

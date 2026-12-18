@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 12:16+0000\n"
+"POT-Creation-Date: 2026-12-18 12:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -427,12 +427,6 @@ msgid ""
 "usable from the start date (or the hire date)."
 msgstr ""
 
-msgid ""
-"For an employee who already worked here: compensatory hours are generated"
-" from this date, and the start balances (carryover, pending compensatory "
-"hours, vacation already taken) are entered on the employee's page."
-msgstr ""
-
 msgid "Forgot your password?"
 msgstr ""
 
@@ -745,6 +739,14 @@ msgid ""
 "vacation already taken."
 msgstr ""
 
+msgid ""
+"Required when the hire date is in the past (proposed: 1 January of this "
+"year; not before the hire date). The application computes nothing before "
+"it: the carryover, pending compensatory hours and vacation already taken "
+"are entered as start balances on the employee's page. For a hire today or"
+" later, the start date is the hire date and this field is ignored."
+msgstr ""
+
 msgid "Resend the invitation"
 msgstr ""
 
@@ -826,7 +828,10 @@ msgstr ""
 msgid "Start date"
 msgstr ""
 
-msgid "Start date in the application (optional)"
+msgid "Start date in the application"
+msgstr ""
+
+msgid "Start date in the application: required when the hire date is in the past."
 msgstr ""
 
 msgid "Status"
@@ -926,6 +931,12 @@ msgstr ""
 msgid "The start date cannot be before the hire date."
 msgstr ""
 
+#, python-format
+msgid ""
+"The start date in the application was set automatically to %(date)s "
+"because the hire date is in the past. Check it, then save the record."
+msgstr ""
+
 msgid ""
 "The terms of use have changed. Please read and accept them to continue "
 "using the application."
@@ -1012,7 +1023,7 @@ msgstr ""
 
 msgid ""
 "Vacation taken before the start only applies with a start date after 1 "
-"January."
+"January and after the hire date."
 msgstr ""
 
 msgid "Vacations and absences of the practice's staff."

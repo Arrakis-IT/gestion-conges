@@ -455,7 +455,15 @@ el README:
 - Horarios: la primera versión empieza en la fecha de contratación. Una versión solo se puede
   corregir o borrar mientras ninguna ausencia pendiente o aprobada caiga en su periodo y ningún
   año cerrado la cubra (errores de alta); después solo se añaden versiones nuevas.
-- Saldos iniciales: utilizables desde la fecha de arranque (o de contratación). El traspaso
+- Fecha de arranque: obligatoria si la contratación es anterior al día en que se da de alta al
+  empleado en la app (propuesta: 1 de enero del año en curso, editable, nunca anterior a la
+  contratación). Si la contratación es ese día o posterior, el arranque es la contratación y no
+  se pide. Así la app nunca calcula años que no ha seguido. Los empleados creados antes sin
+  arranque recibieron por migración el 1 de enero del año en curso (o la contratación si es
+  posterior, o si ya tenían saldos iniciales, que se introdujeron respecto a ella) y su ficha
+  muestra un aviso hasta que el administrador la guarda.
+- Saldos iniciales: utilizables desde la fecha de arranque. Las vacaciones ya tomadas exigen un
+  arranque posterior al 1 de enero y a la contratación. El traspaso
   corresponde al año anterior al arranque; las vacaciones ya tomadas se restan del derecho del
   año de arranque y solo se admiten si el arranque no es el 1 de enero. La fecha de arranque no
   se puede cambiar mientras existan saldos iniciales.
@@ -464,8 +472,7 @@ el README:
   cuándo se hace el seguimiento. En el año de arranque el derecho es el del año completo (menos
   las vacaciones ya tomadas) y los compensatorios cuentan desde el arranque, con el tope ITM
   calculado sobre el año completo.
-- Selector de año en la ficha y en la pantalla de inicio: desde el año de arranque (o de
-  contratación) hasta el año siguiente al actual, sin límite hacia atrás (lo acota la
+- Selector de año en la ficha y en la pantalla de inicio: desde el año de arranque hasta el año siguiente al actual, sin límite hacia atrás (lo acota la
   conservación de datos). Años pasados en solo consulta, con el saldo al 31 de diciembre. Sin
   selector si solo hay un año; botones hasta 4 años y desplegable a partir de 5. Un año fuera
   del rango muestra el año actual; si el actual tampoco está (arranque en un año futuro), el

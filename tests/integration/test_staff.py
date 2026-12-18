@@ -65,6 +65,7 @@ async def _create(client, position, **overrides):
         "email": "employee@example.test",
         "position_id": str(position.id),
         "hire_date": "2025-01-01",
+        "start_date": "2026-01-01",  # hired before being added: required
         **WEEK_40,
         **overrides,
     }
@@ -253,7 +254,7 @@ async def test_update_employee_moves_first_schedule_with_hire_date(client, db, a
             "position_id": str(position.id),
             "hire_date": "2025-03-01",
             "annual_days": "30",
-            "start_date": "",
+            "start_date": "2026-01-01",
         },
     )
     assert response.status_code == 303
