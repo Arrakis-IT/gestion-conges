@@ -1,4 +1,7 @@
-{#- Period fields of an absence. `kinds`: {kind: label}, `f`: values shown. -#}
+{#- Period fields of an absence. `kinds`: {kind: label}, `f`: values shown, `picker` /
+    `picker_labels` (optional): data of the date-range picker (services/datepicker.py).
+    The picker (static/js/range-picker.js) hides the plain date fields and writes them; without
+    JavaScript the plain fields are used. -#}
 {% if kinds | length == 1 %}
   {% for kind in kinds %}<input type="hidden" name="kind" value="{{ kind.value }}">{% endfor %}
 {% else %}
@@ -9,11 +12,28 @@
   </select>
 </div>
 {% endif %}
-<div class="grid-form">
+{% if picker is defined %}
+<div id="rp-dates" class="range-picker" data-range-picker hidden data-config='{{ picker | tojson }}' data-labels='{{ picker_labels | tojson }}'>
+  <ul class="rp-legend small muted">
+    <li><span class="rp-key rp-key-off" aria-hidden="true"></span>{{ _("day off") }}</li>
+    <li><span class="rp-key" aria-hidden="true">*</span>{{ _("public holiday") }}</li>
+    <li><span class="rp-key" aria-hidden="true">□</span>{{ _("pending request") }}</li>
+    <li><span class="rp-key" aria-hidden="true">■</span>{{ _("approved absence") }}</li>
+  </ul>
+</div>
+{% endif %}
+<div class="grid-form" data-date-fields>
   <div>
     <label for="start_date">{{ _("First day") }}</label>
     <input type="date" id="start_date" name="start_date" value="{{ f.start_date or '' }}" required>
   </div>
+  <div>
+    <label for="end_date">{{ _("Last day") }}</label>
+    <input type="date" id="end_date" name="end_date" value="{{ f.end_date or '' }}">
+  </div>
+  <p class="muted small span-all">{{ _("Leave the last day empty for a single day.") }}</p>
+</div>
+<div class="grid-form" data-half-fields>
   <div>
     <label for="start_half">{{ _("On the first day") }}</label>
     <select id="start_half" name="start_half">
@@ -22,15 +42,11 @@
     </select>
   </div>
   <div>
-    <label for="end_date">{{ _("Last day") }}</label>
-    <input type="date" id="end_date" name="end_date" value="{{ f.end_date or '' }}">
-  </div>
-  <div>
     <label for="end_half">{{ _("On the last day") }}</label>
     <select id="end_half" name="end_half">
       <option value="full">{{ _("Full day") }}</option>
       <option value="morning" {{ 'selected' if f.end_half == 'morning' }}>{{ _("Morning only") }}</option>
     </select>
   </div>
+  <p class="muted small span-all">{{ _("A half day is only possible on a day worked morning and afternoon. For a single day: the afternoon only on the first day, or the morning only on the last day.") }}</p>
 </div>
-<p class="muted small">{{ _("Leave the last day empty for a single day. A half day is only possible on a day worked morning and afternoon.") }}</p>

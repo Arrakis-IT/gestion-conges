@@ -75,6 +75,20 @@ class AbsenceInput:
         """Engine period."""
         return Period(self.start, self.end, self.start_half, self.end_half)
 
+    @property
+    def key(self) -> str:
+        """Fingerprint of the values, carried by the confirm step ("previewed"): a request
+        is only sent as it was last previewed."""
+        return "|".join(
+            (
+                self.kind.value,
+                self.start.isoformat(),
+                self.start_half.value,
+                self.end.isoformat(),
+                self.end_half.value,
+            )
+        )
+
 
 def parse_input(form: Any, kinds: tuple[AbsenceKind, ...]) -> AbsenceInput:
     """Absence fields of a form: kind, first and last day, half days."""

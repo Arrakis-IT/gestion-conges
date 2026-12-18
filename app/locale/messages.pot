@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 13:45+0000\n"
+"POT-Creation-Date: 2026-12-18 14:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,10 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(date)s (one day)"
+msgstr ""
 
 #, python-format
 msgid "%(days)s day of 8 h"
@@ -122,6 +126,12 @@ msgid ""
 "A contract change adds a new schedule from its date; earlier schedules "
 "stay as they were. A schedule can only be corrected while no absence or "
 "closed year depends on it."
+msgstr ""
+
+msgid ""
+"A half day is only possible on a day worked morning and afternoon. For a "
+"single day: the afternoon only on the first day, or the morning only on "
+"the last day."
 msgstr ""
 
 #, python-format
@@ -402,7 +412,7 @@ msgstr ""
 msgid "Cancellation requested (to you)"
 msgstr ""
 
-msgid "Cancellations to decide"
+msgid "Cancellations to validate"
 msgstr ""
 
 msgid "Cancelled"
@@ -452,6 +462,12 @@ msgstr ""
 msgid "Choose my password"
 msgstr ""
 
+msgid "Choose the dates"
+msgstr ""
+
+msgid "Choose the dates to see the summary."
+msgstr ""
+
 msgid "Choose the kind of balance."
 msgstr ""
 
@@ -462,6 +478,9 @@ msgid "Choose your password"
 msgstr ""
 
 msgid "Christmas Day"
+msgstr ""
+
+msgid "Clear"
 msgstr ""
 
 msgid "Clinic"
@@ -555,6 +574,9 @@ msgstr ""
 msgid "Dates"
 msgstr ""
 
+msgid "Dates of the absence"
+msgstr ""
+
 msgid "Day"
 msgstr ""
 
@@ -587,6 +609,9 @@ msgid "Delete this schedule"
 msgstr ""
 
 msgid "Device"
+msgstr ""
+
+msgid "Done"
 msgstr ""
 
 msgid "Easter Monday"
@@ -850,9 +875,7 @@ msgstr ""
 msgid "Leave request rejected"
 msgstr ""
 
-msgid ""
-"Leave the last day empty for a single day. A half day is only possible on"
-" a day worked morning and afternoon."
+msgid "Leave the last day empty for a single day."
 msgstr ""
 
 msgid "Legal information"
@@ -1171,7 +1194,7 @@ msgstr ""
 msgid "Request sent to the administrator."
 msgstr ""
 
-msgid "Requests to decide"
+msgid "Requests to validate"
 msgstr ""
 
 msgid ""
@@ -1230,6 +1253,12 @@ msgid "Schedules"
 msgstr ""
 
 msgid "See the details in the application:"
+msgstr ""
+
+msgid "Select the first day."
+msgstr ""
+
+msgid "Select the last day (the same day again for a single day)."
 msgstr ""
 
 msgid "Send again"
@@ -1744,10 +1773,19 @@ msgstr ""
 msgid "approved"
 msgstr ""
 
+msgid "approved absence"
+msgstr ""
+
 msgid "data protection information"
 msgstr ""
 
+msgid "day off"
+msgstr ""
+
 msgid "e.g. Medical secretary"
+msgstr ""
+
+msgid "first day"
 msgstr ""
 
 msgid "for information"
@@ -1769,6 +1807,9 @@ msgid ""
 "the hours planned that day;"
 msgstr ""
 
+msgid "last day"
+msgstr ""
+
 #, python-format
 msgid "minimum %(n)s"
 msgstr ""
@@ -1783,10 +1824,16 @@ msgstr ""
 msgid "pending"
 msgstr ""
 
+msgid "pending request"
+msgstr ""
+
 msgid "pm"
 msgstr ""
 
 msgid "public holiday"
+msgstr ""
+
+msgid "selected"
 msgstr ""
 
 #, python-format
@@ -1809,5 +1856,8 @@ msgid "usable from a later date (coming holidays, start balances)"
 msgstr ""
 
 msgid "week"
+msgstr ""
+
+msgid "worked half a day only: full day only"
 msgstr ""
 

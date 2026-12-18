@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 13:45+0000\n"
+"POT-Creation-Date: 2026-12-18 14:08+0000\n"
 "PO-Revision-Date: 2026-12-18 08:00+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -18,6 +18,10 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(date)s (one day)"
+msgstr "%(date)s (un jour)"
 
 #, python-format
 msgid "%(days)s day of 8 h"
@@ -130,6 +134,13 @@ msgstr ""
 "Un changement de contrat ajoute un nouvel horaire à partir de sa date ; les horaires antérieurs "
 "restent inchangés. Un horaire ne peut être corrigé que tant qu'aucune absence ni année clôturée "
 "n'en dépend."
+
+msgid ""
+"A half day is only possible on a day worked morning and afternoon. For a single day: the "
+"afternoon only on the first day, or the morning only on the last day."
+msgstr ""
+"Une demi-journée n'est possible qu'un jour travaillé matin et après-midi. Pour un seul jour : l"
+"'après-midi seulement au premier jour, ou le matin seulement au dernier jour."
 
 #, python-format
 msgid "A new password was requested for your account on %(app)s. To choose it, open this link:"
@@ -403,8 +414,8 @@ msgstr "Annulation demandée"
 msgid "Cancellation requested (to you)"
 msgstr "Annulation demandée (à vous)"
 
-msgid "Cancellations to decide"
-msgstr "Annulations à décider"
+msgid "Cancellations to validate"
+msgstr "Annulations à valider"
 
 msgid "Cancelled"
 msgstr "Annulée"
@@ -455,6 +466,12 @@ msgstr "Choisissez un poste."
 msgid "Choose my password"
 msgstr "Choisir mon mot de passe"
 
+msgid "Choose the dates"
+msgstr "Choisir les dates"
+
+msgid "Choose the dates to see the summary."
+msgstr "Choisissez les dates pour voir le récapitulatif."
+
 msgid "Choose the kind of balance."
 msgstr "Choisissez le type de solde."
 
@@ -466,6 +483,9 @@ msgstr "Choisissez votre mot de passe"
 
 msgid "Christmas Day"
 msgstr "Noël"
+
+msgid "Clear"
+msgstr "Effacer"
 
 msgid "Clinic"
 msgstr "Cabinet"
@@ -558,6 +578,9 @@ msgstr "Protection des données"
 msgid "Dates"
 msgstr "Dates"
 
+msgid "Dates of the absence"
+msgstr "Dates de l'absence"
+
 msgid "Day"
 msgstr "Jour"
 
@@ -593,6 +616,9 @@ msgstr "Supprimer cet horaire"
 
 msgid "Device"
 msgstr "Appareil"
+
+msgid "Done"
+msgstr "Terminé"
 
 msgid "Easter Monday"
 msgstr "Lundi de Pâques"
@@ -865,12 +891,8 @@ msgstr "Gestion des congés"
 msgid "Leave request rejected"
 msgstr "Demande de congé refusée"
 
-msgid ""
-"Leave the last day empty for a single day. A half day is only possible on a day worked morning "
-"and afternoon."
-msgstr ""
-"Laissez le dernier jour vide pour un seul jour. Une demi-journée n'est possible qu'un jour "
-"travaillé matin et après-midi."
+msgid "Leave the last day empty for a single day."
+msgstr "Laissez le dernier jour vide pour un seul jour."
 
 msgid "Legal information"
 msgstr "Informations légales"
@@ -1187,8 +1209,8 @@ msgstr "Demande refusée."
 msgid "Request sent to the administrator."
 msgstr "Demande envoyée à l'administrateur."
 
-msgid "Requests to decide"
-msgstr "Demandes à décider"
+msgid "Requests to validate"
+msgstr "Demandes à valider"
 
 msgid "Required for a carryover and for compensatory hours; not used for vacation already taken."
 msgstr "Obligatoire pour un report et pour des heures compensatoires ; inutile pour des congés déjà pris."
@@ -1249,6 +1271,12 @@ msgstr "Horaires"
 
 msgid "See the details in the application:"
 msgstr "Voir le détail dans l'application :"
+
+msgid "Select the first day."
+msgstr "Sélectionnez le premier jour."
+
+msgid "Select the last day (the same day again for a single day)."
+msgstr "Sélectionnez le dernier jour (le même jour une deuxième fois pour un seul jour)."
 
 msgid "Send again"
 msgstr "Renvoyer"
@@ -1763,11 +1791,20 @@ msgstr "et j'ai pris connaissance des"
 msgid "approved"
 msgstr "validée"
 
+msgid "approved absence"
+msgstr "absence approuvée"
+
 msgid "data protection information"
 msgstr "informations sur la protection des données"
 
+msgid "day off"
+msgstr "jour non travaillé"
+
 msgid "e.g. Medical secretary"
 msgstr "p. ex. Secrétaire médicale"
+
+msgid "first day"
+msgstr "premier jour"
 
 msgid "for information"
 msgstr "pour information"
@@ -1790,6 +1827,9 @@ msgstr ""
 "s'il tombe un jour travaillé, le salarié est libéré ce jour-là et consomme les heures prévues ce "
 "jour ;"
 
+msgid "last day"
+msgstr "dernier jour"
+
 #, python-format
 msgid "minimum %(n)s"
 msgstr "minimum %(n)s"
@@ -1804,11 +1844,17 @@ msgstr "matin"
 msgid "pending"
 msgstr "en attente"
 
+msgid "pending request"
+msgstr "demande en attente"
+
 msgid "pm"
 msgstr "a.-m."
 
 msgid "public holiday"
 msgstr "jour férié"
+
+msgid "selected"
+msgstr "sélectionné"
 
 #, python-format
 msgid "sent on %(date)s"
@@ -1831,4 +1877,7 @@ msgstr "utilisable à une date ultérieure (jours fériés à venir, soldes de d
 
 msgid "week"
 msgstr "semaine"
+
+msgid "worked half a day only: full day only"
+msgstr "demi-journée travaillée : journée entière uniquement"
 

@@ -21,7 +21,7 @@ from app.labels import (
 )
 from app.models import Absence, EmailOutbox, Employee, Position, User
 from app.repositories.scope import get_or_404
-from app.services import absences, calendar, outbox, staffing
+from app.services import absences, calendar, datepicker, outbox, staffing
 from app.services.forms import FormError
 from app.templating import render, set_flash
 from app.timeutils import today_local
@@ -35,7 +35,7 @@ def _url(absence: Absence) -> str:
 
 @router.get("/validation")
 async def pending(request: Request, auth: AdminAuth, db: DbSession) -> Response:
-    """Requests to decide, sicknesses to confirm and cancellations to decide."""
+    """Requests to validate, sicknesses to confirm and cancellations to validate."""
     context = {
         "groups": await absences.pending_for_admin(db),
         "kind_labels": ABSENCE_KIND_LABELS,
@@ -84,6 +84,18 @@ async def _screen(
             cost_error = str(exc)
     view = await staffing.evaluate(db, employee, data.period, exclude_id=absence.id)
     decider = await db.get(User, absence.decided_by_id) if absence.decided_by_id else None
+    is_sickness = absence.kind == AbsenceKind.SICKNESS
+    picker = (
+        datepicker.context(
+            employee,
+            await absences.own_absences(db, employee),
+            today,
+            first=datepicker.start_of_previous_year(today),
+            exclude_id=absence.id,
+        )
+        if is_sickness
+        else {}
+    )
     context = {
         "absence": absence,
         "employee": employee,
@@ -101,8 +113,9 @@ async def _screen(
         "form": form or {},
         "reason": (form or {}).get("reason") or view.proposed_reason(),
         "is_request": absence.kind in absences.EMPLOYEE_REQUEST_KINDS,
-        "is_sickness": absence.kind == AbsenceKind.SICKNESS,
+        "is_sickness": is_sickness,
         "AbsenceStatus": AbsenceStatus,
+        **picker,
     }
     return render(request, "validation/detail.html", context, status_code)
 

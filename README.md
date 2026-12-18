@@ -72,10 +72,14 @@ docker compose exec app ruff check .
 docker compose exec app ruff format --check .
 docker compose exec app mypy app
 docker compose exec app alembic check
+# JavaScript component tests (date-range picker; no dependencies, any node ≥ 20)
+docker run --rm -v "$PWD":/w:ro -w /w node:22-alpine node --test tests/js/range-picker.test.js
 ```
 
 Tests use a separate database (`gestion_conges_test`, created by `docker/postgres-init`).
-Coverage must stay ≥ 70 %.
+Coverage must stay ≥ 70 %. There is no browser (E2E) test infrastructure: the date-range
+picker is tested through its pure functions with node, and its server side (data, plain
+date fields kept without JavaScript, live summary fragments) with pytest.
 
 ## Translations
 

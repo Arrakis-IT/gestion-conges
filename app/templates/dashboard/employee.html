@@ -2,7 +2,8 @@
 {% from "partials/_absence_macros.html" import absence_period, status_badge with context %}
 {% block title %}{{ _("Home") }}{% endblock %}
 {% block content %}
-<section class="panel narrow">
+<div class="dash-grid">
+<section class="panel">
   <h1>{{ _("My leave") }}</h1>
   {% if balance %}
     <div class="badges actions-bar">
@@ -16,7 +17,7 @@
   {% endif %}
 </section>
 {% if balance %}
-<section class="panel narrow">
+<section class="panel">
   <div class="panel-header">
     <h2>{{ _("Coming and current absences") }}</h2>
     <a href="/absences" class="small">{{ _("All my absences") }}</a>
@@ -32,4 +33,5 @@
   {% endif %}
 </section>
 {% endif %}
+</div>
 {% endblock %}

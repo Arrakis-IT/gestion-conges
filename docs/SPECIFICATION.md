@@ -512,6 +512,16 @@ el README:
   una pasada). Reintentos a 1 min, 5 min, 15 min, 1 h, 3 h, 6 h y luego cada 12 h, hasta
   `MAIL_MAX_ATTEMPTS` (8); después aparece como fallido en el inicio del administrador, con
   «Renvoyer».
+- Selector de fechas: el empleado puede elegir desde hoy (solicitudes) o desde el 1 de enero
+  del año anterior (enfermedad); el administrador, desde el 1 de enero del año anterior;
+  siempre dentro del contrato y hasta 18 meses después del mes en curso. Los días no
+  laborables no pueden ser primer ni último día, pero sí quedar dentro del tramo. Los días
+  trabajados solo por la mañana o por la tarde se marcan (no admiten media jornada). Sin
+  JavaScript, los campos de fecha de siempre (sin estos límites en el navegador; el servidor
+  aplica las mismas reglas).
+- Récapitulatif en vivo: se recalcula al cambiar fechas, medias jornadas o tipo, y el botón de
+  envío solo envía lo último que se ha calculado; si no coincide, se muestra el nuevo
+  récapitulatif sin enviar nada.
 
 ## 18. Fuentes legales
 

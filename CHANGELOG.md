@@ -16,6 +16,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Wider employee pages on desktop: balance and summary beside the calendar from 1024 px on
+  the absence forms, two columns on the employee home page; mobile layout unchanged.
+- Approval list and administrator home: "Demandes à valider", "Maladies à confirmer",
+  "Annulations à valider".
 - sentry-sdk 3: collection configured through `data_collection` with everything off (the SDK
   collects everything by default); a failing Sentry initialisation no longer stops the app.
 - fastapi 0.168, uvicorn 0.57, httpx 0.29.
@@ -27,6 +31,17 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Date-range picker on every absence form (employee request and sickness, administrator
+  entry, sickness confirmation): tap the first then the last day (the same day twice for a
+  single day, a third tap starts again); public holidays, days off (grey, not selectable as
+  first or last day), half-worked days and the employee's own pending / approved absences
+  are marked (never the type). Two months side by side on desktop, a full-screen sheet with
+  the months scrolled vertically on mobile (44 px cells). ARIA grid, keyboard navigation.
+  Own JavaScript served from 'self', no library, CSP unchanged; without JavaScript the plain
+  date fields are used.
+- Live summary (HTMX) beside the calendar: it is refreshed when the dates, the half days or
+  the type change and carries the confirm button; the confirm only sends the values last
+  previewed (otherwise the new summary is shown).
 - Requests and absences (phase 5): vacation and special leave requests with the cost and
   the balance left shown before sending; sickness declaration with the reminder that it does
   not replace the employer notice nor the medical certificate; pending requests reserve

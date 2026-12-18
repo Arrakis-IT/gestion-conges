@@ -4,9 +4,9 @@
 <section class="panel">
   <h1>{{ auth.clinic.name }}</h1>
   <div class="kpis">
-    <a class="kpi" href="/validation"><span class="kpi-label">{{ _("Requests to decide") }}</span><span class="kpi-value">{{ pending.requests | length }}</span></a>
+    <a class="kpi" href="/validation"><span class="kpi-label">{{ _("Requests to validate") }}</span><span class="kpi-value">{{ pending.requests | length }}</span></a>
     <a class="kpi" href="/validation"><span class="kpi-label">{{ _("Sicknesses to confirm") }}</span><span class="kpi-value">{{ pending.sicknesses | length }}</span></a>
-    <a class="kpi" href="/validation"><span class="kpi-label">{{ _("Cancellations to decide") }}</span><span class="kpi-value">{{ pending.cancellations | length }}</span></a>
+    <a class="kpi" href="/validation"><span class="kpi-label">{{ _("Cancellations to validate") }}</span><span class="kpi-value">{{ pending.cancellations | length }}</span></a>
     <a class="kpi" href="/employes"><span class="kpi-label">{{ _("Employees") }}</span><span class="kpi-value">{{ employee_count }}</span></a>
   </div>
   {% if not position_count %}

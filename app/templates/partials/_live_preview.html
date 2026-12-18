@@ -1,0 +1,24 @@
+{#- Live summary of an absence form (#live-preview, refreshed by HTMX when the dates change,
+    rendered in the page without JavaScript). `preview`: services.absences.Preview,
+    `live_error`: why there is none, `confirm_label`, `allow_negative`: the administrator may
+    record a vacation over the balance (express confirmation). The confirm button submits the
+    whole form with "previewed": the server sends only what was previewed. -#}
+{% if preview is defined and preview %}
+  {% include "partials/_preview.html" %}
+  <input type="hidden" name="previewed" value="{{ preview.data.key }}">
+  {% if preview.missing <= 0 or (allow_negative is defined and allow_negative) %}
+    {% if preview.missing > 0 %}
+      <div class="checkbox">
+        <input type="checkbox" id="confirm_negative" name="confirm_negative" value="1">
+        <label for="confirm_negative">{{ _("I accept a negative balance for this vacation.") }}</label>
+      </div>
+    {% endif %}
+    <button type="submit" name="confirm" value="1" class="primary">{{ confirm_label }}</button>
+  {% else %}
+    <p class="small">{{ _("Change the dates, or ask the administrator.") }}</p>
+  {% endif %}
+{% elif live_error is defined and live_error %}
+  <div class="alert alert-error" role="alert">{{ live_error }}</div>
+{% else %}
+  <p class="muted small">{{ _("Choose the dates to see the summary.") }}</p>
+{% endif %}

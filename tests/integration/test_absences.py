@@ -7,7 +7,6 @@ emails through the queue (never naming the type except vacation) and the team ca
 (never showing the type)."""
 
 import html
-from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -16,12 +15,13 @@ from sqlalchemy import select
 
 from app.config import get_settings
 from app.db import get_sessionmaker
-from app.engine.enums import AbsenceKind, AbsenceStatus, EmailStatus, PeerVisibility, Role
-from app.models import Absence, AuditLog, Clinic, EmailOutbox, Employee, Position, User
+from app.engine.enums import AbsenceKind, AbsenceStatus, EmailStatus, PeerVisibility
+from app.models import Absence, AuditLog, Clinic, EmailOutbox, Employee
 from app.services import balances, outbox
 from app.timeutils import today_local
 from tests.conftest import FakeMailer, post_form
-from tests.factories import make_clinic, make_employee, make_user, sign_in
+from tests.factories import make_employee, sign_in
+from tests.integration.conftest import Team
 
 pytestmark = pytest.mark.usefixtures("db")
 
@@ -31,38 +31,6 @@ MON, FRI = date(2027, 3, 1), date(2027, 3, 5)
 FORBIDDEN_IN_EMAILS = ("aladie", "ccident", "aternité", "ccueil", "arental", "xtraordinaire")
 
 
-@dataclass
-class Team:
-    clinic: Clinic
-    position: Position
-    admin: User
-    alice: Employee  # the requester
-    alice_user: User
-    bob: Employee  # colleague, same position
-    bob_user: User
-
-
-@pytest.fixture
-async def team(db) -> Team:
-    clinic = await make_clinic(db)
-    admin = await make_user(db, role=Role.ADMIN, clinic=clinic, full_name="Admin Fictif")
-    alice = await make_employee(db, clinic, full_name="Alice Fictive", hire_date=date(2026, 1, 1))
-    bob = await make_employee(db, clinic, full_name="Bob Fictif", hire_date=date(2026, 1, 1))
-    position = await db.get_one(Position, alice.position_id)
-    position.min_present = 1
-    bob.position_id = position.id
-    await db.commit()
-    return Team(
-        clinic,
-        position,
-        admin,
-        alice,
-        await db.get_one(User, alice.user_id),
-        bob,
-        await db.get_one(User, bob.user_id),
-    )
-
-
 def _period(start: date, end: date | None = None, **extra: str) -> dict[str, str]:
     return {
         "kind": "vacation",
@@ -70,6 +38,20 @@ def _period(start: date, end: date | None = None, **extra: str) -> dict[str, str
         "end_date": (end or start).isoformat(),
         **extra,
     }
+
+
+def _confirm(data: dict[str, str]) -> dict[str, str]:
+    """Second step of a form: confirm what was previewed (the "previewed" fingerprint)."""
+    previewed = "|".join(
+        (
+            data["kind"],
+            data["start_date"],
+            data.get("start_half") or "full",
+            data.get("end_date") or data["start_date"],
+            data.get("end_half") or "full",
+        )
+    )
+    return data | {"confirm": "1", "previewed": previewed}
 
 
 async def _absence(db, employee, kind, status, start, end) -> Absence:  # type: ignore[no-untyped-def]
@@ -131,7 +113,7 @@ async def test_request_shows_the_cost_then_is_sent(client, db, team):
     assert "Droit annuel 2027" in preview.text  # taken from the 2027 entitlement
     assert not (await db.scalars(select(Absence))).all()  # nothing sent yet
 
-    sent = await post_form(client, "/absences", _period(MON, FRI, confirm="1"))
+    sent = await post_form(client, "/absences", _confirm(_period(MON, FRI)))
     assert sent.status_code == 303
     [absence] = (await db.scalars(select(Absence))).all()
     assert absence.status == AbsenceStatus.PENDING and absence.created_by_id == team.alice_user.id
@@ -169,8 +151,8 @@ async def test_half_days_cost_half_the_hours(client, db, team):
 )
 async def test_invalid_requests(client, db, team, data, message):
     await sign_in(client, db, team.alice_user)
-    for step in ({}, {"confirm": "1"}):
-        response = await post_form(client, "/absences", data | step)
+    for step in (data, _confirm(data)):
+        response = await post_form(client, "/absences", step)
         assert response.status_code == 400, data
         assert message in _text(response)
     assert not (await db.scalars(select(Absence))).all()
@@ -183,7 +165,7 @@ async def test_request_beyond_the_balance(client, db, team):
     preview = await post_form(client, "/absences", data)
     assert preview.status_code == 200 and "Il manque" in _text(preview)
     assert "Envoyer la demande" not in preview.text
-    sent = await post_form(client, "/absences", data | {"confirm": "1"})
+    sent = await post_form(client, "/absences", _confirm(data))
     assert sent.status_code == 400 and "il manque" in _text(sent)
     assert not (await db.scalars(select(Absence))).all()
 
@@ -191,11 +173,11 @@ async def test_request_beyond_the_balance(client, db, team):
 async def test_no_overlap_with_own_absences(client, db, team):
     await _absence(db, team.alice, AbsenceKind.VACATION, AbsenceStatus.PENDING, MON, MON)
     await sign_in(client, db, team.alice_user)
-    response = await post_form(client, "/absences", _period(MON, FRI, confirm="1"))
+    response = await post_form(client, "/absences", _confirm(_period(MON, FRI)))
     assert response.status_code == 400 and "couvre déjà" in _text(response)
     # A rejected or cancelled one does not count; the afternoon does not overlap a morning.
     ok = await post_form(
-        client, "/absences", _period(date(2027, 3, 8), start_half="afternoon", confirm="1")
+        client, "/absences", _confirm(_period(date(2027, 3, 8), start_half="afternoon"))
     )
     assert ok.status_code == 303
 
@@ -317,7 +299,7 @@ async def test_sickness_declared_confirmed_and_gives_back_vacation(client, db, t
     await sign_in(client, db, team.alice_user)
     form = await client.get("/absences/nouvelle?type=maladie")
     assert "ne remplace pas" in form.text and "certificat médical" in form.text
-    data = {**_period(date(2027, 3, 3), date(2027, 3, 4)), "kind": "sickness", "confirm": "1"}
+    data = _confirm({**_period(date(2027, 3, 3), date(2027, 3, 4)), "kind": "sickness"})
     assert (await post_form(client, "/absences", data)).status_code == 303
     sickness = await db.scalar(select(Absence).where(Absence.kind == AbsenceKind.SICKNESS))
     assert sickness.status == AbsenceStatus.PENDING
@@ -374,7 +356,7 @@ async def test_employee_cancels_pending_and_asks_to_cancel_approved(client, db, 
 
     await sign_in(client, db, team.admin)
     listing = await client.get("/validation")
-    assert "Annulations à décider" in listing.text and "Alice Fictive" in listing.text
+    assert "Annulations à valider" in listing.text and "Alice Fictive" in listing.text
     response = await post_form(client, f"/validation/{approved.id}/annulation", {"accept": "1"})
     assert response.status_code == 303
     assert (await _fresh(approved.id)).status == AbsenceStatus.CANCELLED
@@ -413,12 +395,12 @@ async def test_admin_records_absences_of_any_type(client, db, team):
     maternity = {**_period(date(2027, 6, 1), date(2027, 9, 30)), "kind": "maternity"}
     preview = await post_form(client, url, maternity)
     assert "n'est pas décomptée" in _text(preview)
-    assert (await post_form(client, url, maternity | {"confirm": "1"})).status_code == 303
+    assert (await post_form(client, url, _confirm(maternity))).status_code == 303
     row = await db.scalar(select(Absence).where(Absence.kind == AbsenceKind.MATERNITY))
     assert row.status == AbsenceStatus.APPROVED and row.created_by_id == team.admin.id
     # A vacation in the past is possible for the administrator; beyond the balance it needs
     # an express confirmation.
-    big = _period(date(2027, 1, 4), date(2027, 5, 28), confirm="1")
+    big = _confirm(_period(date(2027, 1, 4), date(2027, 5, 28)))
     refused = await post_form(client, url, big)
     assert refused.status_code == 400 and "J'accepte un solde négatif" in _text(refused)
     assert (await post_form(client, url, big | {"confirm_negative": "1"})).status_code == 303

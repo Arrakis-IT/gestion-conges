@@ -20,6 +20,7 @@ PRECACHE = (
     "css/app.css",
     "js/app.js",
     "js/htmx.min.js",
+    "js/range-picker.js",
     "fonts/inter-latin.woff2",
     "fonts/fraunces-latin.woff2",
     "fonts/jetbrains-mono-latin.woff2",

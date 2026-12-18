@@ -1,0 +1,7 @@
+{#- Balance available today, beside an absence form. `side_balance`: BalanceSummary. -#}
+{% if side_balance is defined and side_balance %}
+<div class="kpi side-kpi">
+  <div class="kpi-label">{{ _("Available today") }}</div>
+  <div class="kpi-value">{{ side_balance.available | hours_days }}</div>
+</div>
+{% endif %}

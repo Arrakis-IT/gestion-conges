@@ -250,6 +250,7 @@ ROUTE_CASES: dict[tuple[str, str], ParamsFor] = {
     ],
     ("GET", "/employes/{employee_id}/absences/nouvelle"): lambda w: [{"employee_id": w.record_b}],
     ("POST", "/employes/{employee_id}/absences"): lambda w: [{"employee_id": w.record_b}],
+    ("POST", "/employes/{employee_id}/absences/apercu"): lambda w: [{"employee_id": w.record_b}],
     ("POST", "/absences/{absence_id}/annuler"): lambda w: [
         {"absence_id": w.absence_b},
         {"absence_id": w.approved_b},

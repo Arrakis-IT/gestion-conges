@@ -65,6 +65,9 @@ jobs:
       - name: Mypy
         run: poetry run mypy app
 
+      - name: JavaScript component tests (runner's node, no dependencies)
+        run: node --test tests/js/range-picker.test.js
+
       - name: Migrations round-trip and model sync
         run: |
           poetry run alembic upgrade head

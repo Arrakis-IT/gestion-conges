@@ -1,2 +1,0 @@
-{#- The period fields of `f` as hidden inputs (second step of a form). -#}
-{% for name in ("kind", "start_date", "start_half", "end_date", "end_half") %}<input type="hidden" name="{{ name }}" value="{{ f[name] or '' }}">{% endfor %}

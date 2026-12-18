@@ -26,7 +26,7 @@ from app.labels import (
 )
 from app.models import BalanceBucket, Employee, Position, User
 from app.repositories.scope import get_or_404
-from app.services import absences, balances, schedules, staff
+from app.services import absences, balances, datepicker, schedules, staff
 from app.services.auth import send_invitation
 from app.services.forms import (
     FormError,
@@ -312,6 +312,8 @@ async def delete_employee(
 
 async def _absence_page(
     request: Request,
+    db: DbSession,
+    auth: AdminAuth,
     employee: Employee,
     user: User,
     *,
@@ -321,16 +323,28 @@ async def _absence_page(
     missing: Decimal | None = None,
     status_code: int = 200,
 ) -> Response:
+    today = today_local()
+    own = await absences.own_absences(db, employee)
     context = {
         "employee": employee,
         "user": user,
         "kinds": {k: ABSENCE_KIND_LABELS[k] for k in absences.ADMIN_KINDS},
-        "form": form or {"start_date": today_local().isoformat(), "kind": "vacation"},
+        "form": form or {"kind": "vacation"},
         "error": error,
         "preview": preview,
         "missing": missing,
+        "side_balance": await balances.summary(db, employee, auth.own_clinic, today.year, today),
+        **datepicker.context(employee, own, today, first=datepicker.start_of_previous_year(today)),
     }
     return render(request, "employees/absence_new.html", context, status_code)
+
+
+async def _record_preview(
+    db: DbSession, auth: AdminAuth, employee: Employee, data: absences.AbsenceInput
+) -> absences.Preview:
+    return await absences.preview(
+        db, employee, auth.own_clinic, data, today_local(), approved_only=True
+    )
 
 
 @router.get("/{employee_id}/absences/nouvelle")
@@ -339,25 +353,43 @@ async def new_absence(
 ) -> Response:
     """Record an absence directly (any type; already approved)."""
     employee, user = await _employee(db, employee_id)
-    return await _absence_page(request, employee, user)
+    return await _absence_page(request, db, auth, employee, user)
+
+
+@router.post("/{employee_id}/absences/apercu")
+async def absence_live_preview(
+    request: Request, employee_id: str, auth: AdminAuth, db: DbSession
+) -> Response:
+    """Summary of the form as it stands (HTMX fragment, refreshed when the dates change)."""
+    employee, _user = await _employee(db, employee_id)
+    form = await _form(request)
+    context: dict[str, object] = {
+        "confirm_label": _("Record the absence"),
+        "allow_negative": True,
+    }
+    if form.get("start_date"):
+        try:
+            data = absences.parse_input(form, absences.ADMIN_KINDS)
+            context["preview"] = await _record_preview(db, auth, employee, data)
+        except FormError as exc:
+            context["live_error"] = str(exc)
+    return render(request, "partials/_live_preview.html", context)
 
 
 @router.post("/{employee_id}/absences")
 async def record_absence(
     request: Request, employee_id: str, auth: AdminAuth, db: DbSession
 ) -> Response:
-    """First post: what it costs. Second post (confirm=1): record it; a negative balance
-    needs an express confirmation."""
+    """First post: what it costs. Second post (confirm=1, with the values previewed):
+    record it; a negative balance needs an express confirmation."""
     employee, user = await _employee(db, employee_id)
     form = await _form(request)
     today = today_local()
     try:
         data = absences.parse_input(form, absences.ADMIN_KINDS)
-        if form.get("confirm") != "1":
-            cost = await absences.preview(
-                db, employee, auth.own_clinic, data, today, approved_only=True
-            )
-            return await _absence_page(request, employee, user, form=form, preview=cost)
+        if form.get("confirm") != "1" or form.get("previewed") != data.key:
+            cost = await _record_preview(db, auth, employee, data)
+            return await _absence_page(request, db, auth, employee, user, form=form, preview=cost)
         await absences.record(
             db,
             employee,
@@ -370,11 +402,11 @@ async def record_absence(
             request=request,
         )
     except absences.NegativeBalanceError as exc:
-        cost = await absences.preview(
-            db, employee, auth.own_clinic, data, today, approved_only=True
-        )
+        cost = await _record_preview(db, auth, employee, data)
         return await _absence_page(
             request,
+            db,
+            auth,
             employee,
             user,
             form=form,
@@ -385,7 +417,7 @@ async def record_absence(
         )
     except FormError as exc:
         return await _absence_page(
-            request, employee, user, form=form, error=str(exc), status_code=400
+            request, db, auth, employee, user, form=form, error=str(exc), status_code=400
         )
     await db.commit()
     response = RedirectResponse(_url(employee), status_code=303)

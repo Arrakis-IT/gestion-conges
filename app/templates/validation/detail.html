@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% from "partials/_absence_macros.html" import absence_period, status_badge with context %}
 {% block title %}{{ user.full_name }} — {{ kind_labels[absence.kind] | tr }}{% endblock %}
+{% block head %}{% if is_sickness %}<script src="{{ static_url('js/range-picker.js') }}" defer></script>{% endif %}{% endblock %}
 {% block content %}
 {% set pending = absence.status == AbsenceStatus.PENDING %}
 {% set icon, light_text = lights[staffing.light.value] %}
-<section class="panel narrow">
+<section class="panel medium">
   <p class="small"><a href="/validation">← {{ _("To decide") }}</a> · <a href="/employes/{{ employee.id }}">{{ user.full_name }}</a></p>
   <h1>{{ user.full_name }}</h1>
   <p><strong>{{ kind_labels[absence.kind] | tr }}</strong> · {{ status_badge(absence, status_labels) }}</p>
@@ -42,7 +43,7 @@
 </section>
 
 {% if absence.status in (AbsenceStatus.PENDING, AbsenceStatus.APPROVED) %}
-<section class="panel narrow">
+<section class="panel medium">
   <h2>{{ _("Same position, day by day") }}</h2>
   {% if not staffing.result.days %}
     <p class="muted small">{{ _("No working day of the employee in this period.") }}</p>
@@ -68,7 +69,7 @@
 </section>
 {% endif %}
 
-<section class="panel narrow">
+<section class="panel medium">
   <h2>{{ _("Decision") }}</h2>
   {% if pending and is_request %}
     <form method="post" action="/validation/{{ absence.id }}/approuver" class="stack">

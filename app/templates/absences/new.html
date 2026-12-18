@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{% if sickness %}{{ _("Declare a sickness") }}{% else %}{{ _("Request leave") }}{% endif %}{% endblock %}
+{% block head %}<script src="{{ static_url('js/range-picker.js') }}" defer></script>{% endblock %}
 {% block content %}
-<section class="panel narrow">
+<section class="panel wide">
   <p class="small"><a href="/absences">← {{ _("My absences") }}</a></p>
   <h1>{% if sickness %}{{ _("Declare a sickness") }}{% else %}{{ _("Request leave") }}{% endif %}</h1>
   {% if sickness %}
@@ -10,23 +11,18 @@
   {% endif %}
   {% include "partials/_alert.html" %}
   {% set f = form %}
-  <form method="post" action="/absences" class="stack">
+  {% set confirm_label = _("Send the declaration") if sickness else _("Send the request") %}
+  <form method="post" action="/absences" class="absence-form"
+        hx-post="/absences/apercu" hx-trigger="rangechange, change" hx-target="#live-preview" hx-swap="innerHTML" hx-sync="this:replace">
     {{ csrf_input(request) }}
-    {% include "partials/_absence_fields.html" %}
-    <button type="submit">{{ _("Check") }}</button>
+    <div class="absence-main stack">
+      {% include "partials/_absence_fields.html" %}
+      <div><button type="submit">{{ _("Check") }}</button></div>
+    </div>
+    <aside class="absence-side stack">
+      {% include "partials/_balance_side.html" %}
+      <div id="live-preview" aria-live="polite">{% include "partials/_live_preview.html" %}</div>
+    </aside>
   </form>
-  {% if preview %}
-    {% include "partials/_preview.html" %}
-    {% if preview.missing <= 0 %}
-    <form method="post" action="/absences" class="stack">
-      {{ csrf_input(request) }}
-      {% include "partials/_hidden_period.html" %}
-      <input type="hidden" name="confirm" value="1">
-      <button type="submit" class="primary">{% if sickness %}{{ _("Send the declaration") }}{% else %}{{ _("Send the request") }}{% endif %}</button>
-    </form>
-    {% else %}
-      <p class="small">{{ _("Change the dates, or ask the administrator.") }}</p>
-    {% endif %}
-  {% endif %}
 </section>
 {% endblock %}

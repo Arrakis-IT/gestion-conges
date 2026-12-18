@@ -5,9 +5,9 @@
 <section class="panel">
   <h1>{{ _("To decide") }}</h1>
   {% set sections = [
-    ("requests", _("Requests to decide")),
+    ("requests", _("Requests to validate")),
     ("sicknesses", _("Sicknesses to confirm")),
-    ("cancellations", _("Cancellations to decide")),
+    ("cancellations", _("Cancellations to validate")),
   ] %}
   {% for key, title in sections %}
     <h2>{{ title }} <span class="badge">{{ groups[key] | length }}</span></h2>

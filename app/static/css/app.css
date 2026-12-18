@@ -710,3 +710,63 @@ legend { font-weight: 600; padding: 0 4px; }
 .team-calendar td.absent.pending { background: var(--warn-soft); color: var(--warn); }
 .team-calendar td.absent .small { display: block; font-weight: 400; }
 .pager h2 { margin: 0; }
+
+/* --- Absence forms: wide layout, date-range picker ------------------------------------ */
+[hidden] { display: none !important; }
+.panel.wide { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.panel.medium { max-width: 760px; margin-left: auto; margin-right: auto; }
+.span-all { grid-column: 1 / -1; margin: 0; }
+.absence-form { display: grid; gap: 20px; }
+.absence-side .kpi-value { font-size: 28px; }
+/* From ~1024 px: balance and summary beside the calendar. */
+@media (min-width: 1024px) {
+  .absence-form { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+  .absence-side { position: sticky; top: 16px; }
+  .absence-side .preview { margin-top: 0; }
+  .dash-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+}
+.dash-grid { max-width: 1100px; margin: 0 auto; }
+
+.range-picker { border: 1px solid var(--line); border-radius: 4px; padding: 12px; background: var(--surface); }
+.rp-summary { font-weight: 600; margin: 0 0 8px; }
+.rp-open { width: 100%; min-height: 44px; font-size: 15px; }
+.rp-sheet-status { display: none; }
+.rp-nav { display: flex; justify-content: space-between; margin-bottom: -28px; position: relative; z-index: 1; pointer-events: none; }
+.rp-nav button { pointer-events: auto; min-width: 44px; min-height: 44px; font-size: 20px; padding: 0 10px; }
+.rp-months { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.rp-month-title { font-size: 16px; text-align: center; margin: 10px 0 8px; color: var(--ink); }
+.rp-month-title::first-letter { text-transform: uppercase; }
+.rp-month table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.rp-month th { font-size: 12px; font-weight: 400; color: var(--ink-faint); padding: 2px 0 6px; text-align: center; }
+.rp-month td { padding: 1px 0; text-align: center; }
+.rp-day {
+  position: relative; width: 100%; min-width: 44px; min-height: 44px; padding: 0;
+  border: 1px solid transparent; border-radius: 0; background: none; color: var(--ink); font-size: 15px;
+}
+.rp-day:hover { background: var(--accent-soft); color: var(--ink); border-color: var(--accent); }
+.rp-day.rp-off { background: var(--weekend); color: var(--ink-faint); cursor: not-allowed; }
+.rp-day.rp-outside { color: var(--line-strong); cursor: not-allowed; }
+.rp-day.rp-off:hover, .rp-day.rp-outside:hover { border-color: transparent; }
+.rp-day.rp-holiday { font-weight: 700; }
+.rp-day.rp-abs-pending { box-shadow: inset 0 -4px 0 var(--warn); }
+.rp-day.rp-abs-approved { box-shadow: inset 0 -4px 0 var(--accent); }
+.rp-day.rp-in { background: var(--accent-soft); }
+.rp-day.rp-start, .rp-day.rp-end { background: var(--accent); color: #fff; }
+.rp-day.rp-today .rp-num { text-decoration: underline; text-underline-offset: 3px; }
+.rp-mark { position: absolute; top: 1px; right: 4px; font-size: 11px; line-height: 1; }
+.rp-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0; margin: 10px 0 0; }
+.rp-key { display: inline-block; min-width: 16px; height: 16px; margin-right: 6px; line-height: 16px; text-align: center; vertical-align: middle; }
+.rp-key-off { background: var(--weekend); border: 1px solid var(--line-strong); }
+/* Mobile: the months in a full-screen sheet, scrolled vertically. */
+@media (max-width: 767px) {
+  .rp-sheet { display: none; }
+  .rp-sheet.open {
+    display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 900; background: var(--surface);
+    padding: calc(8px + env(safe-area-inset-top)) 8px 0;
+  }
+  .rp-sheet-status { display: block; font-weight: 600; margin: 4px 4px 8px; }
+  .rp-sheet .rp-months { flex: 1; overflow-y: auto; overscroll-behavior: contain; grid-template-columns: 1fr; gap: 8px; }
+  .rp-actions { display: flex; gap: 8px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  .rp-actions button { flex: 1; min-height: 44px; font-size: 16px; }
+  body.rp-locked { overflow: hidden; }
+}
