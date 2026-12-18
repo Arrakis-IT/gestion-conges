@@ -250,6 +250,9 @@ output.alert { display: block; }
 details { display: inline-block; }
 details summary { cursor: pointer; color: var(--ink-soft); font-size: 13px; }
 details summary.danger { color: var(--err); }
+details.learn-more { display: block; margin-top: 4px; }
+details.learn-more > div { margin-top: 6px; }
+details.learn-more ul { margin: 0 0 8px; padding-left: 20px; }
 details[open] { display: block; margin-top: 6px; }
 
 .badge {

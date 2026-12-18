@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 12:29+0000\n"
+"POT-Creation-Date: 2026-12-18 13:10+0000\n"
 "PO-Revision-Date: 2026-12-18 08:00+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -416,6 +416,17 @@ msgstr "Erreur."
 msgid "Europe Day"
 msgstr "Journée de l'Europe"
 
+msgid ""
+"Every employee has a yearly quota of holiday hours: 11 days × their average daily working time "
+"(weekly hours ÷ 5). That is 88 h at 40 h a week, 44 h at 20 h a week."
+msgstr ""
+"Chaque salarié dispose chaque année d'un contingent d'heures fériées : 11 jours × sa durée de "
+"travail journalière moyenne (heures hebdomadaires ÷ 5). Soit 88 h à 40 h/semaine, 44 h à 20 "
+"h/semaine."
+
+msgid "Every holiday uses up this quota:"
+msgstr "Chaque jour férié consomme ce contingent :"
+
 msgid "Expires"
 msgstr "Expire"
 
@@ -464,6 +475,9 @@ msgstr "Nom complet"
 
 msgid "Full name of the administrator"
 msgstr "Nom complet de l'administrateur"
+
+msgid "Full time with identical days, both methods give the same result."
+msgstr "À temps plein avec des journées identiques, les deux méthodes donnent le même résultat."
 
 msgid "Full-time parental leave"
 msgstr "Congé parental à temps plein"
@@ -550,6 +564,9 @@ msgstr "Fête du Travail"
 
 msgid "Last activity"
 msgstr "Dernière activité"
+
+msgid "Learn more"
+msgstr "En savoir plus"
 
 msgid "Leave"
 msgstr "Congés"
@@ -1066,8 +1083,31 @@ msgstr "Ce que voient les collègues"
 msgid "Whit Monday"
 msgstr "Lundi de Pentecôte"
 
+msgid ""
+"With a cap (method recommended by the ITM): compensatory leave is limited to what is left of the "
+"quota, 44 − 28 = 16 h. Total: 44 h, as for any employee working 20 h a week."
+msgstr ""
+"Avec plafond (méthode recommandée par l'ITM) : les congés compensatoires sont limités au reste du"
+" contingent, 44 − 28 = 16 h. Total : 44 h, comme pour tout salarié à 20 h/semaine."
+
+msgid ""
+"With an irregular schedule, holidays can fall mostly on the long days. Example in 2027 for 20 h a"
+" week (Monday 8 h, Tuesday 8 h, Thursday 4 h): three holidays fall on a Monday and one on a "
+"Thursday, so 28 h are already used up."
+msgstr ""
+"Avec un horaire irrégulier, les jours fériés peuvent tomber surtout sur les jours longs. Exemple "
+"en 2027 pour 20 h/semaine (lundi 8 h, mardi 8 h, jeudi 4 h) : trois jours fériés tombent un lundi"
+" et un un jeudi, soit 28 h déjà consommées."
+
 msgid "With cap (ITM method)"
 msgstr "Avec plafond (méthode de l'ITM)"
+
+msgid ""
+"Without a cap: 4 h per holiday on a day off, that is 30 h. Total: 58 h. More favourable to the "
+"employee, and also legal."
+msgstr ""
+"Sans plafond : 4 h par jour férié non travaillé, soit 30 h. Total : 58 h. Plus favorable au "
+"salarié, et également légal."
 
 msgid "Without cap (more favourable)"
 msgstr "Sans plafond (plus favorable)"
@@ -1109,6 +1149,18 @@ msgstr "informations sur la protection des données"
 
 msgid "e.g. Medical secretary"
 msgstr "p. ex. Secrétaire médicale"
+
+msgid ""
+"if it falls on a day off, they receive compensatory leave equal to their average daily working "
+"time."
+msgstr ""
+"s'il tombe un jour non travaillé, il reçoit un congé compensatoire égal à sa durée journalière "
+"moyenne."
+
+msgid "if it falls on a working day, the employee is off that day and uses up the hours planned that day;"
+msgstr ""
+"s'il tombe un jour travaillé, le salarié est libéré ce jour-là et consomme les heures prévues ce "
+"jour ;"
 
 msgid "terms of use"
 msgstr "conditions générales d'utilisation"

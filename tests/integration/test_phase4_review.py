@@ -352,3 +352,9 @@ async def test_other_settings_need_no_confirmation(client, db, admin_client):
     assert response.status_code == 303
     await db.refresh(clinic)
     assert clinic.name == "Nouveau Nom"
+
+
+async def test_holiday_method_learn_more(client, admin_client):
+    page = await client.get("/cabinet")
+    assert "<summary>En savoir plus</summary>" in page.text
+    assert "44 \N{MINUS SIGN} 28 = 16 h" in page.text and "Total : 58 h" in page.text

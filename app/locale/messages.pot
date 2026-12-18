@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 12:29+0000\n"
+"POT-Creation-Date: 2026-12-18 13:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -409,6 +409,15 @@ msgstr ""
 msgid "Europe Day"
 msgstr ""
 
+msgid ""
+"Every employee has a yearly quota of holiday hours: 11 days × their "
+"average daily working time (weekly hours ÷ 5). That is 88 h at 40 h a "
+"week, 44 h at 20 h a week."
+msgstr ""
+
+msgid "Every holiday uses up this quota:"
+msgstr ""
+
 msgid "Expires"
 msgstr ""
 
@@ -454,6 +463,9 @@ msgid "Full name"
 msgstr ""
 
 msgid "Full name of the administrator"
+msgstr ""
+
+msgid "Full time with identical days, both methods give the same result."
 msgstr ""
 
 msgid "Full-time parental leave"
@@ -538,6 +550,9 @@ msgid "Labour Day"
 msgstr ""
 
 msgid "Last activity"
+msgstr ""
+
+msgid "Learn more"
 msgstr ""
 
 msgid "Leave"
@@ -1048,7 +1063,25 @@ msgstr ""
 msgid "Whit Monday"
 msgstr ""
 
+msgid ""
+"With a cap (method recommended by the ITM): compensatory leave is limited"
+" to what is left of the quota, 44 − 28 = 16 h. Total: 44 h, as for any "
+"employee working 20 h a week."
+msgstr ""
+
+msgid ""
+"With an irregular schedule, holidays can fall mostly on the long days. "
+"Example in 2027 for 20 h a week (Monday 8 h, Tuesday 8 h, Thursday 4 h): "
+"three holidays fall on a Monday and one on a Thursday, so 28 h are "
+"already used up."
+msgstr ""
+
 msgid "With cap (ITM method)"
+msgstr ""
+
+msgid ""
+"Without a cap: 4 h per holiday on a day off, that is 30 h. Total: 58 h. "
+"More favourable to the employee, and also legal."
 msgstr ""
 
 msgid "Without cap (more favourable)"
@@ -1089,6 +1122,16 @@ msgid "data protection information"
 msgstr ""
 
 msgid "e.g. Medical secretary"
+msgstr ""
+
+msgid ""
+"if it falls on a day off, they receive compensatory leave equal to their "
+"average daily working time."
+msgstr ""
+
+msgid ""
+"if it falls on a working day, the employee is off that day and uses up "
+"the hours planned that day;"
 msgstr ""
 
 msgid "terms of use"
