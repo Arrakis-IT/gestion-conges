@@ -1,0 +1,126 @@
+# Arrakis IT - Gestion des congés
+
+[![CI](https://github.com/Arrakis-IT/gestion-conges/actions/workflows/ci.yml/badge.svg)](https://github.com/Arrakis-IT/gestion-conges/actions/workflows/ci.yml)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
+
+Multi-clinic web application that manages the vacations and absences of the staff of medical
+practices in Luxembourg: annual entitlement in hours, compensatory hours for public holidays
+(ITM method for part-time staff), requests and approvals with a staffing traffic light, sickness
+declarations, year-end carryover, reports and data retention.
+
+*Application web multi-cabinets de gestion des congés et absences du personnel des cabinets
+médicaux au Luxembourg.*
+
+> **Status:** under development (phase 1 of 8: base, data model, translations). The functional
+> specification is in [docs/SPECIFICATION.md](docs/SPECIFICATION.md).
+
+## Stack
+
+- **Python 3.12**, **FastAPI 0.143** (async), **SQLAlchemy 2.1** (asyncpg), **Alembic 1.20**,
+  **Pydantic 2.14**
+- **PostgreSQL 16** (own container)
+- Server-rendered **Jinja2** pages + **HTMX 2.0.4** (self-hosted), vanilla JavaScript, PWA
+- **Babel** (translations), **WeasyPrint** (PDF), **openpyxl** (Excel), **pyotp** + **segno**
+  (TOTP and its QR code), SMTP via **MailerSend** (Mailpit in development)
+- **Sentry** (optional, EU region), **Cloudflare Turnstile** on login / password reset
+- Tooling: Poetry 2, ruff, mypy (strict), pytest, Docker / Docker Compose
+
+Sister application and architecture reference:
+[planificateur-gardes](https://github.com/Arrakis-IT/planificateur-gardes).
+
+## Local development
+
+Requirements: Docker with Docker Compose.
+
+```bash
+git clone https://github.com/Arrakis-IT/gestion-conges.git
+cd gestion-conges
+cp .env.example .env
+docker compose up --build
+```
+
+`.env.example` ships with working **development** values (secrets prefixed `dev-only-` are
+refused in production). Host ports differ from planificateur-gardes so both stacks can run side
+by side:
+
+| Service | URL |
+|---|---|
+| Application | http://localhost:8001 (health: http://localhost:8001/healthz) |
+| Mailpit (captured e-mails) | http://localhost:8026 |
+
+The code is mounted into the container with auto-reload. Migrations run at container start
+(`alembic upgrade head`).
+
+## Testing
+
+```bash
+docker compose exec -e TEST_DATABASE_URL=postgresql+asyncpg://gestion_conges:gestion_conges@db:5432/gestion_conges_test app pytest
+docker compose exec app ruff check .
+docker compose exec app ruff format --check .
+docker compose exec app mypy app
+docker compose exec app alembic check
+```
+
+Tests use a separate database (`gestion_conges_test`, created by `docker/postgres-init`).
+Coverage must stay ≥ 70 %.
+
+## Translations
+
+Every user-facing text (pages, e-mails, PDF, Excel, errors) goes through gettext
+(`app/i18n.py`). Source strings are English; French is the catalog
+`app/locale/fr/LC_MESSAGES/messages.po`, loaded directly from the `.po` file (nothing to
+compile). Adding a language needs no code change:
+
+```bash
+docker compose exec app scripts/i18n.sh init de      # new catalog
+docker compose exec app scripts/i18n.sh extract      # refresh after changing strings
+```
+
+`tests/unit/test_i18n.py` fails when a string is missing or untranslated in any catalog.
+Hours are `Decimal` / `NUMERIC` everywhere and rounded to 2 decimals only for display
+(`104 h (13 jours de 8 h)`).
+
+## Default decisions
+
+Not taken from the law nor from an explicit request; kept easy to change
+(specification §17):
+
+- Weekly hours of a month whose schedule changes: average weighted by calendar days.
+- Half-day compensatory value: `average / 2` (the ITM recognises half days, the example
+  consulted does not give their value in hours).
+- "First year of work" carryover reason: the calendar year of hiring.
+- Hours awaiting the year-end decision cannot be spent until the decision.
+- Cancelling an approved vacation needs the administrator's validation.
+- Link lifetimes (invitation 7 days, reset 1 hour) and superadmin session (12 hours).
+- **ITM cap and a schedule change during the year:** the compensatory hours of holidays before
+  the new schedule's start date are frozen; only later holidays are recalculated, with the
+  remaining quota. The cap applies to holidays on days with less than 40 weekly hours.
+
+## Security and privacy (summary)
+
+- Argon2id passwords, server-side revocable sessions (hash of the token only), signed
+  double-submit CSRF, strict CSP without `unsafe-inline`, security headers, `no-store` on every
+  page and download.
+- Every clinic-scoped query is filtered by clinic in a common layer; cross-clinic access answers
+  404 (covered by tests).
+- Health data: the absence type is only visible to the clinic administrator and the employee
+  concerned; colleagues and e-mails only see "absent(e)" / "une absence".
+- Technical logs contain no names, e-mails, absence types or tokens.
+- Third parties: Cloudflare Turnstile (login and password reset only) and optional server-side
+  Sentry in the EU region, with personal data filtered out before sending
+  (`app/observability.py`). No analytics, no external fonts or scripts.
+
+## License
+
+[GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-3.0-or-later)
+© 2026 Juan Manuel Suárez – Arrakis IT Services.
+
+## Credits
+
+- Fonts: [Inter](https://rsms.me/inter/), [Fraunces](https://github.com/undercasetype/Fraunces)
+  and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) — SIL Open Font License 1.1
+  (`app/static/fonts/README.md`).
+- [HTMX](https://htmx.org) 2.0.4 — Zero-Clause BSD (0BSD), self-hosted in `app/static/js/`.
+- [FastAPI](https://fastapi.tiangolo.com) (MIT), [SQLAlchemy](https://www.sqlalchemy.org) (MIT),
+  [Pydantic](https://docs.pydantic.dev) (MIT), [Alembic](https://alembic.sqlalchemy.org) (MIT),
+  [Babel](https://babel.pocoo.org) (BSD), [WeasyPrint](https://weasyprint.org) (BSD).
