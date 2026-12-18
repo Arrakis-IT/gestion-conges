@@ -41,7 +41,10 @@ All notable changes to this project are documented here. The format follows
 - E-mail queue with retries and failures shown to the administrator (resend); e-mails never
   name the absence type except vacation.
 - Monthly calendar for the administrator (filter by position, holidays) and team calendar for
-  employees ("absent(e)" only), or the anonymous notice, as configured.
+  employees ("absent(e)" only, approved absences), or the anonymous notice (absences and
+  pending requests at the same position), as configured.
+- Approval screen: the employee's other pending requests and the balance if all were
+  approved, for information.
 - Holiday method explained under "En savoir plus" in the clinic settings.
 - Start date in the application required for an employee hired before being added (proposed
   1 January of the current year), the hire date otherwise. Migration `0003` sets it for the

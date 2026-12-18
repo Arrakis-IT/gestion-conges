@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 13:24+0000\n"
+"POT-Creation-Date: 2026-12-18 13:45+0000\n"
 "PO-Revision-Date: 2026-12-18 08:00+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -104,6 +104,13 @@ msgid_plural "%(num)s present if approved"
 msgstr[0] "%(num)s présent si approuvée"
 msgstr[1] "%(num)s présents si approuvée"
 msgstr[2] "%(num)s présents si approuvée"
+
+#, python-format
+msgid "%(num)s request"
+msgid_plural "%(num)s requests"
+msgstr[0] "%(num)s demande"
+msgstr[1] "%(num)s demandes"
+msgstr[2] "%(num)s demandes"
 
 #, python-format
 msgid "%(num)s unused recovery code."
@@ -349,6 +356,9 @@ msgstr "Retour à l'accueil"
 
 msgid "Balance"
 msgstr "Solde"
+
+msgid "Balance left if all were approved"
+msgstr "Solde restant si toutes étaient approuvées"
 
 msgid "Balance left if approved"
 msgstr "Solde restant si approuvée"
@@ -1044,6 +1054,12 @@ msgstr "Ouverte le"
 msgid "Or enter this key by hand:"
 msgstr "Ou saisissez cette clé à la main :"
 
+msgid "Other pending request of the employee"
+msgid_plural "Other pending requests of the employee"
+msgstr[0] "Autre demande en attente de l'employé"
+msgstr[1] "Autres demandes en attente de l'employé"
+msgstr[2] "Autres demandes en attente de l'employé"
+
 msgid "Page not found."
 msgstr "Page introuvable."
 
@@ -1476,8 +1492,8 @@ msgstr ""
 msgid "The two passwords do not match."
 msgstr "Les deux mots de passe ne correspondent pas."
 
-msgid "There is already an absence at your position on these days."
-msgstr "Il y a déjà une absence à votre poste ces jours-là."
+msgid "There is already an absence or a request at your position on these days."
+msgstr "Il y a déjà une absence ou une demande à votre poste ces jours-là."
 
 msgid "These dates are outside the employment contract."
 msgstr "Ces dates sont en dehors du contrat de travail."
@@ -1752,6 +1768,9 @@ msgstr "informations sur la protection des données"
 
 msgid "e.g. Medical secretary"
 msgstr "p. ex. Secrétaire médicale"
+
+msgid "for information"
+msgstr "pour information"
 
 msgid "from the afternoon"
 msgstr "à partir de l'après-midi"

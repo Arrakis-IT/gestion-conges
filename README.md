@@ -175,11 +175,14 @@ Not taken from the law nor from an explicit request; kept easy to change
   cancel any approved absence.
 - **Administrator entries** (any type, past dates included) are approved directly (a sickness
   is confirmed) and the employee gets an e-mail. Approving or recording beyond the balance
-  needs an express checkbox; the balance the administrator sees ignores the employee's other
-  pending requests.
-- **What colleagues see:** the anonymous notice and the team calendar use approved (or
-  confirmed) absences only; the notice appears in "anonymous notice" mode, the calendar (whole
-  team, "absent(e)" only) in "team calendar" mode.
+  needs an express checkbox; the balance left the administrator sees ignores the employee's
+  other pending requests, which the approval screen lists next to it (count, hours and the
+  balance if they were all approved, for information only).
+- **What colleagues see:** in "anonymous notice" mode, the notice ("Il y a déjà une absence
+  ou une demande à votre poste ces jours-là") counts approved and confirmed absences and the
+  pending requests or declared sicknesses of colleagues of the same position; in "team
+  calendar" mode, the calendar (whole team, names, "absent(e)" only) shows approved or
+  confirmed absences only.
 - **E-mail queue:** absence e-mails are queued in the transaction of the operation and sent
   by a worker in the app process every `OUTBOX_INTERVAL_SECONDS` (30 s; `python -m app.cli
   send-emails` does one pass). A failure is retried after 1 min, 5 min, 15 min, 1 h, 3 h,

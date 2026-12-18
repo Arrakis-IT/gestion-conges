@@ -499,11 +499,14 @@ el README:
   aprobada.
 - Ausencias registradas por el administrador (cualquier tipo, también fechas pasadas): quedan
   aprobadas (la enfermedad, confirmada) y el empleado recibe un email. Aprobar o registrar por
-  encima del saldo exige marcar la casilla de saldo negativo; el saldo que ve el administrador
-  no cuenta las demás solicitudes pendientes del empleado.
-- Compañeros: el aviso anónimo y el calendario del equipo solo usan ausencias aprobadas o
-  confirmadas. El aviso aparece en el modo «aviso anónimo»; el calendario (todo el equipo,
-  solo «absent(e)»), en el modo «calendario del equipo».
+  encima del saldo exige marcar la casilla de saldo negativo. El saldo tras aprobar no cuenta
+  las demás solicitudes pendientes del empleado; la pantalla de validación las muestra al lado
+  (número, horas y saldo si se aprobaran todas), solo como información.
+- Compañeros: en el modo «aviso anónimo», el aviso («Il y a déjà une absence ou une demande à
+  votre poste ces jours-là») cuenta las ausencias aprobadas o confirmadas y las solicitudes
+  pendientes o enfermedades declaradas de compañeros del mismo puesto. En el modo «calendario
+  del equipo», el calendario (todo el equipo, con nombres, solo «absent(e)») muestra solo
+  ausencias aprobadas o confirmadas.
 - Cola de emails: los emails de ausencias se guardan en la misma transacción y los envía un
   proceso de la app cada 30 s (`OUTBOX_INTERVAL_SECONDS`; `python -m app.cli send-emails` hace
   una pasada). Reintentos a 1 min, 5 min, 15 min, 1 h, 3 h, 6 h y luego cada 12 h, hasta

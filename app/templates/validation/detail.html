@@ -25,6 +25,12 @@
       <dt>{{ _("Working days") }}</dt><dd>{{ cost.days | length }}</dd>
       <dt>{% if cost.deducts %}{{ _("Hours deducted") }}{% else %}{{ _("Hours not worked") }}{% endif %}</dt><dd>{{ cost.hours | hours_days }}</dd>
       {% if cost.deducts %}<dt>{{ _("Balance left if approved") }}</dt><dd>{{ cost.remaining | hours_days }}</dd>{% endif %}
+      {% if cost.deducts and cost.others_count %}
+        <dt>{{ ngettext("Other pending request of the employee", "Other pending requests of the employee", cost.others_count) }}</dt>
+        {#- Jinja's ngettext only substitutes %(num)s here: the hours are appended. #}
+        <dd>{{ ngettext("%(num)s request", "%(num)s requests", cost.others_count) }}, {{ cost.others_hours | hours_days }}</dd>
+        <dt>{{ _("Balance left if all were approved") }}</dt><dd>{{ cost.remaining_if_all | hours_days }} <span class="muted small">({{ _("for information") }})</span></dd>
+      {% endif %}
     {% endif %}
     {% if decider %}<dt>{{ _("Decided by") }}</dt><dd>{{ decider.full_name }}, {{ absence.decided_at | datetime("short") }}</dd>{% endif %}
     {% if absence.rejection_reason %}<dt>{{ _("Reason") }}</dt><dd>{{ absence.rejection_reason }}</dd>{% endif %}

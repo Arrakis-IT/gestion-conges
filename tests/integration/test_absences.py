@@ -80,6 +80,7 @@ async def _absence(db, employee, kind, status, start, end) -> Absence:  # type: 
         status=status,
         start_date=start,
         end_date=end,
+        rejection_reason="Motif" if status == AbsenceStatus.REJECTED else None,
     )
     db.add(row)
     await db.commit()
@@ -472,12 +473,52 @@ async def test_anonymous_notice_and_no_calendar(client, db, team):
     await sign_in(client, db, team.alice_user)
     assert (await client.get("/equipe")).status_code == 404  # anonymous by default
     preview = await post_form(client, "/absences", _period(MON, FRI))
-    assert "Il y a déjà une absence à votre poste ces jours-là." in _text(preview)
+    assert "Il y a déjà une absence ou une demande à votre poste ces jours-là." in _text(preview)
     assert "Bob" not in preview.text and "aladie" not in preview.text
     team.clinic.peer_visibility = PeerVisibility.NONE
     await db.commit()
     quiet = await post_form(client, "/absences", _period(MON, FRI))
-    assert "déjà une absence à votre poste" not in quiet.text
+    assert "déjà une absence ou une demande" not in _text(quiet)
+
+
+@pytest.mark.parametrize(
+    ("status", "notice"),
+    [
+        (AbsenceStatus.PENDING, True),  # a colleague's pending request counts
+        (AbsenceStatus.REJECTED, False),
+        (AbsenceStatus.CANCELLED, False),
+    ],
+)
+async def test_anonymous_notice_counts_pending_requests(client, db, team, status, notice):
+    await _absence(db, team.bob, AbsenceKind.VACATION, status, FRI, FRI)
+    await sign_in(client, db, team.alice_user)
+    preview = await post_form(client, "/absences", _period(MON, FRI))
+    assert ("déjà une absence ou une demande" in _text(preview)) is notice
+    other_week = await post_form(client, "/absences", _period(date(2027, 3, 8)))
+    assert "déjà une absence ou une demande" not in _text(other_week)
+
+
+async def test_approval_screen_shows_other_pending_requests(client, db, team):
+    first = await _absence(db, team.alice, AbsenceKind.VACATION, AbsenceStatus.PENDING, MON, FRI)
+    await sign_in(client, db, team.admin)
+    alone = await client.get(f"/validation/{first.id}")
+    assert "Solde restant si toutes" not in _text(alone)
+    await _absence(
+        db,
+        team.alice,
+        AbsenceKind.VACATION,
+        AbsenceStatus.PENDING,
+        date(2027, 4, 5),
+        date(2027, 4, 9),
+    )
+    page = _text(await client.get(f"/validation/{first.id}"))
+    # On 1 March 2027: 208 h of 2027 + 8 h for Saturday 26 December 2026 (valid until
+    # 26 March) = 216 h; 176 h left after this week, 136 h if the other pending week (40 h)
+    # were approved too. Informative only.
+    assert "Solde restant si approuvée</dt><dd>176 h" in page
+    assert "Autre demande en attente de l'employé" in page and "1 demande, 40 h" in page
+    assert "Solde restant si toutes étaient approuvées</dt><dd>136 h" in page
+    assert (await post_form(client, f"/validation/{first.id}/approuver")).status_code == 303
 
 
 async def test_admin_calendar(client, db, team):

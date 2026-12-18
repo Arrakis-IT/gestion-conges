@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 13:24+0000\n"
+"POT-Creation-Date: 2026-12-18 13:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -99,6 +99,12 @@ msgstr ""
 #, python-format
 msgid "%(num)s present if approved"
 msgid_plural "%(num)s present if approved"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(num)s request"
+msgid_plural "%(num)s requests"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -348,6 +354,9 @@ msgid "Back to the home page"
 msgstr ""
 
 msgid "Balance"
+msgstr ""
+
+msgid "Balance left if all were approved"
 msgstr ""
 
 msgid "Balance left if approved"
@@ -1028,6 +1037,11 @@ msgstr ""
 msgid "Or enter this key by hand:"
 msgstr ""
 
+msgid "Other pending request of the employee"
+msgid_plural "Other pending requests of the employee"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Page not found."
 msgstr ""
 
@@ -1466,7 +1480,7 @@ msgstr ""
 msgid "The two passwords do not match."
 msgstr ""
 
-msgid "There is already an absence at your position on these days."
+msgid "There is already an absence or a request at your position on these days."
 msgstr ""
 
 msgid "These dates are outside the employment contract."
@@ -1734,6 +1748,9 @@ msgid "data protection information"
 msgstr ""
 
 msgid "e.g. Medical secretary"
+msgstr ""
+
+msgid "for information"
 msgstr ""
 
 msgid "from the afternoon"

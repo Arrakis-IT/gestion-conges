@@ -22,6 +22,6 @@
     <div class="alert alert-warn" role="alert">{{ _("The balance is short of %(hours)s for this vacation.", hours=preview.missing | hours) }}</div>
   {% endif %}
   {% if preview.peer_notice %}
-    <div class="alert alert-warn" role="note">{{ _("There is already an absence at your position on these days.") }}</div>
+    <div class="alert alert-warn" role="note">{{ _("There is already an absence or a request at your position on these days.") }}</div>
   {% endif %}
 </div>

@@ -122,6 +122,11 @@ class Preview:
     missing: Decimal = ZERO  # hours no bucket covers (vacation only)
     remaining: Decimal | None = None  # balance left on the first day (vacation only)
     peer_notice: bool = False  # anonymous notice: an absence at the same position
+    # Administrator's view (informative): the employee's other pending vacation requests and
+    # the balance left on the first day if they were all approved too.
+    others_count: int = 0
+    others_hours: Decimal = ZERO
+    remaining_if_all: Decimal | None = None
 
     @property
     def deducts(self) -> bool:
@@ -267,11 +272,39 @@ async def _cost(
     result.by_bucket = list(totals.items())
     result.missing = max(after.deficit - before.deficit, ZERO)
     result.remaining = after.result.remaining_on(data.start) - result.missing
+    if approved_only:
+        await _with_other_pending(db, employee, clinic, data, today, result, before, exclude_id)
+
+
+async def _with_other_pending(
+    db: AsyncSession,
+    employee: Employee,
+    clinic: Clinic,
+    data: AbsenceInput,
+    today: date,
+    result: Preview,
+    before: balances.Ledger,
+    exclude_id: Any,
+) -> None:
+    """Informative only: the employee's other pending vacations and the balance if every
+    one of them were approved with this one."""
+    every = [r for r in await balances.stored_requests(db, employee) if r.id != str(exclude_id)]
+    others = [r for r in every if r.status == AbsenceStatus.PENDING]
+    if not others:
+        return
+    as_approved = [replace(r, status=AbsenceStatus.APPROVED) for r in every]
+    new = VacationRequest(NEW_ID, data.period, AbsenceStatus.APPROVED, order=len(every))
+    book = await balances.ledger(db, employee, clinic, today, [*as_approved, new])
+    result.others_count = len(others)
+    result.others_hours = sum((book.result.requests[r.id].hours for r in others), ZERO)
+    missing = max(book.deficit - before.deficit, ZERO)
+    result.remaining_if_all = book.result.remaining_on(data.start) - missing
 
 
 async def _absence_at_position(db: AsyncSession, employee: Employee, period: Period) -> bool:
-    """A colleague of the same position is absent (approved or confirmed) on one of the
-    half days: the anonymous notice, without names or types."""
+    """A colleague of the same position is absent or has a pending request (approved,
+    confirmed, pending or declared) on one of the half days: the anonymous notice, without
+    names or types. The team calendar, with names, shows approved absences only."""
     rows = (
         await db.scalars(
             select(Absence)
@@ -279,7 +312,7 @@ async def _absence_at_position(db: AsyncSession, employee: Employee, period: Per
             .where(
                 Employee.position_id == employee.position_id,
                 Employee.id != employee.id,
-                Absence.status == AbsenceStatus.APPROVED,
+                Absence.status.in_(ACTIVE),
                 Absence.start_date <= period.end,
                 Absence.end_date >= period.start,
             )
