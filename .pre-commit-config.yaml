@@ -1,0 +1,56 @@
+# Vendored third-party files must stay byte-identical to their upstream release.
+exclude: ^app/static/(js/htmx\.min\.js|fonts/|icons/.*\.png)$|^LICENSE$
+
+# Hooks run once, before the commit; only conventional-pre-commit runs on the message.
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.0
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.20.2
+    hooks:
+      - id: mypy
+        files: ^app/
+        args: [--config-file=pyproject.toml]
+        additional_dependencies:
+          - pydantic>=2.14
+          - pydantic-settings>=2.15
+          - sqlalchemy[asyncio]>=2.1
+          - fastapi>=0.143
+          - jinja2>=3.1
+          - itsdangerous>=2.2
+          - argon2-cffi>=25.1
+          - httpx>=0.28
+          - slowapi>=0.1.10
+          - babel>=2.17
+          - pyotp>=2.9
+          - types-openpyxl>=3.1
+          - sentry-sdk[fastapi]>=2.71
+          - types-python-dateutil>=2.9
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v3.6.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]

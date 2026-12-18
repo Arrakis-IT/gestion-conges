@@ -1,0 +1,53 @@
+# Local development: app (hot reload) + PostgreSQL + Mailpit.
+#   docker compose up --build
+#   App:     http://localhost:8001
+#   Mailpit: http://localhost:8026
+# Host ports differ from planificateur-gardes so both stacks can run side by side.
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: dev
+    env_file: .env
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - ./:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=4).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: gestion_conges
+      POSTGRES_PASSWORD: gestion_conges
+      POSTGRES_DB: gestion_conges
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gestion_conges -d gestion_conges"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:v1.31.5
+    ports:
+      - "127.0.0.1:8026:8025"  # Web UI (SMTP stays inside the Docker network)
+
+volumes:
+  pgdata:
