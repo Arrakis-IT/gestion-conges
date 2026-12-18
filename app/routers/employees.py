@@ -185,6 +185,7 @@ async def _detail(
     errors: dict[str, str] | None = None,
     form: dict[str, str] | None = None,
     status_code: int = 200,
+    year: int | None = None,
 ) -> Response:
     versions = []
     for schedule in employee.schedules:
@@ -201,6 +202,8 @@ async def _detail(
             }
         )
     today = today_local()
+    years = balances.selectable_years(today)
+    year = year if year in years else today.year
     context = {
         "employee": employee,
         "user": user,
@@ -208,7 +211,10 @@ async def _detail(
         "versions": versions,
         "start_buckets": await staff.start_buckets(db, employee),
         "bucket_kinds": {k: BUCKET_KIND_LABELS[k] for k in staff.START_KINDS},
-        "balance": await balances.summary(db, employee, auth.own_clinic, today),
+        "balance": await balances.summary(db, employee, auth.own_clinic, year, today),
+        "years": years,
+        "base_url": _url(employee),
+        "deletable": await staff.can_delete_employee(db, employee, user),
         "default_days": auth.own_clinic.default_annual_days,
         "today": today,
         "errors": errors or {},
@@ -222,11 +228,11 @@ async def _detail(
 
 @router.get("/{employee_id}")
 async def employee_page(
-    request: Request, employee_id: str, auth: AdminAuth, db: DbSession
+    request: Request, employee_id: str, auth: AdminAuth, db: DbSession, annee: int | None = None
 ) -> Response:
-    """Record, schedules, start balances and current balance of an employee."""
+    """Record, schedules, start balances and balance of a year of an employee."""
     employee, user = await _employee(db, employee_id)
-    return await _detail(request, auth, db, employee, user)
+    return await _detail(request, auth, db, employee, user, year=annee)
 
 
 @router.post("/{employee_id}")
@@ -269,6 +275,22 @@ async def resend_invitation(
         set_flash(response, _("The invitation has been sent again."))
     else:
         set_flash(response, _("The invitation email could not be sent."), "error")
+    return response
+
+
+@router.post("/{employee_id}/supprimer")
+async def delete_employee(
+    request: Request, employee_id: str, auth: AdminAuth, db: DbSession
+) -> Response:
+    """Delete an employee created by mistake (never activated, no request or absence)."""
+    employee, user = await _employee(db, employee_id)
+    try:
+        await staff.delete_employee(db, employee, user, actor=auth.user, request=request)
+    except FormError as exc:
+        return await _detail(request, auth, db, employee, user, {"details": str(exc)}, None, 400)
+    await db.commit()
+    response = RedirectResponse("/employes", status_code=303)
+    set_flash(response, _("Employee deleted."))
     return response
 
 

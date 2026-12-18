@@ -459,8 +459,19 @@ el README:
   corresponde al año anterior al arranque; las vacaciones ya tomadas se restan del derecho del
   año de arranque y solo se admiten si el arranque no es el 1 de enero. La fecha de arranque no
   se puede cambiar mientras existan saldos iniciales.
+- Antes del año de arranque no se calcula derecho anual ni compensatorios: solo cuentan los
+  saldos iniciales. Con un arranque futuro, el disponible de hoy es 0 y la ficha indica desde
+  cuándo se hace el seguimiento. En el año de arranque el derecho es el del año completo (menos
+  las vacaciones ya tomadas) y los compensatorios cuentan desde el arranque, con el tope ITM
+  calculado sobre el año completo.
+- Ficha y pantalla de inicio con selector de año (año actual y siguiente).
+- Borrado de un empleado: solo si nunca ha activado su cuenta y no tiene ninguna solicitud ni
+  ausencia, de ningún estado (alta por error). Queda en el historial sin datos personales,
+  invalida la invitación y elimina horarios y saldos iniciales. En los demás casos, fin de
+  contrato.
 - Los parámetros del consultorio (días por defecto, método de festivos) se aplican a todos los
-  años no cerrados; los cerrados conservan su instantánea.
+  años no cerrados; los cerrados conservan su instantánea. Cambiarlos pide una confirmación que
+  avisa del recálculo y de posibles saldos negativos.
 - «Última actividad» del panel de Arrakis: la última página vista por cualquier cuenta del
   consultorio. «Número de empleados»: fichas no archivadas.
 

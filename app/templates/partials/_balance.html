@@ -1,20 +1,33 @@
-{# Balance summary (administrator and employee). `balance`: services.balances.BalanceSummary #}
+{# Balance of a year (administrator and employee). `balance`: services.balances.BalanceSummary,
+   `years`: selectable years, `base_url`: page the year selector links to. #}
+<nav class="year-selector" aria-label="{{ _('Year') }}">
+  {% for y in years %}
+    <a href="{{ base_url }}?annee={{ y }}" class="filter-chip {{ 'active' if y == balance.year }}" {% if y == balance.year %}aria-current="page"{% endif %}>{{ y }}</a>
+  {% endfor %}
+</nav>
+{% if balance.not_followed_yet %}
+  <div class="alert alert-warn" role="note">{{ _("Followed from %(date)s: before that date, only the start balances count.", date=balance.managed_from | date) }}</div>
+{% endif %}
 <div class="kpis">
   <div class="kpi">
-    <div class="kpi-label">{{ _("Available today") }}</div>
+    <div class="kpi-label">{% if balance.on == balance.today %}{{ _("Available today") }}{% else %}{{ _("Available on %(date)s", date=balance.on | date) }}{% endif %}</div>
     <div class="kpi-value">{{ balance.available | hours_days }}</div>
   </div>
   {% if balance.upcoming %}
   <div class="kpi">
-    <div class="kpi-label">{{ _("Still to come this year") }}</div>
+    <div class="kpi-label">{{ _("Still to come in %(year)s", year=balance.year) }}</div>
     <div class="kpi-value">{{ balance.upcoming | hours_days }}</div>
-    <div class="kpi-sub">{{ _("compensatory hours of the coming holidays") }}</div>
+    <div class="kpi-sub">{{ _("usable from a later date (coming holidays, start balances)") }}</div>
   </div>
   {% endif %}
 </div>
 <p class="small muted">
-  {{ _("Entitlement %(year)s: %(days)s days a year, %(hours)s.", year=balance.entitlement.year, days=balance.annual_days | number, hours=balance.entitlement.hours | hours_days) }}
-  {% if balance.taken_before_start %}{{ _("Taken before the start date: %(hours)s.", hours=balance.taken_before_start | hours) }}{% endif %}
+  {% if balance.entitlement %}
+    {{ _("Entitlement %(year)s: %(days)s days a year, %(hours)s.", year=balance.year, days=balance.annual_days | number, hours=balance.entitlement.hours | hours_days) }}
+    {% if balance.taken_before_start %}{{ _("Taken before the start date: %(hours)s.", hours=balance.taken_before_start | hours) }}{% endif %}
+  {% else %}
+    {{ _("No entitlement for %(year)s: the application follows this employee from %(date)s.", year=balance.year, date=balance.managed_from | date) }}
+  {% endif %}
 </p>
 <div class="table-scroll">
 <table class="table">

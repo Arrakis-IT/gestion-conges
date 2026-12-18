@@ -64,7 +64,16 @@ async def save_settings(request: Request, auth: AdminAuth, db: DbSession) -> Res
         )
     except FormError as exc:
         return render(request, "clinic/settings.html", _settings_context(form, str(exc)), 400)
-    staff.update_clinic(db, auth.own_clinic, data, actor=auth.user, request=request)
+    clinic = auth.own_clinic
+    recalculates = (
+        data.default_annual_days != clinic.default_annual_days
+        or data.holiday_method != clinic.holiday_method
+    )
+    if recalculates and form.get("confirm") != "1":
+        # Balances of every year not closed are recomputed: ask for confirmation first.
+        context = _settings_context(form) | {"confirm_needed": True}
+        return render(request, "clinic/settings.html", context)
+    staff.update_clinic(db, clinic, data, actor=auth.user, request=request)
     await db.commit()
     response = RedirectResponse("/cabinet", status_code=303)
     set_flash(response, _("Settings saved."))

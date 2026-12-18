@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 10:18+0000\n"
+"POT-Creation-Date: 2026-12-18 11:21+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -189,12 +189,18 @@ msgstr ""
 msgid "Assumption Day"
 msgstr ""
 
-msgid "At 40 hours a week or more there is never a cap."
+msgid ""
+"At 40 hours a week or more there is never a cap. A change recalculates "
+"the years not closed yet."
 msgstr ""
 
 msgid ""
 "At least 12 characters. A sentence of several words is easy to remember "
 "and hard to guess."
+msgstr ""
+
+#, python-format
+msgid "Available on %(date)s"
 msgstr ""
 
 msgid "Available today"
@@ -209,8 +215,7 @@ msgstr ""
 msgid "Balance"
 msgstr ""
 
-#, python-format
-msgid "Balance on %(date)s"
+msgid "Cancel"
 msgstr ""
 
 msgid "Cancelled"
@@ -227,6 +232,16 @@ msgid "Change my password"
 msgstr ""
 
 msgid "Change the password"
+msgstr ""
+
+msgid ""
+"Changing the vacation days per year or the holiday method recalculates "
+"the entitlement and the compensatory hours of every employee for all the "
+"years not closed yet. Some employees could end up with a negative "
+"balance."
+msgstr ""
+
+msgid "Check the values below, then confirm."
 msgstr ""
 
 msgid "Check your inbox"
@@ -287,6 +302,9 @@ msgstr ""
 msgid "Compensatory: %(holiday)s"
 msgstr ""
 
+msgid "Confirm the changes"
+msgstr ""
+
 msgid "Confirm the deletion"
 msgstr ""
 
@@ -321,11 +339,14 @@ msgid "Day"
 msgstr ""
 
 msgid ""
-"Default for every employee; can be changed per employee. Applies to the "
-"years not closed yet."
+"Default for every employee; can be changed per employee. A change "
+"recalculates the years not closed yet."
 msgstr ""
 
 msgid "Delete"
+msgstr ""
+
+msgid "Delete the employee"
 msgstr ""
 
 msgid "Delete this schedule"
@@ -344,6 +365,9 @@ msgid "Email of the administrator"
 msgstr ""
 
 msgid "Employee created. The invitation has been sent."
+msgstr ""
+
+msgid "Employee deleted."
 msgstr ""
 
 msgid "Employee saved."
@@ -392,6 +416,10 @@ msgid "Expiry date"
 msgstr ""
 
 msgid "First year of work"
+msgstr ""
+
+#, python-format
+msgid "Followed from %(date)s: before that date, only the start balances count."
 msgstr ""
 
 msgid ""
@@ -609,6 +637,12 @@ msgstr ""
 msgid "No employee yet."
 msgstr ""
 
+#, python-format
+msgid ""
+"No entitlement for %(year)s: the application follows this employee from "
+"%(date)s."
+msgstr ""
+
 msgid "No legal reason"
 msgstr ""
 
@@ -622,6 +656,11 @@ msgid "Nobody of the clinic can log in while it is suspended. Data is kept."
 msgstr ""
 
 msgid "Nothing"
+msgstr ""
+
+msgid ""
+"Only for an employee created by mistake: the invitation stops working and"
+" the schedules and start balances are deleted."
 msgstr ""
 
 msgid "Open sessions"
@@ -787,7 +826,8 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-msgid "Still to come this year"
+#, python-format
+msgid "Still to come in %(year)s"
 msgstr ""
 
 msgid "Sunday"
@@ -894,6 +934,17 @@ msgstr ""
 msgid "This email address is already used by an account."
 msgstr ""
 
+msgid ""
+"This employee has activated their account or has absences: use the end of"
+" contract."
+msgstr ""
+
+msgid ""
+"This employee has activated their account or has requests or absences: "
+"they cannot be deleted. Use the end of contract (coming soon), which "
+"keeps the history."
+msgstr ""
+
 msgid "This employee has already activated their account."
 msgstr ""
 
@@ -992,6 +1043,9 @@ msgid ""
 " access to it."
 msgstr ""
 
+msgid "Year"
+msgstr ""
+
 msgid "You must accept the terms of use to continue."
 msgstr ""
 
@@ -1014,9 +1068,6 @@ msgstr ""
 msgid "and have read the"
 msgstr ""
 
-msgid "compensatory hours of the coming holidays"
-msgstr ""
-
 msgid "data protection information"
 msgstr ""
 
@@ -1030,6 +1081,9 @@ msgid "this session"
 msgstr ""
 
 msgid "upcoming"
+msgstr ""
+
+msgid "usable from a later date (coming holidays, start balances)"
 msgstr ""
 
 msgid "week"

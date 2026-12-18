@@ -152,7 +152,8 @@ async def world(db: AsyncSession) -> World:
     admin_a = await make_user(db, role=Role.ADMIN, clinic=a)
     admin_b = await make_user(db, role=Role.ADMIN, clinic=b)
     record_a = await make_employee(db, a)
-    record_b = await make_employee(db, b)
+    # Never activated, no absence: deletable by its own administrator.
+    record_b = await make_employee(db, b, password=None)
     later_b = await add_schedule(db, record_b, date(2026, 6, 1))
     bucket_b = BalanceBucket(
         clinic_id=b.id,
@@ -199,6 +200,7 @@ ROUTE_CASES: dict[tuple[str, str], ParamsFor] = {
     ("GET", "/employes/{employee_id}"): lambda w: [{"employee_id": w.record_b}],
     ("POST", "/employes/{employee_id}"): lambda w: [{"employee_id": w.record_b}],
     ("POST", "/employes/{employee_id}/invitation"): lambda w: [{"employee_id": w.record_b}],
+    ("POST", "/employes/{employee_id}/supprimer"): lambda w: [{"employee_id": w.record_b}],
     ("POST", "/employes/{employee_id}/horaires"): lambda w: [{"employee_id": w.record_b}],
     ("POST", "/employes/{employee_id}/horaires/{schedule_id}"): lambda w: [
         {"employee_id": w.record_b, "schedule_id": w.schedule_b},
@@ -290,7 +292,8 @@ async def test_requests_of_another_clinic_change_nothing(client, world):
         assert position_b is not None and position_b.name != "Poste Intrus"
         assert await raw.get(BalanceBucket, world.bucket_b) is not None
         record_b = await raw.get(Employee, world.record_b)
-        assert record_b is not None
+        assert record_b is not None  # not deleted
+        assert await raw.get(User, record_b.user_id) is not None
         assert {s.id for s in record_b.schedules} >= {world.schedule_b}
         assert all(d.hours == 8 for s in record_b.schedules for d in s.days if d.weekday < 5)
         assert len(record_b.schedules) == 2

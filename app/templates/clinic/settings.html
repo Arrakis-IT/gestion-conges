@@ -5,8 +5,15 @@
 <section class="panel narrow">
   <h1>{{ _("Clinic settings") }}</h1>
   {% include "partials/_alert.html" %}
+  {% if confirm_needed %}
+  <div class="alert alert-warn" role="alert">
+    <p>{{ _("Changing the vacation days per year or the holiday method recalculates the entitlement and the compensatory hours of every employee for all the years not closed yet. Some employees could end up with a negative balance.") }}</p>
+    <p>{{ _("Check the values below, then confirm.") }}</p>
+  </div>
+  {% endif %}
   <form method="post" action="/cabinet" class="stack">
     {{ csrf_input(request) }}
+    {% if confirm_needed %}<input type="hidden" name="confirm" value="1">{% endif %}
     <div>
       <label for="name">{{ _("Name of the clinic") }}</label>
       <input type="text" id="name" name="name" value="{{ form.name if form else c.name }}" minlength="2" maxlength="200" required>
@@ -14,7 +21,7 @@
     <div>
       <label for="default_annual_days">{{ _("Vacation days per year") }}</label>
       <input type="text" inputmode="decimal" id="default_annual_days" name="default_annual_days" value="{{ form.default_annual_days if form else c.default_annual_days | number }}" required>
-      <p class="muted small">{{ _("Default for every employee; can be changed per employee. Applies to the years not closed yet.") }}</p>
+      <p class="muted small">{{ _("Default for every employee; can be changed per employee. A change recalculates the years not closed yet.") }}</p>
     </div>
     <fieldset>
       <legend>{{ _("Holidays for part-time employees") }}</legend>
@@ -24,7 +31,7 @@
         <label for="hm-{{ value.value }}" class="plain-label">{{ label | tr }}</label>
       </div>
       {% endfor %}
-      <p class="muted small">{{ _("At 40 hours a week or more there is never a cap.") }}</p>
+      <p class="muted small">{{ _("At 40 hours a week or more there is never a cap. A change recalculates the years not closed yet.") }}</p>
     </fieldset>
     <fieldset>
       <legend>{{ _("What colleagues see") }}</legend>
@@ -39,7 +46,14 @@
       <label for="retention_years">{{ _("Retention period (years after the end of contract)") }}</label>
       <input type="number" id="retention_years" name="retention_years" min="1" max="30" value="{{ form.retention_years if form else c.retention_years }}" required>
     </div>
-    <button type="submit" class="primary">{{ _("Save") }}</button>
+    {% if confirm_needed %}
+      <div class="row">
+        <button type="submit" class="primary">{{ _("Confirm the changes") }}</button>
+        <a href="/cabinet" class="button">{{ _("Cancel") }}</a>
+      </div>
+    {% else %}
+      <button type="submit" class="primary">{{ _("Save") }}</button>
+    {% endif %}
   </form>
 </section>
 {% endblock %}

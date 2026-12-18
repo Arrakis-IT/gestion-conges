@@ -17,7 +17,9 @@ router = APIRouter(tags=["pages"])
 
 
 @router.get("/")
-async def home(request: Request, auth: ClinicAuth, db: DbSession) -> Response:
+async def home(
+    request: Request, auth: ClinicAuth, db: DbSession, annee: int | None = None
+) -> Response:
     """Dashboard of the clinic administrator or of the employee. Anonymous visitors go to
     the login page, the superadmin to the Arrakis panel."""
     if auth.user.is_admin:
@@ -29,7 +31,11 @@ async def home(request: Request, auth: ClinicAuth, db: DbSession) -> Response:
         }
         return render(request, "dashboard/admin.html", context)
     employee = await db.scalar(select(Employee).where(Employee.user_id == auth.user.id))
+    today = today_local()
+    years = balances.selectable_years(today)
+    year = annee if annee in years else today.year
     balance = (
-        await balances.summary(db, employee, auth.own_clinic, today_local()) if employee else None
+        await balances.summary(db, employee, auth.own_clinic, year, today) if employee else None
     )
-    return render(request, "dashboard/employee.html", {"balance": balance})
+    context = {"balance": balance, "years": years, "base_url": "/"}
+    return render(request, "dashboard/employee.html", context)

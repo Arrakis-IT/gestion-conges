@@ -63,6 +63,7 @@ class BalanceLine:
     remaining: Decimal
     valid_from: date
     expires_on: date | None
+    holiday: bool = False  # compensatory hours of a public holiday (computed)
 
     def status(self, on: date) -> str:
         """ "upcoming" (not usable yet) or "available"."""
@@ -71,10 +72,19 @@ class BalanceLine:
 
 @dataclass(frozen=True)
 class BalanceSummary:
-    """Balance of an employee on a day."""
+    """Balance of an employee for a year, seen on a reference day.
 
+    * `on`: today for the current year, 1 January for a later year; never before the day the
+      app starts following the employee (`managed_from`).
+    * Before the start year (spec 8.1) there is no entitlement: only the start balances,
+      which are usable from the start date, count.
+    """
+
+    year: int
     on: date
-    entitlement: Entitlement
+    today: date
+    managed_from: date
+    entitlement: Entitlement | None  # None for a year before the start year
     annual_days: Decimal
     taken_before_start: Decimal
     lines: list[BalanceLine]
@@ -86,16 +96,52 @@ class BalanceSummary:
 
     @property
     def upcoming(self) -> Decimal:
-        """Hours usable later (compensatory hours of holidays still to come)."""
+        """Hours usable later in the year (start balances not usable yet, compensatory
+        hours of holidays still to come)."""
         return sum((line.remaining for line in self.lines if line.valid_from > self.on), ZERO)
 
+    @property
+    def not_followed_yet(self) -> bool:
+        """The app starts following the employee after today."""
+        return self.managed_from > self.today
 
-async def summary(db: AsyncSession, employee: Employee, clinic: Clinic, on: date) -> BalanceSummary:
-    """Every bucket of the employee not expired on `on`, with the year's entitlement."""
-    year = on.year
+    @property
+    def compensatory_hours(self) -> Decimal:
+        """Compensatory hours of the year's holidays (credited ones)."""
+        return sum(
+            (
+                line.hours
+                for line in self.lines
+                if line.category == BucketCategory.COMPENSATORY
+                and line.holiday
+                and line.valid_from.year == self.year
+            ),
+            ZERO,
+        )
+
+
+def selectable_years(today: date) -> list[int]:
+    """Years offered by the year selector: the current one and the next."""
+    return [today.year, today.year + 1]
+
+
+def reference_day(year: int, today: date, managed_from: date) -> date:
+    """Day the balance of `year` is looked at (see BalanceSummary)."""
+    day = today if year == today.year else date(year, 1, 1)
+    if managed_from.year == year:
+        day = max(day, managed_from)
+    return day
+
+
+async def summary(
+    db: AsyncSession, employee: Employee, clinic: Clinic, year: int, today: date
+) -> BalanceSummary:
+    """Buckets of the employee for `year` not expired on the reference day."""
     contract = await contract_for(db, employee)
+    managed_from = contract.managed_from
+    on = reference_day(year, today, managed_from)
+    year_start, year_end = date(year, 1, 1), date(year, 12, 31)
     days = annual_days(employee, clinic)
-    entitlement = annual_entitlement(contract, days, year)
     stored = (
         await db.scalars(select(BalanceBucket).where(BalanceBucket.employee_id == employee.id))
     ).all()
@@ -113,23 +159,31 @@ async def summary(db: AsyncSession, employee: Employee, clinic: Clinic, on: date
     adjustments = sum(
         (b.hours for b in stored if b.kind == BucketKind.ADJUSTMENT and b.year == year), ZERO
     )
-    buckets: list[Bucket] = [
-        Bucket(
-            id=f"annual:{year}",
-            category=BucketCategory.ANNUAL,
-            hours=max(entitlement.hours - taken + adjustments, ZERO),
-            valid_from=date(year, 1, 1),
-            expires_on=date(year, 12, 31),
-            label=_("Annual entitlement %(year)s", year=year),
+    buckets: list[Bucket] = []
+    holiday_ids: set[str] = set()
+    # No entitlement before the start year: the start balances stand for it.
+    entitlement = annual_entitlement(contract, days, year) if year >= managed_from.year else None
+    if entitlement is not None:
+        buckets.append(
+            Bucket(
+                id=f"annual:{year}",
+                category=BucketCategory.ANNUAL,
+                hours=max(entitlement.hours - taken + adjustments, ZERO),
+                valid_from=year_start,
+                expires_on=year_end,
+                label=_("Annual entitlement %(year)s", year=year),
+            )
         )
-    ]
-    # Compensatory hours of the previous year's holidays may still be valid (3 months).
+    # Compensatory hours of the previous year's holidays may still be valid (3 months);
+    # the engine credits only holidays from the start date (the ITM cap uses the whole year).
     for entry_year in (year - 1, year):
         for entry in compensatory_entries(contract, entry_year, clinic.holiday_method, extensions):
             if entry.credited_hours > 0:
+                bucket_id = f"holiday:{entry.holiday.date.isoformat()}:{entry.holiday.key}"
+                holiday_ids.add(bucket_id)
                 buckets.append(
                     Bucket(
-                        id=f"holiday:{entry.holiday.date.isoformat()}:{entry.holiday.key}",
+                        id=bucket_id,
                         category=BucketCategory.COMPENSATORY,
                         hours=entry.credited_hours,
                         valid_from=entry.valid_from,
@@ -155,7 +209,11 @@ async def summary(db: AsyncSession, employee: Employee, clinic: Clinic, on: date
             )
         )
 
-    current = [b for b in buckets if b.expires_on is None or b.expires_on >= on]
+    current = [
+        b
+        for b in buckets
+        if b.valid_from <= year_end and (b.expires_on is None or b.expires_on >= on)
+    ]
     result = allocate(contract, current, [])
     lines = [
         BalanceLine(
@@ -165,7 +223,8 @@ async def summary(db: AsyncSession, employee: Employee, clinic: Clinic, on: date
             remaining=usage.remaining,
             valid_from=usage.bucket.valid_from,
             expires_on=usage.bucket.expires_on,
+            holiday=usage.bucket.id in holiday_ids,
         )
         for usage in result.buckets
     ]
-    return BalanceSummary(on, entitlement, days, taken, lines)
+    return BalanceSummary(year, on, today, managed_from, entitlement, days, taken, lines)

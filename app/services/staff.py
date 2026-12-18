@@ -14,15 +14,23 @@ from datetime import date
 from decimal import Decimal
 
 from fastapi import Request
-from sqlalchemy import func, select
+from sqlalchemy import exists, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import Settings
 from app.engine.enums import BucketKind, HolidayMethod, PeerVisibility, Role
 from app.i18n import gettext as _
-from app.models import BalanceBucket, Clinic, Employee, Position, User
+from app.models import (
+    Absence,
+    BalanceBucket,
+    CarryoverRequest,
+    Clinic,
+    Employee,
+    Position,
+    User,
+)
 from app.services import audit, schedules
-from app.services.auth import send_invitation
+from app.services.auth import invalidate_tokens, send_invitation
 from app.services.forms import FormError
 from app.services.mail import MailSender
 
@@ -303,6 +311,45 @@ async def update_employee(
             meta={"fields": changed},
             request=request,
         )
+
+
+# --- Deletion (an employee created by mistake) ------------------------------------------
+
+
+async def can_delete_employee(db: AsyncSession, employee: Employee, user: User) -> bool:
+    """Only an employee who never activated their account and has no request or absence
+    of any status (vacation, sickness, carryover request) can be deleted; any other one
+    leaves through the end of contract, which keeps the history."""
+    if user.password_hash is not None or user.last_login_at is not None:
+        return False
+    absence = select(Absence.id).where(Absence.employee_id == employee.id)
+    carryover = select(CarryoverRequest.id).where(CarryoverRequest.employee_id == employee.id)
+    return not await db.scalar(select(exists(absence) | exists(carryover)))
+
+
+async def delete_employee(
+    db: AsyncSession, employee: Employee, user: User, *, actor: User, request: Request
+) -> None:
+    """Delete the account and the record: the invitation stops working, schedules and
+    start balances go with the record. The history keeps an entry without personal data.
+    Caller commits."""
+    if not await can_delete_employee(db, employee, user):
+        raise FormError(
+            _("This employee has activated their account or has absences: use the end of contract.")
+        )
+    await invalidate_tokens(db, user.id)
+    audit.record(
+        db,
+        "employee_deleted",
+        actor=actor,
+        target_type="employee",
+        target_id=employee.id,
+        request=request,
+    )
+    # Schedules (ORM cascade) and balances, tokens, sessions (database cascades) go too.
+    await db.delete(employee)
+    await db.flush()
+    await db.delete(user)
 
 
 # --- Start balances (spec 8.1) ------------------------------------------------------------

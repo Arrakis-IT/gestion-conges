@@ -672,3 +672,4 @@ legend { font-weight: 600; padding: 0 4px; }
 .schedule-version h3 { font-size: 16px; margin: 0 0 4px; }
 .week-table input { width: 6em; }
 .week-table th[scope="row"] label { margin: 0; text-transform: none; letter-spacing: normal; font-size: 14px; }
+.year-selector { display: flex; gap: 6px; margin: 0 0 12px; }

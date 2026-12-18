@@ -134,8 +134,19 @@ Not taken from the law nor from an explicit request; kept easy to change
   year, and vacation taken before the start is deducted from the start year's entitlement
   (only with a start date after 1 January). The start date cannot change while start
   balances exist.
+- **Before the start year** no annual entitlement or compensatory hours are computed: only the
+  start balances count. With a future start date the balance available today is 0 and the
+  record says from when the employee is followed. In the start year the entitlement is the
+  full year's (minus the vacation already taken) and compensatory hours count from the start
+  date, with the ITM cap computed on the whole year. Records and the home page have a year
+  selector (current and next year).
+- **Deleting an employee** is possible only for a record created by mistake: the account was
+  never activated and there is no request or absence of any status. The deletion stays in the
+  history without personal data, invalidates the invitation and removes schedules and start
+  balances. Otherwise, use the end of contract.
 - **Clinic settings** (default vacation days, holiday method) apply to every year not closed
-  yet: derived figures are recomputed, closed years keep their snapshot.
+  yet: derived figures are recomputed, closed years keep their snapshot. Changing them asks
+  for a confirmation warning about the recalculation and possible negative balances.
 - **Arrakis panel:** shows each clinic's administrator (name, e-mail, invitation pending), the
   number of non-archived employees and the last activity (latest page view of any account of
   the clinic). Nothing else about employees.

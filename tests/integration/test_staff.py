@@ -87,6 +87,7 @@ async def test_clinic_settings(client, db, admin):
             "holiday_method": "uncapped",
             "peer_visibility": "team_calendar",
             "retention_years": "5",
+            "confirm": "1",
         },
     )
     assert response.status_code == 303
@@ -117,6 +118,7 @@ async def test_clinic_settings_validation(client, db, admin, bad):
         "holiday_method": "capped",
         "peer_visibility": "anonymous",
         "retention_years": "3",
+        "confirm": "1",
     }
     response = await post_form(client, "/cabinet", base | bad)
     assert response.status_code == 400
@@ -387,7 +389,7 @@ async def test_start_balances_and_summary(client, db, admin):
     # come on 1 March; 1 November 2025 (a Saturday) expired on 1 February.
     clinic_row = await db.get(Clinic, clinic.id)
     await db.refresh(employee, ["schedules"])
-    summary = await balances.summary(db, employee, clinic_row, date(2026, 3, 1))
+    summary = await balances.summary(db, employee, clinic_row, 2026, date(2026, 3, 1))
     assert summary.entitlement.hours == Decimal(208)
     assert summary.taken_before_start == Decimal(8)
     assert summary.available == Decimal(200 + 16 + 4)
@@ -428,10 +430,10 @@ async def test_part_time_capped_balance(db):
     employee = await make_employee(db, clinic, hire_date=date(2026, 1, 1), schedule=False)
     await add_schedule(db, employee, hours=("4", "4", "4", "4", "4", "0", "0"))
     await db.commit()
-    capped = await balances.summary(db, employee, clinic, date(2026, 1, 2))
+    capped = await balances.summary(db, employee, clinic, 2026, date(2026, 1, 2))
     assert capped.entitlement.hours == Decimal(104)
     clinic.holiday_method = HolidayMethod.UNCAPPED
-    uncapped = await balances.summary(db, employee, clinic, date(2026, 1, 2))
+    uncapped = await balances.summary(db, employee, clinic, 2026, date(2026, 1, 2))
     assert uncapped.upcoming > capped.upcoming
 
 

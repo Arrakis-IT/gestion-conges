@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 10:18+0000\n"
+"POT-Creation-Date: 2026-12-18 11:21+0000\n"
 "PO-Revision-Date: 2026-12-18 08:00+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -192,11 +192,17 @@ msgstr "Demandez à votre administrateur de vous envoyer une nouvelle invitation
 msgid "Assumption Day"
 msgstr "Assomption"
 
-msgid "At 40 hours a week or more there is never a cap."
-msgstr "À partir de 40 heures par semaine, il n'y a jamais de plafond."
+msgid "At 40 hours a week or more there is never a cap. A change recalculates the years not closed yet."
+msgstr ""
+"À partir de 40 heures par semaine, il n'y a jamais de plafond. Une modification recalcule les "
+"années non clôturées."
 
 msgid "At least 12 characters. A sentence of several words is easy to remember and hard to guess."
 msgstr "Au moins 12 caractères. Une phrase de plusieurs mots est facile à retenir et difficile à deviner."
+
+#, python-format
+msgid "Available on %(date)s"
+msgstr "Disponible le %(date)s"
 
 msgid "Available today"
 msgstr "Disponible aujourd'hui"
@@ -210,9 +216,8 @@ msgstr "Retour à l'accueil"
 msgid "Balance"
 msgstr "Solde"
 
-#, python-format
-msgid "Balance on %(date)s"
-msgstr "Solde au %(date)s"
+msgid "Cancel"
+msgstr "Annuler"
 
 msgid "Cancelled"
 msgstr "Annulée"
@@ -229,6 +234,18 @@ msgstr "Changer mon mot de passe"
 
 msgid "Change the password"
 msgstr "Changer le mot de passe"
+
+msgid ""
+"Changing the vacation days per year or the holiday method recalculates the entitlement and the "
+"compensatory hours of every employee for all the years not closed yet. Some employees could end "
+"up with a negative balance."
+msgstr ""
+"Modifier les jours de congé par an ou la méthode des jours fériés recalcule le droit annuel et "
+"les heures compensatoires de tous les employés pour toutes les années non clôturées. Certains "
+"employés pourraient se retrouver avec un solde négatif."
+
+msgid "Check the values below, then confirm."
+msgstr "Vérifiez les valeurs ci-dessous, puis confirmez."
 
 msgid "Check your inbox"
 msgstr "Consultez votre messagerie"
@@ -288,6 +305,9 @@ msgstr "Heures compensatoires (solde de démarrage)"
 msgid "Compensatory: %(holiday)s"
 msgstr "Compensatoire : %(holiday)s"
 
+msgid "Confirm the changes"
+msgstr "Confirmer les modifications"
+
 msgid "Confirm the deletion"
 msgstr "Confirmer la suppression"
 
@@ -321,13 +341,18 @@ msgstr "Protection des données"
 msgid "Day"
 msgstr "Jour"
 
-msgid "Default for every employee; can be changed per employee. Applies to the years not closed yet."
+msgid ""
+"Default for every employee; can be changed per employee. A change recalculates the years not "
+"closed yet."
 msgstr ""
-"Valeur par défaut pour chaque employé, modifiable par employé. S'applique aux années non encore "
-"clôturées."
+"Valeur par défaut pour tous les employés ; modifiable par employé. Une modification recalcule les"
+" années non clôturées."
 
 msgid "Delete"
 msgstr "Supprimer"
+
+msgid "Delete the employee"
+msgstr "Supprimer l'employé"
 
 msgid "Delete this schedule"
 msgstr "Supprimer cet horaire"
@@ -346,6 +371,9 @@ msgstr "E-mail de l'administrateur"
 
 msgid "Employee created. The invitation has been sent."
 msgstr "Employé créé. L'invitation a été envoyée."
+
+msgid "Employee deleted."
+msgstr "Employé supprimé."
 
 msgid "Employee saved."
 msgstr "Employé enregistré."
@@ -396,6 +424,10 @@ msgstr "Date d'expiration"
 
 msgid "First year of work"
 msgstr "Première année de travail"
+
+#, python-format
+msgid "Followed from %(date)s: before that date, only the start balances count."
+msgstr "Suivi à partir du %(date)s : avant cette date, seuls les soldes de démarrage comptent."
 
 msgid ""
 "For an employee who already worked here before using the application: usable from the start date "
@@ -619,6 +651,10 @@ msgstr "Aucun cabinet pour le moment."
 msgid "No employee yet."
 msgstr "Aucun employé pour le moment."
 
+#, python-format
+msgid "No entitlement for %(year)s: the application follows this employee from %(date)s."
+msgstr "Aucun droit pour %(year)s : l'application suit cet employé à partir du %(date)s."
+
 msgid "No legal reason"
 msgstr "Aucun motif légal"
 
@@ -633,6 +669,13 @@ msgstr "Personne du cabinet ne peut se connecter pendant la suspension. Les donn
 
 msgid "Nothing"
 msgstr "Rien"
+
+msgid ""
+"Only for an employee created by mistake: the invitation stops working and the schedules and start"
+" balances are deleted."
+msgstr ""
+"Uniquement pour un employé créé par erreur : l'invitation cesse de fonctionner et les horaires et"
+" soldes de démarrage sont supprimés."
 
 msgid "Open sessions"
 msgstr "Sessions ouvertes"
@@ -795,8 +838,9 @@ msgstr "Date de démarrage dans l'application (facultatif)"
 msgid "Status"
 msgstr "Statut"
 
-msgid "Still to come this year"
-msgstr "Encore à venir cette année"
+#, python-format
+msgid "Still to come in %(year)s"
+msgstr "Encore à venir en %(year)s"
 
 msgid "Sunday"
 msgstr "Dimanche"
@@ -899,6 +943,16 @@ msgstr "Cet administrateur a déjà activé son compte."
 
 msgid "This email address is already used by an account."
 msgstr "Cette adresse e-mail est déjà utilisée par un compte."
+
+msgid "This employee has activated their account or has absences: use the end of contract."
+msgstr "Cet employé a activé son compte ou a des absences : utilisez la fin de contrat."
+
+msgid ""
+"This employee has activated their account or has requests or absences: they cannot be deleted. "
+"Use the end of contract (coming soon), which keeps the history."
+msgstr ""
+"Cet employé a activé son compte ou a des demandes ou des absences : il ne peut pas être supprimé."
+" Utilisez la fin de contrat (bientôt disponible), qui conserve l'historique."
 
 msgid "This employee has already activated their account."
 msgstr "Cet employé a déjà activé son compte."
@@ -1003,6 +1057,9 @@ msgstr ""
 "Notez ces codes et conservez-les en lieu sûr : ils ne sont affichés qu'une seule fois. Chacun "
 "remplace une fois un code de l'application d'authentification, si vous n'y avez plus accès."
 
+msgid "Year"
+msgstr "Année"
+
 msgid "You must accept the terms of use to continue."
 msgstr "Vous devez accepter les conditions générales d'utilisation pour continuer."
 
@@ -1025,9 +1082,6 @@ msgstr "Votre mot de passe est enregistré. Vous pouvez vous connecter."
 msgid "and have read the"
 msgstr "et j'ai pris connaissance des"
 
-msgid "compensatory hours of the coming holidays"
-msgstr "heures compensatoires des prochains jours fériés"
-
 msgid "data protection information"
 msgstr "informations sur la protection des données"
 
@@ -1042,6 +1096,9 @@ msgstr "cette session"
 
 msgid "upcoming"
 msgstr "à venir"
+
+msgid "usable from a later date (coming holidays, start balances)"
+msgstr "utilisable à une date ultérieure (jours fériés à venir, soldes de démarrage)"
 
 msgid "week"
 msgstr "semaine"

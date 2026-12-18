@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Balance: no annual entitlement before the start year (a future start date showed the
+  current year's entitlement); only the start balances count until the start date.
 - TOTP enrolment QR code not displayed: it is now a standalone SVG (with the SVG namespace)
   served from `/login/totp/configuration/qr.svg` with `no-store`; `data:` removed from the
   CSP `img-src`.
@@ -25,6 +27,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Year selector on the employee record and the employee home page (current and next year).
+- Deletion of an employee created by mistake (never activated, no request or absence).
+- Confirmation before changing the default vacation days or the holiday method.
 - Clinic administration: settings (name, default vacation days, holiday method for part-time
   staff, what colleagues see, retention period), positions with an optional minimum present.
 - Employees: creation with invitation, record edition, versioned weekly schedules (hours and
