@@ -375,11 +375,17 @@ como fórmulas.
   - **Cloudflare Turnstile**, solo en el inicio de sesión y la recuperación de contraseña. Es el
     único origen externo que autoriza la CSP (script e iframe), y solo cuando está activado.
   - **Sentry** (opcional, desactivado si `SENTRY_DSN` está vacío), solo en el servidor y en la
-    **región UE** (la app rechaza un DSN de otra región). `send_default_pii=False`; sin cuerpos de
-    petición, cookies, cabeceras, cadena de consulta ni variables locales; sin datos de usuario.
-    `before_send` filtra cualquier email, nombre (valores entre comillas, detalles de PostgreSQL y
-    el nombre y email del usuario de la petición) o tipo de ausencia (en cualquier idioma del
-    catálogo), y descarta las migas de consultas SQL. Sin SDK de navegador: la CSP no cambia.
+    **región UE** (la app rechaza un DSN de otra región). Con sentry-sdk 3, la opción
+    `data_collection` sustituye a `send_default_pii` e `include_local_variables` y por defecto lo
+    recoge todo, así que se configura **todo desactivado**: sin datos de usuario, cookies,
+    cabeceras, parámetros de consulta, cuerpos de petición, variables locales, líneas de código,
+    datos de consultas SQL ni cargas de colas, GraphQL, IA o MCP; sin trazas ni perfiles. Además,
+    `before_send` elimina petición, usuario y servidor, y filtra cualquier email, IP, token,
+    nombre (valores entre comillas, detalles de PostgreSQL y el nombre y email del usuario de la
+    petición) o tipo de ausencia (en cualquier idioma del catálogo), y descarta las migas de
+    consultas SQL. Una prueba verifica la configuración efectiva del cliente y que un error real
+    con datos personales en la petición no envía ninguno. Si Sentry no puede iniciarse, la app
+    arranca igualmente sin él. Sin SDK de navegador: la CSP no cambia.
 
 ## 13. Interfaz
 

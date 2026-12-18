@@ -11,12 +11,22 @@ Events go to Sentry's EU region only (enforced on SENTRY_DSN, see app/config.py)
 Privacy (`scrub_event`, the `before_send` hook) — health-sector users, so the policy is
 "drop rather than redact" wherever a field could carry personal data:
 
-* `send_default_pii=False`; request: cookies, body (`data`), query string and *all*
-  headers removed; single-use tokens in the URL path (`/invitation/<token>`,
-  `/reinitialisation/<token>`) replaced by `[token]`.
+Two layers:
+
+1. Collection (sentry-sdk 3 `data_collection`, `DATA_COLLECTION`): everything off. The SDK
+   collects nothing beyond the exception itself: no user info, cookies, request or response
+   headers, query parameters, HTTP bodies, stack frame variables, source context lines,
+   database query data, queue, GraphQL, gen-AI or MCP payloads. (sentry-sdk 3 replaced
+   `send_default_pii` / `include_local_variables` by this option and collects *everything*
+   by default: the explicit dict is mandatory.) No tracing, no profiling.
+2. Scrubbing (`scrub_event`, the `before_send` hook), in case an integration still attaches
+   something:
+
+* request: cookies, body (`data`), query string, env and *all* headers removed;
+  single-use tokens in the URL path (`/invitation/<token>`, `/reinitialisation/<token>`)
+  replaced by `[token]`.
 * user: removed entirely (no id, email, username or IP).
-* `server_name` removed; stack frames sent without local variables
-  (`include_local_variables=False`), so form values never leak through frames.
+* `server_name` removed.
 * Database query breadcrumbs are dropped (their parameters may carry names).
 * Remaining strings (exception messages, breadcrumbs, logentry, tags, extra):
   - email addresses → `[email]`, IPv4/IPv6 addresses → `[ip]`;
@@ -161,8 +171,43 @@ def scrub_event(event: dict[str, Any], hint: dict[str, Any] | None = None) -> di
     return event
 
 
-def init_sentry(settings: Settings) -> bool:
-    """Initialise Sentry when SENTRY_DSN is configured. Returns True if enabled."""
+# sentry-sdk 3 `data_collection`: collect nothing (see module docstring). Checked against the
+# client's resolved options by tests/unit/test_observability.py.
+DATA_COLLECTION: dict[str, Any] = {
+    "user_info": False,
+    "cookies": {"mode": "off"},
+    "http_headers": {"request": {"mode": "off"}},
+    "http_bodies": [],
+    "url_query_params": {"mode": "off"},
+    "graphql": {"document": False, "variables": False},
+    "gen_ai": {"inputs": False, "outputs": False},
+    "mcp": {"inputs": False, "outputs": False},
+    "database_query_data": False,
+    "queues": False,
+    "stack_frame_variables": False,
+    "frame_context_lines": 0,
+}
+
+
+def sentry_options(settings: Settings, dsn: str) -> dict[str, Any]:
+    """Keyword arguments of `sentry_sdk.init` (without integrations)."""
+    return {
+        "dsn": dsn,
+        "environment": settings.sentry_environment or settings.app_env,
+        "release": app_version(),
+        "data_collection": dict(DATA_COLLECTION),
+        "max_request_body_size": "never",
+        # Tracing and profiling stay disabled (no sample rates set).
+        "max_breadcrumbs": 30,
+        "before_send": scrub_event,
+    }
+
+
+def init_sentry(settings: Settings, transport: Any = None) -> bool:
+    """Initialise Sentry when SENTRY_DSN is configured. Returns True if enabled.
+
+    `transport`: tests pass a capturing transport (nothing is sent over the network).
+    """
     if settings.sentry_dsn is None or not settings.sentry_dsn.get_secret_value().strip():
         return False
     dsn = settings.sentry_dsn.get_secret_value().strip()
@@ -177,23 +222,20 @@ def init_sentry(settings: Settings) -> bool:
     from sentry_sdk.integrations.starlette import StarletteIntegration
 
     only_500 = {500}
-    sentry_sdk.init(
-        dsn=dsn,
-        environment=settings.sentry_environment or settings.app_env,
-        release=app_version(),
-        send_default_pii=False,
-        max_request_body_size="never",  # request bodies are never attached
-        include_local_variables=False,
-        traces_sample_rate=0.0,  # no performance monitoring
-        profiles_sample_rate=0.0,
-        max_breadcrumbs=30,
-        before_send=scrub_event,  # type: ignore[arg-type]
-        integrations=[
-            StarletteIntegration(failed_request_status_codes=only_500),
-            FastApiIntegration(failed_request_status_codes=only_500),
-            # Log records become breadcrumbs only, never events of their own.
-            LoggingIntegration(level=logging.INFO, event_level=None),
-        ],
-    )
+    try:
+        sentry_sdk.init(
+            **sentry_options(settings, dsn),
+            **({"transport": transport} if transport is not None else {}),
+            integrations=[
+                StarletteIntegration(failed_request_status_codes=only_500),
+                FastApiIntegration(failed_request_status_codes=only_500),
+                # Log records become breadcrumbs only, never events of their own.
+                LoggingIntegration(level=logging.INFO, event_level=None),
+            ],
+        )
+    except Exception as exc:
+        # Error reporting must never prevent the app from starting.
+        logger.warning("Sentry initialisation failed (%s): Sentry disabled", type(exc).__name__)
+        return False
     logger.info("Sentry enabled (environment=%s)", settings.sentry_environment or settings.app_env)
     return True
