@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 07:54+0000\n"
+"POT-Creation-Date: 2026-12-18 08:25+0000\n"
 "PO-Revision-Date: 2026-12-18 08:00+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -37,11 +37,20 @@ msgstr "%(hours)s h"
 msgid "Access denied."
 msgstr "Accès refusé."
 
+msgid "All Saints' Day"
+msgstr "Toussaint"
+
 msgid "An unexpected error occurred. Please try again."
 msgstr "Une erreur inattendue s'est produite. Veuillez réessayer."
 
 msgid "Approved"
 msgstr "Validée"
+
+msgid "Ascension Day"
+msgstr "Ascension"
+
+msgid "Assumption Day"
+msgstr "Assomption"
 
 msgid "Back to the home page"
 msgstr "Retour à l'accueil"
@@ -49,8 +58,14 @@ msgstr "Retour à l'accueil"
 msgid "Cancelled"
 msgstr "Annulée"
 
+msgid "Christmas Day"
+msgstr "Noël"
+
 msgid "Data protection"
 msgstr "Protection des données"
+
+msgid "Easter Monday"
+msgstr "Lundi de Pâques"
 
 #, python-format
 msgid "Error %(code)s"
@@ -58,6 +73,9 @@ msgstr "Erreur %(code)s"
 
 msgid "Error."
 msgstr "Erreur."
+
+msgid "Europe Day"
+msgstr "Journée de l'Europe"
 
 msgid "First year of work"
 msgstr "Première année de travail"
@@ -73,6 +91,9 @@ msgstr "Erreur interne du serveur."
 
 msgid "Invalid data sent."
 msgstr "Données envoyées invalides."
+
+msgid "Labour Day"
+msgstr "Fête du Travail"
 
 msgid "Leave"
 msgstr "Congés"
@@ -91,6 +112,12 @@ msgstr "Congé de maternité, d'accueil ou parental"
 
 msgid "Method not allowed."
 msgstr "Méthode non autorisée."
+
+msgid "National Day"
+msgstr "Fête nationale"
+
+msgid "New Year's Day"
+msgstr "Jour de l'An"
 
 msgid "No legal reason"
 msgstr "Aucun motif légal"
@@ -116,6 +143,9 @@ msgstr "Aller au contenu"
 msgid "Special leave"
 msgstr "Congé extraordinaire"
 
+msgid "St Stephen's Day"
+msgstr "Saint-Étienne"
+
 msgid "Terms of use"
 msgstr "Conditions générales d'utilisation"
 
@@ -133,4 +163,7 @@ msgstr "Congés et absences du personnel du cabinet."
 
 msgid "Vacations and absences of the staff of medical practices in Luxembourg."
 msgstr "Congés et absences du personnel des cabinets médicaux au Luxembourg."
+
+msgid "Whit Monday"
+msgstr "Lundi de Pentecôte"
 

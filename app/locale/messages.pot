@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 07:54+0000\n"
+"POT-Creation-Date: 2026-12-18 08:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -35,10 +35,19 @@ msgstr ""
 msgid "Access denied."
 msgstr ""
 
+msgid "All Saints' Day"
+msgstr ""
+
 msgid "An unexpected error occurred. Please try again."
 msgstr ""
 
 msgid "Approved"
+msgstr ""
+
+msgid "Ascension Day"
+msgstr ""
+
+msgid "Assumption Day"
 msgstr ""
 
 msgid "Back to the home page"
@@ -47,7 +56,13 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
+msgid "Christmas Day"
+msgstr ""
+
 msgid "Data protection"
+msgstr ""
+
+msgid "Easter Monday"
 msgstr ""
 
 #, python-format
@@ -55,6 +70,9 @@ msgid "Error %(code)s"
 msgstr ""
 
 msgid "Error."
+msgstr ""
+
+msgid "Europe Day"
 msgstr ""
 
 msgid "First year of work"
@@ -70,6 +88,9 @@ msgid "Internal server error."
 msgstr ""
 
 msgid "Invalid data sent."
+msgstr ""
+
+msgid "Labour Day"
 msgstr ""
 
 msgid "Leave"
@@ -88,6 +109,12 @@ msgid "Maternity, fostering or parental leave"
 msgstr ""
 
 msgid "Method not allowed."
+msgstr ""
+
+msgid "National Day"
+msgstr ""
+
+msgid "New Year's Day"
 msgstr ""
 
 msgid "No legal reason"
@@ -114,6 +141,9 @@ msgstr ""
 msgid "Special leave"
 msgstr ""
 
+msgid "St Stephen's Day"
+msgstr ""
+
 msgid "Terms of use"
 msgstr ""
 
@@ -130,5 +160,8 @@ msgid "Vacations and absences of the practice's staff."
 msgstr ""
 
 msgid "Vacations and absences of the staff of medical practices in Luxembourg."
+msgstr ""
+
+msgid "Whit Monday"
 msgstr ""
 
