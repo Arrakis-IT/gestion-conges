@@ -19,7 +19,9 @@ from app.engine.staffing import (
     Coincidence,
     Colleague,
     ColleagueAbsence,
+    DayResult,
     Light,
+    SlotResult,
     StaffingResult,
     evaluate_request,
 )
@@ -46,6 +48,16 @@ class StaffingView:
         """Name of the colleague of a coincidence."""
         return self.names.get(coincidence.colleague_id, "")
 
+    @staticmethod
+    def lines(day: DayResult) -> list[tuple[str, SlotResult]]:
+        """Lines of a day on the screen: ("day", slot) when the morning and the afternoon
+        give the same result with the same colleagues, else one line per half day
+        ("morning" / "afternoon")."""
+        slots = day.slots
+        if len(slots) == 2 and _same(slots[0], slots[1]):
+            return [("day", slots[0])]
+        return [(s.slot.value, s) for s in slots]
+
     @property
     def coinciding_days(self) -> list[date]:
         """Days on which a colleague's absence or request coincides."""
@@ -62,6 +74,15 @@ class StaffingView:
             start=format_date(min(days)),
             end=format_date(max(days)),
         )
+
+
+def _same(a: SlotResult, b: SlotResult) -> bool:
+    return (a.light, a.present_after, a.minimum, a.coincidences) == (
+        b.light,
+        b.present_after,
+        b.minimum,
+        b.coincidences,
+    )
 
 
 async def evaluate(

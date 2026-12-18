@@ -519,6 +519,13 @@ el README:
   trabajados solo por la mañana o por la tarde se marcan (no admiten media jornada). Sin
   JavaScript, los campos de fecha de siempre (sin estos límites en el navegador; el servidor
   aplica las mismas reglas).
+- Un día con varias ausencias del mismo empleado (una enfermedad dentro de unas vacaciones)
+  muestra una sola, en este orden: aprobada (o enfermedad confirmada) antes que pendiente;
+  después la enfermedad antes que cualquier otro tipo; después la más antigua. Se aplica a
+  los calendarios, a los compañeros de la pantalla de validación y se aplicará a la ficha
+  anual y al Excel (fase 7) (`app/engine/display.py`).
+- Anulación directa por el administrador: solo desde la ficha del empleado, con
+  confirmación. La pantalla de una petición de anulación solo ofrece aceptarla o rechazarla.
 - Récapitulatif en vivo: se recalcula al cambiar fechas, medias jornadas o tipo, y el botón de
   envío solo envía lo último que se ha calculado; si no coincide, se muestra el nuevo
   récapitulatif sin enviar nada.

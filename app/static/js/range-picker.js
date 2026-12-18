@@ -227,9 +227,12 @@
     var clear = el("button", { type: "button", class: "rp-clear" }, L.clear);
     var done = el("button", { type: "button", class: "primary rp-done" }, L.done);
     actions.append(clear, done);
-    // Mobile sheet: the same prompt as the summary, visible above the months.
-    var sheetStatus = el("p", { class: "rp-sheet-status", "aria-hidden": "true" });
-    sheet.append(sheetStatus, nav, monthsBox, actions);
+    // Mobile sheet: the prompt ("Select the first day…") above the months, the legend below.
+    var sheetStatus = el("p", { class: "rp-sheet-status", "aria-live": "polite" });
+    var legend = container.querySelector(".rp-legend");
+    sheet.append(sheetStatus, nav, monthsBox);
+    if (legend) sheet.append(legend);
+    sheet.append(actions);
     container.prepend(summary, opener, sheet);
 
     function label(iso) {
@@ -318,8 +321,12 @@
       else if (!state.end) text = L.pickLast;
       else if (state.start === state.end) text = format(L.single, { date: shortDate.format(parseISO(state.start)) });
       else text = format(L.range, { start: shortDate.format(parseISO(state.start)), end: shortDate.format(parseISO(state.end)) });
-      summary.textContent = text;
-      sheetStatus.textContent = text;
+      // Desktop: the prompt or the dates above the months. Mobile: next to the button only
+      // the dates chosen; the prompts are in the sheet.
+      if (desktop.matches) summary.textContent = text;
+      else if (!sheet.classList.contains("open")) summary.textContent = state.end ? text : "";
+      summary.hidden = !summary.textContent;
+      sheetStatus.textContent = desktop.matches ? "" : text;
       opener.textContent = state.end ? L.change : L.choose;
       opener.hidden = desktop.matches;
       if (halfFields) halfFields.hidden = !state.end;
@@ -384,6 +391,7 @@
     function closeSheet() {
       sheet.classList.remove("open");
       document.body.classList.remove("rp-locked");
+      render();
       opener.focus();
     }
     opener.addEventListener("click", openSheet);

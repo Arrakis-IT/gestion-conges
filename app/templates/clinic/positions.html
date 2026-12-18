@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ _("Positions") }}{% endblock %}
 {% block content %}
+<div class="page-grid wide-left">
 <section class="panel">
   <h1>{{ _("Positions") }}</h1>
   <p class="muted small">{{ _("The minimum present is optional: below it, the approval traffic light turns red.") }}</p>
@@ -34,7 +35,7 @@
     </tbody>
   </table>
 </section>
-<section class="panel narrow">
+<section class="panel">
   <h2>{{ _("New position") }}</h2>
   <form method="post" action="/postes" class="stack">
     {{ csrf_input(request) }}
@@ -49,4 +50,5 @@
     <button type="submit" class="primary">{{ _("Add") }}</button>
   </form>
 </section>
+</div>
 {% endblock %}

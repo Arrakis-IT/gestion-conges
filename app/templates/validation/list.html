@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% from "partials/_absence_macros.html" import absence_period with context %}
-{% block title %}{{ _("To decide") }}{% endblock %}
+{% block title %}{{ _("To validate") }}{% endblock %}
 {% block content %}
 <section class="panel">
-  <h1>{{ _("To decide") }}</h1>
+  <h1>{{ _("To validate") }}</h1>
   {% set sections = [
     ("requests", _("Requests to validate")),
     ("sicknesses", _("Sicknesses to confirm")),

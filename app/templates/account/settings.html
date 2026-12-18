@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{{ _("My account") }}{% endblock %}
 {% block content %}
-<section class="panel narrow">
+<div class="page-grid">
+<section class="panel">
   <h1>{{ _("My account") }}</h1>
   <p class="muted">{{ auth.user.email }}</p>
 
@@ -25,6 +26,22 @@
     <button type="submit">{{ _("Change the password") }}</button>
   </form>
 
+  {% if auth.user.is_superadmin %}
+  <h2>{{ _("Recovery codes") }}</h2>
+  <p>{{ ngettext("%(num)s unused recovery code.", "%(num)s unused recovery codes.", recovery_left) }}</p>
+  {% if codes_error %}<div class="alert alert-error" role="alert">{{ codes_error }}</div>{% endif %}
+  <form method="post" action="/compte/codes-de-recuperation" class="stack">
+    {{ csrf_input(request) }}
+    <div>
+      <label for="code">{{ _("Code of the authenticator app") }}</label>
+      <input type="text" id="code" name="code" maxlength="32" autocomplete="one-time-code" inputmode="numeric" required>
+    </div>
+    <p class="muted small">{{ _("The previous codes stop working.") }}</p>
+    <button type="submit">{{ _("Generate new codes") }}</button>
+  </form>
+  {% endif %}
+</section>
+<section class="panel">
   <h2>{{ _("Open sessions") }}</h2>
   <table class="table">
     <thead><tr><th>{{ _("Opened") }}</th><th>{{ _("Expires") }}</th><th>{{ _("Device") }}</th><th class="actions"><span class="visually-hidden">{{ _("Actions") }}</span></th></tr></thead>
@@ -48,20 +65,6 @@
     {{ csrf_input(request) }}
     <button type="submit" class="danger">{{ _("Close all sessions") }}</button>
   </form>
-
-  {% if auth.user.is_superadmin %}
-  <h2>{{ _("Recovery codes") }}</h2>
-  <p>{{ ngettext("%(num)s unused recovery code.", "%(num)s unused recovery codes.", recovery_left) }}</p>
-  {% if codes_error %}<div class="alert alert-error" role="alert">{{ codes_error }}</div>{% endif %}
-  <form method="post" action="/compte/codes-de-recuperation" class="stack">
-    {{ csrf_input(request) }}
-    <div>
-      <label for="code">{{ _("Code of the authenticator app") }}</label>
-      <input type="text" id="code" name="code" maxlength="32" autocomplete="one-time-code" inputmode="numeric" required>
-    </div>
-    <p class="muted small">{{ _("The previous codes stop working.") }}</p>
-    <button type="submit">{{ _("Generate new codes") }}</button>
-  </form>
-  {% endif %}
 </section>
+</div>
 {% endblock %}

@@ -37,10 +37,12 @@ def _kinds(sickness: bool) -> tuple[AbsenceKind, ...]:
 
 @router.get("/absences")
 async def my_absences(request: Request, auth: EmployeeAuth, db: DbSession) -> Response:
-    """The employee's requests and absences, most recent first."""
+    """The employee's requests and absences, the most recently submitted first."""
     employee = await _own_employee(db, auth)
     today = today_local()
-    rows = await absences.own_absences(db, employee)
+    rows = sorted(
+        await absences.own_absences(db, employee), key=lambda a: a.submitted_at, reverse=True
+    )
     context = {
         "rows": rows,
         "today": today,

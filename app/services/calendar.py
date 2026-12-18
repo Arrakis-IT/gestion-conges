@@ -5,6 +5,8 @@
 
 * Administrator (spec 13): every employee, filterable by position, with the type of each
   absence and pending requests marked as such.
+* One absence per employee and day, chosen by `engine.display.day_rank` (a confirmed
+  sickness inside a vacation shows as sickness).
 * Employees, when the clinic chose the team calendar (spec 9): names and dates of approved
   or confirmed absences only, never their type. The view model built for them carries no
   type at all, so no template or HTMX fragment can leak it.
@@ -18,6 +20,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.engine.dates import daterange
+from app.engine.display import day_rank
 from app.engine.enums import AbsenceKind, AbsenceStatus, HalfDay
 from app.engine.holidays import holidays_between
 from app.models import Absence, Employee, Position, User
@@ -100,20 +103,19 @@ async def month(
     found = (
         (
             await db.scalars(
-                select(Absence)
-                .where(
+                select(Absence).where(
                     Absence.employee_id.in_(list(rows)),
                     Absence.status.in_(statuses),
                     Absence.start_date <= last,
                     Absence.end_date >= first,
                 )
-                .order_by(Absence.status, Absence.submitted_at)  # approved first
             )
         ).all()
         if rows
         else []
     )
-    for absence in found:
+    # A day shows one absence: approved first, a sickness before a vacation it falls in.
+    for absence in sorted(found, key=day_rank):
         period = balances.period_of(absence)
         row = rows[absence.employee_id]
         for day in daterange(max(first, absence.start_date), min(last, absence.end_date)):

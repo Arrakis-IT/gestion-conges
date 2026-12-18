@@ -13,7 +13,7 @@ from sqlalchemy import select
 from starlette.responses import Response
 
 from app.dependencies import AdminAuth, AppSettings, AuthContext, DbSession, require_admin
-from app.engine.enums import BucketKind
+from app.engine.enums import AbsenceStatus, BucketKind
 from app.engine.schedule import WeekSchedule
 from app.i18n import format_number
 from app.i18n import gettext as _
@@ -221,6 +221,7 @@ async def _detail(
         "years": years,
         "base_url": _url(employee),
         "deletable": await staff.can_delete_employee(db, employee, user),
+        "AbsenceStatus": AbsenceStatus,
         "absences": [
             a
             for a in await absences.own_absences(db, employee)

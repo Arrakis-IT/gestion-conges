@@ -13,9 +13,9 @@
   {% set f = form %}
   {% set confirm_label = _("Send the declaration") if sickness else _("Send the request") %}
   <form method="post" action="/absences" class="absence-form"
-        hx-post="/absences/apercu" hx-trigger="rangechange, change" hx-target="#live-preview" hx-swap="innerHTML" hx-sync="this:replace">
+        hx-post="/absences/apercu" hx-trigger="rangechange, change from:#absence-fields" hx-target="#live-preview" hx-swap="innerHTML" hx-sync="this:replace">
     {{ csrf_input(request) }}
-    <div class="absence-main stack">
+    <div class="absence-main stack" id="absence-fields">
       {% include "partials/_absence_fields.html" %}
       <div><button type="submit">{{ _("Check") }}</button></div>
     </div>

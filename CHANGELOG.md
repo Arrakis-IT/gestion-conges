@@ -8,6 +8,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Recording an absence over the balance: ticking the negative balance box no longer triggers the live
+  summary refresh, which redrew it and unticked the box (the refresh only listens to the
+  period fields now).
+- A confirmed sickness inside a vacation shows as sickness ("Mal") in the administrator's
+  calendar; the same order (approved first, then sickness, then the earliest submitted;
+  `app/engine/display.py`) applies to every per-day view, and a colleague counts once per
+  half day on the approval screen.
 - Balance: no annual entitlement before the start year (a future start date showed the
   current year's entitlement); only the start balances count until the start date.
 - TOTP enrolment QR code not displayed: it is now a standalone SVG (with the SVG namespace)
@@ -16,6 +23,16 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Menu and approval list: "À valider".
+- Approval screen, "Même poste, jour par jour": one "Journée" line when the morning and the
+  afternoon give the same result with the same colleagues.
+- Cancellation request: only "Accepter l'annulation" / "Refuser l'annulation" (the leave is
+  kept if refused); the administrator's direct cancellation is on the employee's record,
+  behind a confirmation.
+- "Mes absences": the most recently submitted request first.
+- Wide layout on desktop for Postes, Cabinet, Mon compte and the employee's record (two
+  columns from 1024 px); date-range picker on mobile: prompt and legend inside the
+  full-screen calendar.
 - Wider employee pages on desktop: balance and summary beside the calendar from 1024 px on
   the absence forms, two columns on the employee home page; mobile layout unchanged.
 - Approval list and administrator home: "Demandes à valider", "Maladies à confirmer",

@@ -3,8 +3,9 @@
 
 """Staffing traffic light (spec 7.3)."""
 
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
+from app.engine.display import day_rank
 from app.engine.enums import AbsenceKind, AbsenceStatus, HalfDay, Presence
 from app.engine.periods import Period, Slot
 from app.engine.schedule import ScheduleHistory
@@ -122,3 +123,32 @@ def test_request_itself_excluded_and_colleague_contract_respected():
     result = evaluate_request(FULL_WEEK, Period(MONDAY, MONDAY), [b], 1, exclude_absence_id="self")
     assert result.light == Light.RED  # b has left: only the requester works
     assert result.days[0].slots[0].scheduled == 1
+
+
+def test_one_line_per_colleague_sickness_shown_inside_vacation():
+    """A confirmed sickness inside a vacation: the colleague counts once, and the day shows
+    the sickness (engine.display.day_rank)."""
+    later = datetime(2026, 2, 20, 9, 0)
+    b = colleague(
+        "b",
+        absence("vac", MONDAY, MONDAY + timedelta(days=4)),
+        ColleagueAbsence(
+            "sick", Period(MONDAY, MONDAY), AbsenceKind.SICKNESS, AbsenceStatus.APPROVED, later
+        ),
+    )
+    result = evaluate(Period(MONDAY, MONDAY), [b, colleague("c")], minimum=1)
+    for slot in result.days[0].slots:
+        assert [c.absence_id for c in slot.coincidences] == ["sick"]
+        assert slot.present_after == 1
+
+
+def test_day_rank():
+    def row(kind, status, sent=SENT):
+        return ColleagueAbsence("x", Period(MONDAY, MONDAY), kind, status, sent)
+
+    approved_vac = row(AbsenceKind.VACATION, AbsenceStatus.APPROVED)
+    approved_sick = row(AbsenceKind.SICKNESS, AbsenceStatus.APPROVED, datetime(2026, 3, 1))
+    pending_sick = row(AbsenceKind.SICKNESS, AbsenceStatus.PENDING)
+    pending_vac = row(AbsenceKind.VACATION, AbsenceStatus.PENDING, datetime(2026, 1, 1))
+    ranked = sorted([pending_vac, approved_vac, pending_sick, approved_sick], key=day_rank)
+    assert ranked == [approved_sick, approved_vac, pending_sick, pending_vac]

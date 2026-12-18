@@ -2,7 +2,7 @@
 {% block title %}{{ _("Clinic settings") }}{% endblock %}
 {% block content %}
 {% set c = auth.clinic %}
-<section class="panel narrow">
+<section class="panel wide">
   <h1>{{ _("Clinic settings") }}</h1>
   {% include "partials/_alert.html" %}
   {% if confirm_needed %}
@@ -14,54 +14,60 @@
   <form method="post" action="/cabinet" class="stack">
     {{ csrf_input(request) }}
     {% if confirm_needed %}<input type="hidden" name="confirm" value="1">{% endif %}
-    <div>
-      <label for="name">{{ _("Name of the clinic") }}</label>
-      <input type="text" id="name" name="name" value="{{ form.name if form else c.name }}" minlength="2" maxlength="200" required>
-    </div>
-    <div>
-      <label for="default_annual_days">{{ _("Vacation days per year") }}</label>
-      <input type="text" inputmode="decimal" id="default_annual_days" name="default_annual_days" value="{{ form.default_annual_days if form else c.default_annual_days | number }}" required>
-      <p class="muted small">{{ _("Default for every employee; can be changed per employee. A change recalculates the years not closed yet.") }}</p>
-    </div>
-    <fieldset>
-      <legend>{{ _("Holidays for part-time employees") }}</legend>
-      {% for value, label in holiday_methods.items() %}
-      <div class="radio">
-        <input type="radio" id="hm-{{ value.value }}" name="holiday_method" value="{{ value.value }}" {{ 'checked' if (form.holiday_method if form else c.holiday_method.value) == value.value }}>
-        <label for="hm-{{ value.value }}" class="plain-label">{{ label | tr }}</label>
+    <div class="page-grid">
+      <div class="col stack">
+      <div>
+        <label for="name">{{ _("Name of the clinic") }}</label>
+        <input type="text" id="name" name="name" value="{{ form.name if form else c.name }}" minlength="2" maxlength="200" required>
       </div>
-      {% endfor %}
-      <p class="muted small">{{ _("At 40 hours a week or more there is never a cap. A change recalculates the years not closed yet.") }}</p>
-      <details class="learn-more">
-        <summary>{{ _("Learn more") }}</summary>
-        <div class="small">
-          <p>{{ _("Every employee has a yearly quota of holiday hours: 11 days × their average daily working time (weekly hours ÷ 5). That is 88 h at 40 h a week, 44 h at 20 h a week.") }}</p>
-          <p>{{ _("Every holiday uses up this quota:") }}</p>
-          <ul>
-            <li>{{ _("if it falls on a working day, the employee is off that day and uses up the hours planned that day;") }}</li>
-            <li>{{ _("if it falls on a day off, they receive compensatory leave equal to their average daily working time.") }}</li>
-          </ul>
-          <p>{{ _("With an irregular schedule, holidays can fall mostly on the long days. Example in 2027 for 20 h a week (Monday 8 h, Tuesday 8 h, Thursday 4 h): three holidays fall on a Monday and one on a Thursday, so 28 h are already used up.") }}</p>
-          <ul>
-            <li>{{ _("With a cap (method recommended by the ITM): compensatory leave is limited to what is left of the quota, 44 − 28 = 16 h. Total: 44 h, as for any employee working 20 h a week.") }}</li>
-            <li>{{ _("Without a cap: 4 h per holiday on a day off, that is 30 h. Total: 58 h. More favourable to the employee, and also legal.") }}</li>
-          </ul>
-          <p>{{ _("Full time with identical days, both methods give the same result.") }}</p>
+      <div>
+        <label for="default_annual_days">{{ _("Vacation days per year") }}</label>
+        <input type="text" inputmode="decimal" id="default_annual_days" name="default_annual_days" value="{{ form.default_annual_days if form else c.default_annual_days | number }}" required>
+        <p class="muted small">{{ _("Default for every employee; can be changed per employee. A change recalculates the years not closed yet.") }}</p>
+      </div>
+      <div>
+        <label for="retention_years">{{ _("Retention period (years after the end of contract)") }}</label>
+        <input type="number" id="retention_years" name="retention_years" min="1" max="30" value="{{ form.retention_years if form else c.retention_years }}" required>
+      </div>
+      <fieldset>
+        <legend>{{ _("What colleagues see") }}</legend>
+        {% for value, label in visibilities.items() %}
+        <div class="radio">
+          <input type="radio" id="pv-{{ value.value }}" name="peer_visibility" value="{{ value.value }}" {{ 'checked' if (form.peer_visibility if form else c.peer_visibility.value) == value.value }}>
+          <label for="pv-{{ value.value }}" class="plain-label">{{ label | tr }}</label>
         </div>
-      </details>
-    </fieldset>
-    <fieldset>
-      <legend>{{ _("What colleagues see") }}</legend>
-      {% for value, label in visibilities.items() %}
-      <div class="radio">
-        <input type="radio" id="pv-{{ value.value }}" name="peer_visibility" value="{{ value.value }}" {{ 'checked' if (form.peer_visibility if form else c.peer_visibility.value) == value.value }}>
-        <label for="pv-{{ value.value }}" class="plain-label">{{ label | tr }}</label>
+        {% endfor %}
+      </fieldset>
       </div>
-      {% endfor %}
-    </fieldset>
-    <div>
-      <label for="retention_years">{{ _("Retention period (years after the end of contract)") }}</label>
-      <input type="number" id="retention_years" name="retention_years" min="1" max="30" value="{{ form.retention_years if form else c.retention_years }}" required>
+      <div class="col stack">
+      <fieldset>
+        <legend>{{ _("Holidays for part-time employees") }}</legend>
+        {% for value, label in holiday_methods.items() %}
+        <div class="radio">
+          <input type="radio" id="hm-{{ value.value }}" name="holiday_method" value="{{ value.value }}" {{ 'checked' if (form.holiday_method if form else c.holiday_method.value) == value.value }}>
+          <label for="hm-{{ value.value }}" class="plain-label">{{ label | tr }}</label>
+        </div>
+        {% endfor %}
+        <p class="muted small">{{ _("At 40 hours a week or more there is never a cap. A change recalculates the years not closed yet.") }}</p>
+        <details class="learn-more">
+          <summary>{{ _("Learn more") }}</summary>
+          <div class="small">
+            <p>{{ _("Every employee has a yearly quota of holiday hours: 11 days × their average daily working time (weekly hours ÷ 5). That is 88 h at 40 h a week, 44 h at 20 h a week.") }}</p>
+            <p>{{ _("Every holiday uses up this quota:") }}</p>
+            <ul>
+              <li>{{ _("if it falls on a working day, the employee is off that day and uses up the hours planned that day;") }}</li>
+              <li>{{ _("if it falls on a day off, they receive compensatory leave equal to their average daily working time.") }}</li>
+            </ul>
+            <p>{{ _("With an irregular schedule, holidays can fall mostly on the long days. Example in 2027 for 20 h a week (Monday 8 h, Tuesday 8 h, Thursday 4 h): three holidays fall on a Monday and one on a Thursday, so 28 h are already used up.") }}</p>
+            <ul>
+              <li>{{ _("With a cap (method recommended by the ITM): compensatory leave is limited to what is left of the quota, 44 − 28 = 16 h. Total: 44 h, as for any employee working 20 h a week.") }}</li>
+              <li>{{ _("Without a cap: 4 h per holiday on a day off, that is 30 h. Total: 58 h. More favourable to the employee, and also legal.") }}</li>
+            </ul>
+            <p>{{ _("Full time with identical days, both methods give the same result.") }}</p>
+          </div>
+        </details>
+      </fieldset>
+      </div>
     </div>
     {% if confirm_needed %}
       <div class="row">

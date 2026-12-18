@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:08+0000\n"
+"POT-Creation-Date: 2026-12-18 16:55+0000\n"
 "PO-Revision-Date: 2026-12-18 08:00+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -829,6 +829,9 @@ msgstr ""
 "Si un compte existe pour cette adresse, un e-mail contenant un lien a été envoyé. Le lien est "
 "valable une heure."
 
+msgid "If you refuse, the leave is kept."
+msgstr "En cas de refus, le congé est maintenu."
+
 msgid "In force from"
 msgstr "En vigueur à partir du"
 
@@ -1401,6 +1404,9 @@ msgstr "Conditions générales d'utilisation"
 msgid "Text pending to be written."
 msgstr "Texte en cours de rédaction."
 
+msgid "The absence is cancelled and the employee receives an email."
+msgstr "L'absence est annulée et l'employé reçoit un email."
+
 msgid "The administrator receives an email to choose their password."
 msgstr "L'administrateur reçoit un e-mail pour choisir son mot de passe."
 
@@ -1588,14 +1594,17 @@ msgstr "Cette année est clôturée : l'absence ne peut pas être saisie."
 msgid "Thursday"
 msgstr "Jeudi"
 
+msgid "To cancel this absence:"
+msgstr "Pour annuler cette absence :"
+
 msgid "To confirm"
 msgstr "À confirmer"
 
-msgid "To decide"
-msgstr "À décider"
-
 msgid "To start: check the clinic settings, create the positions, then the employees."
 msgstr "Pour commencer : vérifiez les paramètres du cabinet, créez les postes, puis les employés."
+
+msgid "To validate"
+msgstr "À valider"
 
 msgid "Too many attempts. Please wait before trying again."
 msgstr "Trop de tentatives. Veuillez patienter avant de réessayer."
@@ -1669,6 +1678,9 @@ msgstr "Ce que voient les collègues"
 
 msgid "Whit Monday"
 msgstr "Lundi de Pentecôte"
+
+msgid "Whole day"
+msgstr "Journée"
 
 msgid ""
 "With a cap (method recommended by the ITM): compensatory leave is limited to what is left of the "
@@ -1802,6 +1814,9 @@ msgstr "jour non travaillé"
 
 msgid "e.g. Medical secretary"
 msgstr "p. ex. Secrétaire médicale"
+
+msgid "employee's record"
+msgstr "fiche de l'employé"
 
 msgid "first day"
 msgstr "premier jour"

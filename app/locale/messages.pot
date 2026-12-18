@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 14:08+0000\n"
+"POT-Creation-Date: 2026-12-18 16:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -813,6 +813,9 @@ msgid ""
 "sent. The link is valid for one hour."
 msgstr ""
 
+msgid "If you refuse, the leave is kept."
+msgstr ""
+
 msgid "In force from"
 msgstr ""
 
@@ -1384,6 +1387,9 @@ msgstr ""
 msgid "Text pending to be written."
 msgstr ""
 
+msgid "The absence is cancelled and the employee receives an email."
+msgstr ""
+
 msgid "The administrator receives an email to choose their password."
 msgstr ""
 
@@ -1574,15 +1580,18 @@ msgstr ""
 msgid "Thursday"
 msgstr ""
 
-msgid "To confirm"
+msgid "To cancel this absence:"
 msgstr ""
 
-msgid "To decide"
+msgid "To confirm"
 msgstr ""
 
 msgid ""
 "To start: check the clinic settings, create the positions, then the "
 "employees."
+msgstr ""
+
+msgid "To validate"
 msgstr ""
 
 msgid "Too many attempts. Please wait before trying again."
@@ -1652,6 +1661,9 @@ msgid "What colleagues see"
 msgstr ""
 
 msgid "Whit Monday"
+msgstr ""
+
+msgid "Whole day"
 msgstr ""
 
 msgid ""
@@ -1783,6 +1795,9 @@ msgid "day off"
 msgstr ""
 
 msgid "e.g. Medical secretary"
+msgstr ""
+
+msgid "employee's record"
 msgstr ""
 
 msgid "first day"

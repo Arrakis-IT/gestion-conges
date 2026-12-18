@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 from enum import IntEnum
 
+from app.engine.display import day_rank
 from app.engine.enums import AbsenceKind, AbsenceStatus
 from app.engine.holidays import holiday_dates_between
 from app.engine.periods import Period, Slot, worked_slots
@@ -181,10 +182,14 @@ def _evaluate_slot(
             for a in colleague.absences
             if a.is_active and a.id != exclude_absence_id and slot in a.period.slots_of(day)
         ]
+        if not covering:
+            continue
         if any(a.counts_as_absent for a in covering):
             absent += 1
-        coincidences.extend(
-            Coincidence(colleague.id, a.id, a.counts_as_absent, a.submitted_at) for a in covering
+        # One line per colleague: the absence the day shows (a sickness inside a vacation).
+        shown = min(covering, key=day_rank)
+        coincidences.append(
+            Coincidence(colleague.id, shown.id, shown.counts_as_absent, shown.submitted_at)
         )
     present_after = scheduled - absent - 1
     if minimum is not None and present_after < minimum:

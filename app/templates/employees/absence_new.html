@@ -11,9 +11,9 @@
   {% set confirm_label = _("Record the absence") %}
   {% set allow_negative = true %}
   <form method="post" action="/employes/{{ employee.id }}/absences" class="absence-form"
-        hx-post="/employes/{{ employee.id }}/absences/apercu" hx-trigger="rangechange, change" hx-target="#live-preview" hx-swap="innerHTML" hx-sync="this:replace">
+        hx-post="/employes/{{ employee.id }}/absences/apercu" hx-trigger="rangechange, change from:#absence-fields" hx-target="#live-preview" hx-swap="innerHTML" hx-sync="this:replace">
     {{ csrf_input(request) }}
-    <div class="absence-main stack">
+    <div class="absence-main stack" id="absence-fields">
       {% include "partials/_absence_fields.html" %}
       <div><button type="submit">{{ _("Check") }}</button></div>
     </div>

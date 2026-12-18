@@ -6,7 +6,7 @@
 {% set pending = absence.status == AbsenceStatus.PENDING %}
 {% set icon, light_text = lights[staffing.light.value] %}
 <section class="panel medium">
-  <p class="small"><a href="/validation">← {{ _("To decide") }}</a> · <a href="/employes/{{ employee.id }}">{{ user.full_name }}</a></p>
+  <p class="small"><a href="/validation">← {{ _("To validate") }}</a> · <a href="/employes/{{ employee.id }}">{{ user.full_name }}</a></p>
   <h1>{{ user.full_name }}</h1>
   <p><strong>{{ kind_labels[absence.kind] | tr }}</strong> · {{ status_badge(absence, status_labels) }}</p>
   {% include "partials/_alert.html" %}
@@ -53,9 +53,9 @@
       {% set d_icon, d_text = lights[day.light.value] %}
       <li class="light-{{ day.light.value }}">
         <div class="day-head"><span class="light-icon" aria-hidden="true">{{ d_icon }}</span> <strong>{{ day.date | date("EEEE d MMMM") }}</strong> <span class="visually-hidden">{{ d_text | tr }}</span></div>
-        {% for slot in day.slots %}
+        {% for part, slot in staffing.lines(day) %}
           <div class="small">
-            {{ _("Morning") if slot.slot.value == "morning" else _("Afternoon") }} :
+            {% if part == "day" %}{{ _("Whole day") }}{% elif part == "morning" %}{{ _("Morning") }}{% else %}{{ _("Afternoon") }}{% endif %} :
             {{ ngettext("%(num)s present if approved", "%(num)s present if approved", slot.present_after) }}{% if slot.minimum is not none %} / {{ _("minimum %(n)s", n=slot.minimum) }}{% endif %}
             {% for c in slot.coincidences %}
               <div>· {{ staffing.name(c) }} — {% if c.confirmed %}<span class="badge ok">{{ _("approved") }}</span>{% else %}<span class="badge warn">{{ _("pending") }}</span>{% endif %} <span class="muted">{{ _("sent on %(date)s", date=c.submitted_at | datetime("short")) }}</span></div>
@@ -109,15 +109,9 @@
         <button type="submit">{{ _("Refuse the cancellation") }}</button>
       </form>
     </div>
-  {% endif %}
-  {% if absence.status == AbsenceStatus.APPROVED %}
-    <details class="confirm">
-      <summary>{{ _("Cancel this absence") }}</summary>
-      <form method="post" action="/validation/{{ absence.id }}/annuler">
-        {{ csrf_input(request) }}
-        <button type="submit" class="danger">{{ _("Confirm the cancellation") }}</button>
-      </form>
-    </details>
+    <p class="muted small">{{ _("If you refuse, the leave is kept.") }}</p>
+  {% elif absence.status == AbsenceStatus.APPROVED %}
+    <p class="muted small">{{ _("To cancel this absence:") }} <a href="/employes/{{ employee.id }}#absences">{{ _("employee's record") }}</a>.</p>
   {% endif %}
   {% if absence.status in (AbsenceStatus.REJECTED, AbsenceStatus.CANCELLED) %}
     <p class="muted small">{{ _("No decision is pending.") }}</p>

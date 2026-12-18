@@ -252,16 +252,17 @@ async def decide_cancellation(
 
 @router.post("/validation/{absence_id}/annuler")
 async def cancel(request: Request, absence_id: str, auth: AdminAuth, db: DbSession) -> Response:
-    """Cancel an approved absence."""
+    """Cancel an approved absence (from the employee's record, after a confirmation)."""
     absence, employee, user = await _load(db, absence_id)
+    response = RedirectResponse(f"/employes/{employee.id}#absences", status_code=303)
     try:
         await absences.cancel_by_admin(db, absence, user, auth.user, request=request)
     except FormError as exc:
-        return await _screen(
-            request, auth, db, absence, employee, user, error=str(exc), status_code=400
-        )
+        set_flash(response, str(exc), "error")
+        return response
     await db.commit()
-    return _done(absence, _("Absence cancelled."))
+    set_flash(response, _("Absence cancelled."))
+    return response
 
 
 # --- Calendar ----------------------------------------------------------------------------
