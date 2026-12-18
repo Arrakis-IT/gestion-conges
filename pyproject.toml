@@ -17,8 +17,8 @@ package-mode = false
 # (where every minor release may break the API).
 [tool.poetry.dependencies]
 python = "^3.12"
-fastapi = "~0.143"
-uvicorn = { version = "~0.54", extras = ["standard"] }
+fastapi = "~0.168"
+uvicorn = { version = "~0.57", extras = ["standard"] }
 sqlalchemy = { version = "^2.1", extras = ["asyncio"] }
 asyncpg = "~0.32"
 alembic = "^1.20"
@@ -28,16 +28,16 @@ jinja2 = "^3.1"
 python-multipart = "~0.0.32"
 argon2-cffi = "^25.1"
 itsdangerous = "^2.2"
-httpx = "~0.28"
+httpx = "~0.29"
 slowapi = "~0.1.10"
 email-validator = "^2.3"
-python-dateutil = "^2.9"
+python-dateutil = "^4.0"
 weasyprint = "^70.0"
 babel = "^2.17"
 pyotp = "^2.9"
 segno = "^1.6"
 openpyxl = "^3.1"
-sentry-sdk = { version = "^2.71", extras = ["fastapi"] }
+sentry-sdk = { version = "^3.1", extras = ["fastapi"] }
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0.3"
