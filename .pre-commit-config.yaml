@@ -42,7 +42,6 @@ repos:
           - pyotp>=2.9
           - types-openpyxl>=3.1
           - sentry-sdk[fastapi]>=2.71
-          - types-python-dateutil>=2.9
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.21.2
