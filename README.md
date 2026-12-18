@@ -11,7 +11,7 @@ declarations, year-end carryover, reports and data retention.
 *Application web multi-cabinets de gestion des congés et absences du personnel des cabinets
 médicaux au Luxembourg.*
 
-> **Status:** under development (phase 1 of 8: base, data model, translations). The functional
+> **Status:** under development (phase 2 of 8: calculation engine). The functional
 > specification is in [docs/SPECIFICATION.md](docs/SPECIFICATION.md).
 
 ## Stack
@@ -95,6 +95,25 @@ Not taken from the law nor from an explicit request; kept easy to change
 - **ITM cap and a schedule change during the year:** the compensatory hours of holidays before
   the new schedule's start date are frozen; only later holidays are recalculated, with the
   remaining quota. The cap applies to holidays on days with less than 40 weekly hours.
+- **Compensatory validity:** usable from the holiday until the same date three months later,
+  inclusive (1 January → 1 April; clamped at month end).
+- **Full-time parental leave and holidays:** holidays during the leave generate no compensatory
+  hours and are left out of the ITM quota.
+- **Traffic light:** RED (below the position's minimum) takes precedence over GREEN / AMBER,
+  even when no colleague coincides (the requester alone may break the minimum).
+- **Buckets expiring the same day:** compensatory hours are used first, then carryovers, then
+  the annual entitlement.
+- **Monthly average of weekly hours:** weighted over the month's active days (in contract, not
+  on full-time parental leave) that have a schedule.
+
+## Calculation engine
+
+`app/engine/` is pure Python (no database, no web), exact `Decimal` arithmetic:
+holidays with their years in force (`holidays.py`), versioned schedules and the contract
+(`schedule.py`), annual entitlement by month (`entitlement.py`), compensatory hours with the
+ITM cap (`compensatory.py`), half-day periods (`periods.py`), consumption against buckets,
+expiring first (`consumption.py`) and the approval traffic light (`staffing.py`). Every
+mandatory case of the specification (§6.5) is a test in `tests/unit/engine/`.
 
 ## Security and privacy (summary)
 

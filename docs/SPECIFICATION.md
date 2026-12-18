@@ -433,6 +433,14 @@ el README:
 - Tope ITM con cambio de horario durante el año: compensatorios de festivos anteriores a la fecha
   de vigencia del cambio congelados; solo se recalculan los posteriores con el cupo restante. El
   tope se aplica a los festivos de días con menos de 40 h semanales.
+- Validez de los compensatorios: desde el festivo hasta la misma fecha tres meses después,
+  inclusive (1 de enero → 1 de abril; ajustada a fin de mes).
+- Festivos durante un permiso parental a tiempo completo: no generan compensatorio y no
+  cuentan en el cupo ITM.
+- Semáforo: el rojo (por debajo del mínimo) prevalece aunque ningún compañero coincida.
+- Bolsas que caducan el mismo día: primero compensatorios, luego traspasos, luego derecho anual.
+- Media mensual de horas semanales: ponderada sobre los días activos del mes (en contrato y sin
+  parental a tiempo completo) que tienen horario.
 
 ## 18. Fuentes legales
 
