@@ -1,0 +1,134 @@
+# Translations template for gestion-conges.
+# Copyright (C) 2026 Arrakis IT Services
+# This file is distributed under the same license as the gestion-conges
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: gestion-conges VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-18 07:54+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(days)s day of 8 h"
+msgid_plural "%(days)s days of 8 h"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(hours)s (%(days)s)"
+msgstr ""
+
+#, python-format
+msgid "%(hours)s h"
+msgstr ""
+
+msgid "Access denied."
+msgstr ""
+
+msgid "An unexpected error occurred. Please try again."
+msgstr ""
+
+msgid "Approved"
+msgstr ""
+
+msgid "Back to the home page"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Data protection"
+msgstr ""
+
+#, python-format
+msgid "Error %(code)s"
+msgstr ""
+
+msgid "Error."
+msgstr ""
+
+msgid "First year of work"
+msgstr ""
+
+msgid "Fostering leave"
+msgstr ""
+
+msgid "Full-time parental leave"
+msgstr ""
+
+msgid "Internal server error."
+msgstr ""
+
+msgid "Invalid data sent."
+msgstr ""
+
+msgid "Leave"
+msgstr ""
+
+msgid "Leave management"
+msgstr ""
+
+msgid "Legal information"
+msgstr ""
+
+msgid "Maternity leave"
+msgstr ""
+
+msgid "Maternity, fostering or parental leave"
+msgstr ""
+
+msgid "Method not allowed."
+msgstr ""
+
+msgid "No legal reason"
+msgstr ""
+
+msgid "Page not found."
+msgstr ""
+
+msgid "Pending"
+msgstr ""
+
+msgid "Rejected"
+msgstr ""
+
+msgid "Service needs or other employees' wishes"
+msgstr ""
+
+msgid "Sickness or accident"
+msgstr ""
+
+msgid "Skip to content"
+msgstr ""
+
+msgid "Special leave"
+msgstr ""
+
+msgid "Terms of use"
+msgstr ""
+
+msgid "The request failed. Try again or reload the page."
+msgstr ""
+
+msgid "Too many attempts. Please wait before trying again."
+msgstr ""
+
+msgid "Vacation"
+msgstr ""
+
+msgid "Vacations and absences of the practice's staff."
+msgstr ""
+
+msgid "Vacations and absences of the staff of medical practices in Luxembourg."
+msgstr ""
+

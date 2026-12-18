@@ -1,0 +1,136 @@
+# French translations for gestion-conges.
+# Copyright (C) 2026 Arrakis IT Services
+# This file is distributed under the same license as the gestion-conges
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gestion-conges VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-18 07:54+0000\n"
+"PO-Revision-Date: 2026-12-18 08:00+0100\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(days)s day of 8 h"
+msgid_plural "%(days)s days of 8 h"
+msgstr[0] "%(days)s jour de 8 h"
+msgstr[1] "%(days)s jours de 8 h"
+msgstr[2] "%(days)s jours de 8 h"
+
+#, python-format
+msgid "%(hours)s (%(days)s)"
+msgstr "%(hours)s (%(days)s)"
+
+#, python-format
+msgid "%(hours)s h"
+msgstr "%(hours)s h"
+
+msgid "Access denied."
+msgstr "Accès refusé."
+
+msgid "An unexpected error occurred. Please try again."
+msgstr "Une erreur inattendue s'est produite. Veuillez réessayer."
+
+msgid "Approved"
+msgstr "Validée"
+
+msgid "Back to the home page"
+msgstr "Retour à l'accueil"
+
+msgid "Cancelled"
+msgstr "Annulée"
+
+msgid "Data protection"
+msgstr "Protection des données"
+
+#, python-format
+msgid "Error %(code)s"
+msgstr "Erreur %(code)s"
+
+msgid "Error."
+msgstr "Erreur."
+
+msgid "First year of work"
+msgstr "Première année de travail"
+
+msgid "Fostering leave"
+msgstr "Congé d'accueil"
+
+msgid "Full-time parental leave"
+msgstr "Congé parental à temps plein"
+
+msgid "Internal server error."
+msgstr "Erreur interne du serveur."
+
+msgid "Invalid data sent."
+msgstr "Données envoyées invalides."
+
+msgid "Leave"
+msgstr "Congés"
+
+msgid "Leave management"
+msgstr "Gestion des congés"
+
+msgid "Legal information"
+msgstr "Informations légales"
+
+msgid "Maternity leave"
+msgstr "Congé de maternité"
+
+msgid "Maternity, fostering or parental leave"
+msgstr "Congé de maternité, d'accueil ou parental"
+
+msgid "Method not allowed."
+msgstr "Méthode non autorisée."
+
+msgid "No legal reason"
+msgstr "Aucun motif légal"
+
+msgid "Page not found."
+msgstr "Page introuvable."
+
+msgid "Pending"
+msgstr "En attente"
+
+msgid "Rejected"
+msgstr "Refusée"
+
+msgid "Service needs or other employees' wishes"
+msgstr "Besoins du service ou désirs justifiés d'autres salariés"
+
+msgid "Sickness or accident"
+msgstr "Maladie ou accident"
+
+msgid "Skip to content"
+msgstr "Aller au contenu"
+
+msgid "Special leave"
+msgstr "Congé extraordinaire"
+
+msgid "Terms of use"
+msgstr "Conditions générales d'utilisation"
+
+msgid "The request failed. Try again or reload the page."
+msgstr "La requête a échoué. Réessayez ou rechargez la page."
+
+msgid "Too many attempts. Please wait before trying again."
+msgstr "Trop de tentatives. Veuillez patienter avant de réessayer."
+
+msgid "Vacation"
+msgstr "Congé annuel"
+
+msgid "Vacations and absences of the practice's staff."
+msgstr "Congés et absences du personnel du cabinet."
+
+msgid "Vacations and absences of the staff of medical practices in Luxembourg."
+msgstr "Congés et absences du personnel des cabinets médicaux au Luxembourg."
+
