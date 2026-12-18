@@ -12,8 +12,8 @@
   Each works once; generating new codes replaces all the previous ones.
 """
 
-import base64
 import hmac
+import io
 import uuid
 
 import pyotp
@@ -62,10 +62,14 @@ def provisioning_uri(user: User, secret: str) -> str:
     return pyotp.TOTP(secret).provisioning_uri(name=user.email, issuer_name=APP_NAME)
 
 
-def qr_data_uri(uri: str) -> str:
-    """QR code of the URI as an SVG data URI (no external service, allowed by the CSP)."""
-    svg = segno.make(uri, error="m").svg_inline(scale=5, border=2)
-    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+def qr_svg(uri: str) -> bytes:
+    """QR code of the URI as a standalone SVG document, served from our own origin (no
+    external service, no `data:` source in the CSP). Standalone means with the SVG
+    namespace: `svg_inline()` omits it, and browsers then refuse to render the file as an
+    image."""
+    buffer = io.BytesIO()
+    segno.make(uri, error="m").save(buffer, kind="svg", scale=5, border=2, xmldecl=False)
+    return buffer.getvalue()
 
 
 def _normalize_code(code: str) -> str:

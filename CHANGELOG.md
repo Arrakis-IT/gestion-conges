@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- TOTP enrolment QR code not displayed: it is now a standalone SVG (with the SVG namespace)
+  served from `/login/totp/configuration/qr.svg` with `no-store`; `data:` removed from the
+  CSP `img-src`.
+
 ### Changed
 
 - sentry-sdk 3: collection configured through `data_collection` with everything off (the SDK

@@ -5,7 +5,7 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Form, Request
+from fastapi import APIRouter, Depends, Form, HTTPException, Request, status
 from fastapi.responses import RedirectResponse
 from starlette.responses import Response
 
@@ -61,6 +61,7 @@ CodeField = Annotated[str, Form(max_length=32)]
 LOGIN_TEMPLATE = "auth/login.html"
 TOTP_PATH = "/login/totp"
 TOTP_SETUP_PATH = "/login/totp/configuration"
+TOTP_QR_PATH = f"{TOTP_SETUP_PATH}/qr.svg"
 
 
 def _turnstile_error() -> str:
@@ -241,12 +242,8 @@ async def totp_submit(
     )
 
 
-async def _setup_context(user: User, settings: Settings) -> dict[str, str]:
-    secret = totp.pending_secret(user, settings) or ""
-    return {
-        "secret": secret,
-        "qr": totp.qr_data_uri(totp.provisioning_uri(user, secret)),
-    }
+def _setup_context(user: User, settings: Settings) -> dict[str, str]:
+    return {"secret": totp.pending_secret(user, settings) or "", "qr_url": TOTP_QR_PATH}
 
 
 @router.get(TOTP_SETUP_PATH)
@@ -260,7 +257,22 @@ async def totp_setup_page(request: Request, db: DbSession, settings: AppSettings
     if totp.pending_secret(user, settings) is None:
         totp.start_enrolment(user, settings)
         await db.commit()
-    return render(request, "auth/totp_setup.html", await _setup_context(user, settings))
+    return render(request, "auth/totp_setup.html", _setup_context(user, settings))
+
+
+@router.get(TOTP_QR_PATH)
+async def totp_setup_qr(request: Request, db: DbSession, settings: AppSettings) -> Response:
+    """QR code of the enrolment being set up (same origin; never cached: it holds the
+    secret). Only during the enrolment of the superadmin who passed the password step."""
+    user = await _mfa_user(request, db, settings)
+    secret = totp.pending_secret(user, settings) if user else None
+    if user is None or user.totp_enabled_at is not None or secret is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND)
+    return Response(
+        totp.qr_svg(totp.provisioning_uri(user, secret)),
+        media_type="image/svg+xml",
+        headers={"Cache-Control": "no-store"},
+    )
 
 
 @router.post(TOTP_SETUP_PATH)
@@ -281,7 +293,7 @@ async def totp_setup_submit(
     if not totp.verify_code(user, code, settings):
         await register_failure(db, user, settings, request, "bad_totp_setup")
         await db.commit()
-        context = await _setup_context(user, settings)
+        context = _setup_context(user, settings)
         return render(request, "auth/totp_setup.html", context | {"error": _("Invalid code.")}, 400)
     user.totp_enabled_at = now_utc()
     codes = await totp.regenerate_recovery_codes(db, user, settings)

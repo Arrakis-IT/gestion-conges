@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 from datetime import timedelta
+from xml.etree import ElementTree
 
 import pyotp
 import pytest
@@ -87,7 +88,7 @@ async def test_first_login_forces_totp_enrolment_then_shows_recovery_codes(clien
 
     page = await client.get("/login/totp/configuration")
     assert page.status_code == 200
-    assert "data:image/svg+xml;base64," in page.text
+    assert 'src="/login/totp/configuration/qr.svg"' in page.text
     user = await db.scalar(select(User).where(User.email == OPS_EMAIL))
     await db.refresh(user)
     key = get_settings().app_secret_key.get_secret_value()
@@ -107,6 +108,48 @@ async def test_first_login_forces_totp_enrolment_then_shows_recovery_codes(clien
     await db.refresh(user)
     assert user.totp_enabled_at is not None
     assert (await client.get("/admin")).status_code == 200
+
+
+async def test_qr_code_is_served_and_allowed_by_the_csp(client, db):
+    """Regression: the QR showed only its alt text. It is a standalone SVG (with the SVG
+    namespace, without which browsers refuse to render it as an image), served from our own
+    origin, which the CSP's img-src allows."""
+    await make_user(db, role=Role.SUPERADMIN, email=OPS_EMAIL)
+    await db.commit()
+    qr_path = "/login/totp/configuration/qr.svg"
+    assert (await client.get(qr_path)).status_code == 404  # not before the password step
+    await _password_step(client)
+    page = await client.get("/login/totp/configuration")
+    [src] = re.findall(r'<img src="([^"]+)"', page.text)
+    assert src == qr_path
+
+    # The page's CSP allows the image: same-origin path and img-src limited to 'self'.
+    csp = dict(
+        (d.split()[0], d.split()[1:])
+        for d in page.headers["content-security-policy"].split(";")
+        if d.strip()
+    )
+    assert csp["img-src"] == ["'self'"]
+    assert src.startswith("/") and not src.startswith("//")
+
+    response = await client.get(src)
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/svg+xml"
+    assert response.headers["cache-control"] == "no-store"  # it holds the secret
+    assert response.headers["x-content-type-options"] == "nosniff"
+    root = ElementTree.fromstring(response.content)  # noqa: S314 - our own SVG, in a test
+    assert root.tag == "{http://www.w3.org/2000/svg}svg"
+    # It encodes the provisioning URI of the pending secret.
+    user = await db.scalar(select(User).where(User.email == OPS_EMAIL))
+    await db.refresh(user)
+    secret = totp_service.pending_secret(user, get_settings())
+    assert secret
+    expected = totp_service.qr_svg(totp_service.provisioning_uri(user, secret))
+    assert response.content == expected
+
+    # Gone once the enrolment is done.
+    await post_form(client, "/login/totp/configuration", {"code": pyotp.TOTP(secret).now()})
+    assert (await client.get(src)).status_code == 404
 
 
 async def test_login_with_totp_opens_12_hour_session(client, db):

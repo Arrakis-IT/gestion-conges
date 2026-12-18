@@ -34,7 +34,7 @@ def content_security_policy(settings: Settings) -> str:
         "default-src": [SELF_SOURCE],
         "script-src": script_src,
         "style-src": [SELF_SOURCE],
-        "img-src": [SELF_SOURCE, "data:"],
+        "img-src": [SELF_SOURCE],  # the TOTP QR code is served from our own origin
         "font-src": [SELF_SOURCE],
         "connect-src": [SELF_SOURCE],  # HTMX requests
         "form-action": [SELF_SOURCE],
