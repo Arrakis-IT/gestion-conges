@@ -27,7 +27,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Year selector on the employee record and the employee home page (current and next year).
+- Year selector on the employee record and the employee home page, from the start (or hire)
+  year to next year; past years view only; drop-down list beyond 4 years.
 - Deletion of an employee created by mistake (never activated, no request or absence).
 - Confirmation before changing the default vacation days or the holiday method.
 - Clinic administration: settings (name, default vacation days, holiday method for part-time

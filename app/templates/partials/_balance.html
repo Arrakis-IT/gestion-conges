@@ -1,14 +1,35 @@
 {# Balance of a year (administrator and employee). `balance`: services.balances.BalanceSummary,
    `years`: selectable years, `base_url`: page the year selector links to. #}
+{% if years | length > MAX_YEAR_BUTTONS %}
+<form method="get" action="{{ base_url }}" class="year-selector">
+  <label for="annee">{{ _("Year") }}</label>
+  <select id="annee" name="annee" data-autosubmit>
+    {% for y in years | reverse %}
+      <option value="{{ y }}" {% if y == balance.year %}selected{% endif %}>{{ y }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">{{ _("Show") }}</button>
+</form>
+{% elif years | length > 1 %}
 <nav class="year-selector" aria-label="{{ _('Year') }}">
   {% for y in years %}
     <a href="{{ base_url }}?annee={{ y }}" class="filter-chip {{ 'active' if y == balance.year }}" {% if y == balance.year %}aria-current="page"{% endif %}>{{ y }}</a>
   {% endfor %}
 </nav>
+{% endif %}
+{% if balance.is_past %}
+  <p class="small muted">{{ _("Past year: view only.") }}</p>
+{% endif %}
 {% if balance.not_followed_yet %}
   <div class="alert alert-warn" role="note">{{ _("Followed from %(date)s: before that date, only the start balances count.", date=balance.managed_from | date) }}</div>
 {% endif %}
 <div class="kpis">
+  {% if balance.not_followed_yet and balance.on != balance.today %}
+  <div class="kpi">
+    <div class="kpi-label">{{ _("Available today") }}</div>
+    <div class="kpi-value">{{ 0 | hours_days }}</div>
+  </div>
+  {% endif %}
   <div class="kpi">
     <div class="kpi-label">{% if balance.on == balance.today %}{{ _("Available today") }}{% else %}{{ _("Available on %(date)s", date=balance.on | date) }}{% endif %}</div>
     <div class="kpi-value">{{ balance.available | hours_days }}</div>

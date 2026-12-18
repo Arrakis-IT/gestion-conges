@@ -101,6 +101,11 @@ class BalanceSummary:
         return sum((line.remaining for line in self.lines if line.valid_from > self.on), ZERO)
 
     @property
+    def is_past(self) -> bool:
+        """A past year: view only."""
+        return self.year < self.today.year
+
+    @property
     def not_followed_yet(self) -> bool:
         """The app starts following the employee after today."""
         return self.managed_from > self.today
@@ -120,14 +125,36 @@ class BalanceSummary:
         )
 
 
-def selectable_years(today: date) -> list[int]:
-    """Years offered by the year selector: the current one and the next."""
-    return [today.year, today.year + 1]
+# Up to this many years the selector shows buttons, beyond it a drop-down list.
+MAX_YEAR_BUTTONS = 4
+
+
+def selectable_years(employee: Employee, today: date) -> list[int]:
+    """Years of the year selector: from the year the app starts following the employee
+    (start date, or hire date) to the year after the current one. No lower limit: data
+    retention bounds it."""
+    first = (employee.start_date or employee.hire_date).year
+    last = max(today.year + 1, first)
+    return list(range(first, last + 1))
+
+
+def pick_year(requested: int | None, years: list[int], today: date) -> int:
+    """Year to show: the requested one if selectable, otherwise the current year (or, when
+    the employee is only followed from a later year, the first selectable one)."""
+    if requested in years:
+        return requested
+    return today.year if today.year in years else years[0]
 
 
 def reference_day(year: int, today: date, managed_from: date) -> date:
-    """Day the balance of `year` is looked at (see BalanceSummary)."""
-    day = today if year == today.year else date(year, 1, 1)
+    """Day the balance of `year` is looked at (see BalanceSummary): today for the current
+    year, 1 January for a later year, 31 December for a past year (view only)."""
+    if year == today.year:
+        day = today
+    elif year > today.year:
+        day = date(year, 1, 1)
+    else:
+        day = date(year, 12, 31)
     if managed_from.year == year:
         day = max(day, managed_from)
     return day

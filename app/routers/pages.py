@@ -32,10 +32,10 @@ async def home(
         return render(request, "dashboard/admin.html", context)
     employee = await db.scalar(select(Employee).where(Employee.user_id == auth.user.id))
     today = today_local()
-    years = balances.selectable_years(today)
-    year = annee if annee in years else today.year
-    balance = (
-        await balances.summary(db, employee, auth.own_clinic, year, today) if employee else None
-    )
+    balance, years = None, []
+    if employee:
+        years = balances.selectable_years(employee, today)
+        year = balances.pick_year(annee, years, today)
+        balance = await balances.summary(db, employee, auth.own_clinic, year, today)
     context = {"balance": balance, "years": years, "base_url": "/"}
     return render(request, "dashboard/employee.html", context)

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 11:21+0000\n"
+"POT-Creation-Date: 2026-12-18 12:16+0000\n"
 "PO-Revision-Date: 2026-12-18 08:00+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -695,6 +695,9 @@ msgstr "Mot de passe"
 msgid "Password changed. Your other sessions have been closed."
 msgstr "Mot de passe modifié. Vos autres sessions ont été fermées."
 
+msgid "Past year: view only."
+msgstr "Année passée : consultation uniquement."
+
 msgid "Pending"
 msgstr "En attente"
 
@@ -804,6 +807,9 @@ msgstr "Configurer la vérification en deux étapes"
 
 msgid "Settings saved."
 msgstr "Paramètres enregistrés."
+
+msgid "Show"
+msgstr "Afficher"
 
 msgid "Sickness or accident"
 msgstr "Maladie ou accident"

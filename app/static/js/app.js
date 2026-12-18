@@ -35,6 +35,14 @@
   });
   body.addEventListener("closeModal", closeModal); // HX-Trigger from the server
 
+  // --- Drop-down lists that submit their form on change (the button stays for no-JS) --
+  document.addEventListener("change", function (event) {
+    var target = event.target;
+    if (target instanceof HTMLSelectElement && target.dataset.autosubmit !== undefined && target.form) {
+      target.form.submit();
+    }
+  });
+
   // --- Toasts -------------------------------------------------------------------------
   function removeWhenFaded(toast) {
     toast.addEventListener("animationend", function (event) {

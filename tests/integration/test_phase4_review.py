@@ -151,22 +151,98 @@ async def test_page_says_when_following_starts(client, db):
 # --- 2. Year selector --------------------------------------------------------------------
 
 
-async def test_year_selector(client, db):
+@pytest.mark.parametrize(
+    ("hire", "start", "expected", "default"),
+    [
+        # Future start: only the start year, shown by default and for any other year.
+        (date(2020, 1, 1), date(2027, 1, 1), [2027], 2027),
+        # Past start: from the start year, not the hire year.
+        (date(2020, 1, 1), date(2025, 3, 1), [2025, 2026, 2027], 2026),
+        # No start date: from the hire year, with no lower limit.
+        (date(2020, 1, 1), None, list(range(2020, 2028)), 2026),
+        (date(2026, 6, 1), None, [2026, 2027], 2026),
+    ],
+)
+def test_year_range(hire, start, expected, default):
+    employee = Employee(hire_date=hire, start_date=start)
+    years = balances.selectable_years(employee, TODAY)
+    assert years == expected
+    assert balances.pick_year(None, years, TODAY) == default
+    assert balances.pick_year(2019, years, TODAY) == default
+    assert balances.pick_year(2030, years, TODAY) == default
+    assert balances.pick_year(years[0], years, TODAY) == years[0]
+
+
+def _selector(text):
+    return 'class="year-selector"' in text, '<select id="annee"' in text
+
+
+async def _signed_in_employee(client, db, hire, start=None):
     clinic = await make_clinic(db)
-    employee = await make_employee(db, clinic, hire_date=date(2020, 1, 1))
-    user = await db.get(User, employee.user_id)
+    employee = await make_employee(db, clinic, hire_date=hire)
+    employee.start_date = start
+    await db.commit()
     admin = await make_user(db, role=Role.ADMIN, clinic=clinic)
-    this_year = today_local().year
     await sign_in(client, db, admin)
-    page = await client.get(f"/employes/{employee.id}?annee={this_year + 1}")
-    assert f"Droit annuel {this_year + 1}" in page.text
-    assert f'href="/employes/{employee.id}?annee={this_year}"' in page.text
-    fallback = await client.get(f"/employes/{employee.id}?annee=1999")
-    assert f"Droit annuel {this_year}" in fallback.text
-    await sign_in(client, db, user)
+    return employee
+
+
+async def test_year_buttons_up_to_four_years(client, db):
+    this_year = today_local().year
+    employee = await _signed_in_employee(client, db, date(this_year - 2, 3, 1))
+    page = await client.get(f"/employes/{employee.id}")
+    assert _selector(page.text) == (True, False)
+    for y in range(this_year - 2, this_year + 2):
+        assert f'href="/employes/{employee.id}?annee={y}"' in page.text
+    assert f"?annee={this_year - 3}" not in page.text
+    assert f"Droit annuel {this_year}" in page.text
+    following = await client.get(f"/employes/{employee.id}?annee={this_year + 1}")
+    assert f"Droit annuel {this_year + 1}" in following.text
+    outside = await client.get(f"/employes/{employee.id}?annee={this_year - 3}")
+    assert f"Droit annuel {this_year}" in outside.text
+
+
+async def test_past_year_is_view_only(client, db):
+    this_year = today_local().year
+    employee = await _signed_in_employee(client, db, date(this_year - 1, 1, 1))
+    page = await client.get(f"/employes/{employee.id}?annee={this_year - 1}")
+    assert "Année passée : consultation uniquement." in page.text
+    assert f"Disponible le 31 déc. {this_year - 1}" in page.text
+    current = await client.get(f"/employes/{employee.id}")
+    assert "consultation uniquement" not in current.text
+
+
+async def test_year_drop_down_beyond_four_years(client, db):
+    this_year = today_local().year
+    employee = await _signed_in_employee(client, db, date(this_year - 4, 1, 1))
+    page = await client.get(f"/employes/{employee.id}")
+    assert _selector(page.text) == (True, True)
+    assert f'<option value="{this_year}" selected>' in page.text
+    assert f'<option value="{this_year - 4}" >' in page.text
+    assert f"?annee={this_year}" not in page.text  # no buttons
+    chosen = await client.get(f"/employes/{employee.id}?annee={this_year - 4}")
+    assert f'<option value="{this_year - 4}" selected>' in chosen.text
+
+
+async def test_no_selector_for_a_single_year(client, db):
+    start = date(today_local().year + 1, 1, 1)
+    employee = await _signed_in_employee(client, db, date(2020, 1, 1), start)
+    page = await client.get(f"/employes/{employee.id}")
+    assert _selector(page.text) == (False, False)
+    assert f"Droit annuel {start.year}" in page.text
+    assert "Suivi à partir du" in page.text
+
+
+async def test_year_selector_on_home_page(client, db):
+    this_year = today_local().year
+    clinic = await make_clinic(db)
+    employee = await make_employee(db, clinic, hire_date=date(this_year, 1, 1))
+    await sign_in(client, db, await db.get(User, employee.user_id))
     home = await client.get(f"/?annee={this_year + 1}")
     assert f"Droit annuel {this_year + 1}" in home.text
     assert f'href="/?annee={this_year}"' in home.text
+    outside = await client.get(f"/?annee={this_year - 1}")
+    assert f"Droit annuel {this_year}" in outside.text
 
 
 # --- 3. Deleting an employee created by mistake ------------------------------------------

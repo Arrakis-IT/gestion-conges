@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 11:21+0000\n"
+"POT-Creation-Date: 2026-12-18 12:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -681,6 +681,9 @@ msgstr ""
 msgid "Password changed. Your other sessions have been closed."
 msgstr ""
 
+msgid "Past year: view only."
+msgstr ""
+
 msgid "Pending"
 msgstr ""
 
@@ -791,6 +794,9 @@ msgid "Set up two-step verification"
 msgstr ""
 
 msgid "Settings saved."
+msgstr ""
+
+msgid "Show"
 msgstr ""
 
 msgid "Sickness or accident"

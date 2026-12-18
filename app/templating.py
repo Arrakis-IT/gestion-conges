@@ -18,6 +18,7 @@ from starlette.responses import Response
 from app import i18n
 from app.config import get_settings
 from app.middleware.csrf import CSRF_FORM_FIELD, csrf_token_for
+from app.services.balances import MAX_YEAR_BUTTONS
 from app.services.security import derive_key
 from app.services.turnstile import FORM_FIELD as TURNSTILE_FIELD
 from app.static_assets import static_url
@@ -42,6 +43,7 @@ def _install_i18n(env: jinja2.Environment) -> None:
     )
     env.globals["get_locale"] = i18n.get_locale
     env.globals["APP_NAME"] = APP_NAME
+    env.globals["MAX_YEAR_BUTTONS"] = MAX_YEAR_BUTTONS
     env.filters["hours"] = i18n.format_hours
     env.filters["hours_days"] = i18n.format_hours_with_days
     env.filters["number"] = i18n.format_number

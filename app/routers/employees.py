@@ -202,8 +202,8 @@ async def _detail(
             }
         )
     today = today_local()
-    years = balances.selectable_years(today)
-    year = year if year in years else today.year
+    years = balances.selectable_years(employee, today)
+    year = balances.pick_year(year, years, today)
     context = {
         "employee": employee,
         "user": user,

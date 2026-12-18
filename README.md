@@ -138,8 +138,12 @@ Not taken from the law nor from an explicit request; kept easy to change
   start balances count. With a future start date the balance available today is 0 and the
   record says from when the employee is followed. In the start year the entitlement is the
   full year's (minus the vacation already taken) and compensatory hours count from the start
-  date, with the ITM cap computed on the whole year. Records and the home page have a year
-  selector (current and next year).
+  date, with the ITM cap computed on the whole year.
+- **Year selector** (record and home page): from the start year (or hire year) to the year
+  after the current one, with no lower limit (data retention bounds it). Past years are view
+  only, with the balance on 31 December. No selector for a single year, buttons up to 4 years,
+  a drop-down list beyond. A year outside the range shows the current year, or the start year
+  when the employee is only followed from a later year (available today: 0).
 - **Deleting an employee** is possible only for a record created by mistake: the account was
   never activated and there is no request or absence of any status. The deletion stays in the
   history without personal data, invalidates the invitation and removes schedules and start

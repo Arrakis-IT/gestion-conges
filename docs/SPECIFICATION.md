@@ -464,7 +464,12 @@ el README:
   cuándo se hace el seguimiento. En el año de arranque el derecho es el del año completo (menos
   las vacaciones ya tomadas) y los compensatorios cuentan desde el arranque, con el tope ITM
   calculado sobre el año completo.
-- Ficha y pantalla de inicio con selector de año (año actual y siguiente).
+- Selector de año en la ficha y en la pantalla de inicio: desde el año de arranque (o de
+  contratación) hasta el año siguiente al actual, sin límite hacia atrás (lo acota la
+  conservación de datos). Años pasados en solo consulta, con el saldo al 31 de diciembre. Sin
+  selector si solo hay un año; botones hasta 4 años y desplegable a partir de 5. Un año fuera
+  del rango muestra el año actual; si el actual tampoco está (arranque en un año futuro), el
+  de arranque, con el disponible de hoy a 0.
 - Borrado de un empleado: solo si nunca ha activado su cuenta y no tiene ninguna solicitud ni
   ausencia, de ningún estado (alta por error). Queda en el historial sin datos personales,
   invalida la invitación y elimina horarios y saldos iniciales. En los demás casos, fin de
