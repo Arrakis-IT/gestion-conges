@@ -11,6 +11,7 @@ All notable changes to this project are documented here. The format follows
 - sentry-sdk 3: collection configured through `data_collection` with everything off (the SDK
   collects everything by default); a failing Sentry initialisation no longer stops the app.
 - fastapi 0.168, uvicorn 0.57, httpx 0.29.
+- uvicorn runs with `--no-proxy-headers`: the client IP comes from `TRUSTED_PROXIES` only.
 
 ### Removed
 
@@ -18,6 +19,17 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Access: login with account lock and per-IP limits, Turnstile, server-side sessions with a
+  lifetime per role, "close all sessions", password change closing the other sessions,
+  invitation and password reset links (hash only, single use, consumed by the form's POST).
+- Superadmin: creation from the command line (`python -m app.cli create-superadmin`),
+  mandatory TOTP with one-time recovery codes, 12-hour session.
+- Arrakis panel: create, suspend and reactivate clinics, create or replace their
+  administrator, resend the invitation; number of employees and last activity only.
+- Clinic isolation layer: database sessions bound to the clinic of the request, criteria on
+  every ORM statement, cross-clinic writes refused; isolation test over every route.
+- CGU acceptance (version and date per user, asked again when the version changes); legal
+  pages with texts pending to be written.
 - Project base: FastAPI application shell, Docker (development and production images),
   CI (lint, types, migration round-trip, tests, production image), release workflow to ghcr.io.
 - Data model: clinics, positions, users, sessions, single-use links, TOTP recovery codes,

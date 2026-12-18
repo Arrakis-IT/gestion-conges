@@ -1,0 +1,1 @@
+{{ _("Your account on %(app)s", app=APP_NAME) }}

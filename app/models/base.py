@@ -6,9 +6,9 @@
 import uuid
 from datetime import datetime
 from enum import StrEnum
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from sqlalchemy import DateTime, Enum, MetaData, Numeric, func
+from sqlalchemy import DateTime, Enum, MetaData, Numeric, Uuid, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 # Deterministic constraint names so Alembic autogenerate produces stable migrations.
@@ -66,3 +66,15 @@ def str_enum(
 # Hours and day counts: exact decimals, never floats (see app/engine).
 HOURS = Numeric(7, 2)
 DAYS = Numeric(5, 2)
+
+
+class ClinicScoped:
+    """Marker of models carrying a `clinic_id`: in a clinic request, every ORM query on them
+    is filtered on the request's clinic and writes to another clinic are refused
+    (app/repositories/scope.py). Each model declares its own `clinic_id` (nullable or not,
+    with its own foreign key), which overrides the placeholder below."""
+
+    if not TYPE_CHECKING:
+        # `with_loader_criteria` analyses its lambda against the mixin itself, so the mixin
+        # needs a `clinic_id` attribute (SQLAlchemy's documented multi-tenant pattern).
+        clinic_id = mapped_column(Uuid)

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ row.clinic.name }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <p class="small"><a href="/admin">← {{ _("Clinics") }}</a></p>
+  <h1>{{ row.clinic.name }}</h1>
+  <dl class="facts">
+    <dt>{{ _("Status") }}</dt><dd>{% include "admin/_clinic_status.html" %}</dd>
+    <dt>{{ _("Administrator") }}</dt><dd>{% include "admin/_admin_cell.html" %}</dd>
+    <dt>{{ _("Employees") }}</dt><dd>{{ row.employee_count }}</dd>
+    <dt>{{ _("Last activity") }}</dt><dd>{{ row.last_activity | datetime("short") if row.last_activity else "—" }}</dd>
+  </dl>
+
+  {% if row.admin and row.admin.password_hash is none %}
+  <form method="post" action="/admin/cabinets/{{ row.clinic.id }}/invitation" class="stack">
+    {{ csrf_input(request) }}
+    <button type="submit">{{ _("Resend the invitation") }}</button>
+  </form>
+  {% endif %}
+
+  <h2>{{ _("Replace the administrator") }}</h2>
+  <p class="muted small">{{ _("The current administrator is deactivated and their sessions closed; their name stays in the history. The new one receives an invitation.") }}</p>
+  {% include "partials/_alert.html" %}
+  <form method="post" action="/admin/cabinets/{{ row.clinic.id }}/administrateur" class="stack">
+    {{ csrf_input(request) }}
+    <div>
+      <label for="full_name">{{ _("Full name of the administrator") }}</label>
+      <input type="text" id="full_name" name="full_name" value="{{ form.full_name if form else '' }}" minlength="2" maxlength="200" autocomplete="off" required>
+    </div>
+    <div>
+      <label for="email">{{ _("Email of the administrator") }}</label>
+      <input type="email" id="email" name="email" value="{{ form.email if form else '' }}" maxlength="254" autocomplete="off" required>
+    </div>
+    <button type="submit">{{ _("Replace") }}</button>
+  </form>
+
+  <h2>{{ _("Suspension") }}</h2>
+  {% if row.clinic.is_active %}
+  <p class="muted small">{{ _("Nobody of the clinic can log in while it is suspended. Data is kept.") }}</p>
+  <details class="confirm">
+    <summary>{{ _("Suspend the clinic") }}</summary>
+    <form method="post" action="/admin/cabinets/{{ row.clinic.id }}/suspendre">
+      {{ csrf_input(request) }}
+      <button type="submit" class="danger">{{ _("Confirm the suspension") }}</button>
+    </form>
+  </details>
+  {% else %}
+  <form method="post" action="/admin/cabinets/{{ row.clinic.id }}/reactiver" class="stack">
+    {{ csrf_input(request) }}
+    <button type="submit" class="primary">{{ _("Reactivate the clinic") }}</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

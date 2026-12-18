@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 08:25+0000\n"
+"POT-Creation-Date: 2026-12-18 09:21+0000\n"
 "PO-Revision-Date: 2026-12-18 08:00+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -34,11 +34,43 @@ msgstr "%(hours)s (%(days)s)"
 msgid "%(hours)s h"
 msgstr "%(hours)s h"
 
+#, python-format
+msgid "%(num)s unused recovery code."
+msgid_plural "%(num)s unused recovery codes."
+msgstr[0] "%(num)s code de récupération inutilisé."
+msgstr[1] "%(num)s codes de récupération inutilisés."
+msgstr[2] "%(num)s codes de récupération inutilisés."
+
+#, python-format
+msgid "A new password was requested for your account on %(app)s. To choose it, open this link:"
+msgstr ""
+"Un nouveau mot de passe a été demandé pour votre compte sur %(app)s. Pour le choisir, ouvrez ce "
+"lien :"
+
 msgid "Access denied."
 msgstr "Accès refusé."
 
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Active"
+msgstr "Actif"
+
+msgid "Administrator"
+msgstr "Administrateur"
+
+msgid "Administrator replaced. The invitation has been sent."
+msgstr "Administrateur remplacé. L'invitation a été envoyée."
+
 msgid "All Saints' Day"
 msgstr "Toussaint"
+
+msgid "All your sessions have been closed."
+msgstr "Toutes vos sessions ont été fermées."
+
+#, python-format
+msgid "An account has been created for you on %(app)s. To activate it, choose your password:"
+msgstr "Un compte a été créé pour vous sur %(app)s. Pour l'activer, choisissez votre mot de passe :"
 
 msgid "An unexpected error occurred. Please try again."
 msgstr "Une erreur inattendue s'est produite. Veuillez réessayer."
@@ -46,11 +78,26 @@ msgstr "Une erreur inattendue s'est produite. Veuillez réessayer."
 msgid "Approved"
 msgstr "Validée"
 
+msgid "Arrakis administration"
+msgstr "Administration Arrakis"
+
 msgid "Ascension Day"
 msgstr "Ascension"
 
+msgid "Ask for a new link"
+msgstr "Demander un nouveau lien"
+
+msgid "Ask your administrator to send you a new invitation."
+msgstr "Demandez à votre administrateur de vous envoyer une nouvelle invitation."
+
 msgid "Assumption Day"
 msgstr "Assomption"
+
+msgid "At least 12 characters. A sentence of several words is easy to remember and hard to guess."
+msgstr "Au moins 12 caractères. Une phrase de plusieurs mots est facile à retenir et difficile à deviner."
+
+msgid "Back to login"
+msgstr "Retour à la connexion"
 
 msgid "Back to the home page"
 msgstr "Retour à l'accueil"
@@ -58,14 +105,101 @@ msgstr "Retour à l'accueil"
 msgid "Cancelled"
 msgstr "Annulée"
 
+msgid "Change my password"
+msgstr "Changer mon mot de passe"
+
+msgid "Change the password"
+msgstr "Changer le mot de passe"
+
+msgid "Check your inbox"
+msgstr "Consultez votre messagerie"
+
+msgid "Choose a new password"
+msgstr "Choisir un nouveau mot de passe"
+
+msgid "Choose my password"
+msgstr "Choisir mon mot de passe"
+
+msgid "Choose your password"
+msgstr "Choisissez votre mot de passe"
+
 msgid "Christmas Day"
 msgstr "Noël"
+
+msgid "Clinic"
+msgstr "Cabinet"
+
+msgid "Clinic created. The invitation has been sent."
+msgstr "Cabinet créé. L'invitation a été envoyée."
+
+msgid "Clinic reactivated."
+msgstr "Cabinet réactivé."
+
+msgid "Clinic suspended."
+msgstr "Cabinet suspendu."
+
+msgid "Clinics"
+msgstr "Cabinets"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Close all sessions"
+msgstr "Fermer toutes les sessions"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Code of the authenticator app"
+msgstr "Code de l'application d'authentification"
+
+msgid "Confirm the password"
+msgstr "Confirmez le mot de passe"
+
+msgid "Confirm the suspension"
+msgstr "Confirmer la suspension"
+
+msgid "Continue"
+msgstr "Continuer"
+
+msgid "Create the clinic"
+msgstr "Créer le cabinet"
+
+msgid "Current password"
+msgstr "Mot de passe actuel"
 
 msgid "Data protection"
 msgstr "Protection des données"
 
+msgid "Device"
+msgstr "Appareil"
+
 msgid "Easter Monday"
 msgstr "Lundi de Pâques"
+
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+msgid "Email of the administrator"
+msgstr "E-mail de l'administrateur"
+
+msgid "Employees"
+msgstr "Employés"
+
+msgid "Enable"
+msgstr "Activer"
+
+msgid "Enter the 6-digit code shown by your authenticator app, or one of your recovery codes."
+msgstr ""
+"Saisissez le code à 6 chiffres affiché par votre application d'authentification, ou l'un de vos "
+"codes de récupération."
+
+msgid ""
+"Enter the email address of your account: if it exists, you will receive a link to choose a new "
+"password."
+msgstr ""
+"Saisissez l'adresse e-mail de votre compte : s'il existe, vous recevrez un lien pour choisir un "
+"nouveau mot de passe."
 
 #, python-format
 msgid "Error %(code)s"
@@ -77,23 +211,77 @@ msgstr "Erreur."
 msgid "Europe Day"
 msgstr "Journée de l'Europe"
 
+msgid "Expires"
+msgstr "Expire"
+
 msgid "First year of work"
 msgstr "Première année de travail"
+
+msgid "Forgot your password?"
+msgstr "Mot de passe oublié ?"
+
+msgid "Forgotten password"
+msgstr "Mot de passe oublié"
 
 msgid "Fostering leave"
 msgstr "Congé d'accueil"
 
+msgid "Full name of the administrator"
+msgstr "Nom complet de l'administrateur"
+
 msgid "Full-time parental leave"
 msgstr "Congé parental à temps plein"
+
+msgid "Generate new codes"
+msgstr "Générer de nouveaux codes"
+
+#, python-format
+msgid "Hello %(name)s"
+msgstr "Bonjour %(name)s"
+
+#, python-format
+msgid "Hello %(name)s,"
+msgstr "Bonjour %(name)s,"
+
+msgid "Home"
+msgstr "Accueil"
+
+msgid "I accept the"
+msgstr "J'accepte les"
+
+msgid "I have saved them, continue"
+msgstr "Je les ai notés, continuer"
+
+msgid ""
+"If an account exists for this address, an email with a link has been sent. The link is valid for "
+"one hour."
+msgstr ""
+"Si un compte existe pour cette adresse, un e-mail contenant un lien a été envoyé. Le lien est "
+"valable une heure."
 
 msgid "Internal server error."
 msgstr "Erreur interne du serveur."
 
+msgid "Invalid code."
+msgstr "Code invalide."
+
+msgid "Invalid credentials or account temporarily locked."
+msgstr "Identifiants invalides ou compte temporairement verrouillé."
+
 msgid "Invalid data sent."
 msgstr "Données envoyées invalides."
 
+msgid "Invalid link"
+msgstr "Lien invalide"
+
+msgid "Invitation pending"
+msgstr "Invitation en attente"
+
 msgid "Labour Day"
 msgstr "Fête du Travail"
+
+msgid "Last activity"
+msgstr "Dernière activité"
 
 msgid "Leave"
 msgstr "Congés"
@@ -104,6 +292,15 @@ msgstr "Gestion des congés"
 msgid "Legal information"
 msgstr "Informations légales"
 
+msgid "Log in"
+msgstr "Connexion"
+
+msgid "Log out"
+msgstr "Déconnexion"
+
+msgid "Log out without accepting"
+msgstr "Se déconnecter sans accepter"
+
 msgid "Maternity leave"
 msgstr "Congé de maternité"
 
@@ -113,26 +310,109 @@ msgstr "Congé de maternité, d'accueil ou parental"
 msgid "Method not allowed."
 msgstr "Méthode non autorisée."
 
+msgid "My account"
+msgstr "Mon compte"
+
+msgid "My leave"
+msgstr "Mes congés"
+
+msgid "Name of the clinic"
+msgstr "Nom du cabinet"
+
 msgid "National Day"
 msgstr "Fête nationale"
+
+msgid "Navigation"
+msgstr "Navigation"
 
 msgid "New Year's Day"
 msgstr "Jour de l'An"
 
+msgid "New clinic"
+msgstr "Nouveau cabinet"
+
+msgid "New password"
+msgstr "Nouveau mot de passe"
+
+msgid "No clinic yet."
+msgstr "Aucun cabinet pour le moment."
+
 msgid "No legal reason"
 msgstr "Aucun motif légal"
+
+msgid "Nobody of the clinic can log in while it is suspended. Data is kept."
+msgstr "Personne du cabinet ne peut se connecter pendant la suspension. Les données sont conservées."
+
+msgid "Open sessions"
+msgstr "Sessions ouvertes"
+
+msgid "Opened"
+msgstr "Ouverte le"
+
+msgid "Or enter this key by hand:"
+msgstr "Ou saisissez cette clé à la main :"
 
 msgid "Page not found."
 msgstr "Page introuvable."
 
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "Password changed. Your other sessions have been closed."
+msgstr "Mot de passe modifié. Vos autres sessions ont été fermées."
+
 msgid "Pending"
 msgstr "En attente"
+
+msgid "Pending requests, sick leaves to confirm, expiring balances and closures will appear here."
+msgstr ""
+"Les demandes en attente, les maladies à confirmer, les soldes qui expirent et les clôtures "
+"apparaîtront ici."
+
+msgid "QR code to scan with the authenticator app"
+msgstr "QR code à scanner avec l'application d'authentification"
+
+msgid "Reactivate the clinic"
+msgstr "Réactiver le cabinet"
+
+#, python-format
+msgid "Recovery code used. %(count)s codes left: generate new ones from your account."
+msgstr ""
+"Code de récupération utilisé. Codes restants : %(count)s. Générez-en de nouveaux depuis votre "
+"compte."
+
+msgid "Recovery codes"
+msgstr "Codes de récupération"
 
 msgid "Rejected"
 msgstr "Refusée"
 
+msgid "Replace"
+msgstr "Remplacer"
+
+msgid "Replace the administrator"
+msgstr "Remplacer l'administrateur"
+
+msgid "Resend the invitation"
+msgstr "Renvoyer l'invitation"
+
+msgid "Reset your password"
+msgstr "Réinitialisez votre mot de passe"
+
+msgid "Save my password"
+msgstr "Enregistrer mon mot de passe"
+
+msgid "Send the link"
+msgstr "Envoyer le lien"
+
 msgid "Service needs or other employees' wishes"
 msgstr "Besoins du service ou désirs justifiés d'autres salariés"
+
+msgid "Session closed."
+msgstr "Session fermée."
+
+msgid "Set up two-step verification"
+msgstr "Configurer la vérification en deux étapes"
 
 msgid "Sickness or accident"
 msgstr "Maladie ou accident"
@@ -146,14 +426,109 @@ msgstr "Congé extraordinaire"
 msgid "St Stephen's Day"
 msgstr "Saint-Étienne"
 
+msgid "Status"
+msgstr "Statut"
+
+msgid "Suspend the clinic"
+msgstr "Suspendre le cabinet"
+
+msgid "Suspended"
+msgstr "Suspendu"
+
+msgid "Suspension"
+msgstr "Suspension"
+
 msgid "Terms of use"
 msgstr "Conditions générales d'utilisation"
+
+msgid "Text pending to be written."
+msgstr "Texte en cours de rédaction."
+
+msgid "The administrator receives an email to choose their password."
+msgstr "L'administrateur reçoit un e-mail pour choisir son mot de passe."
+
+msgid "The anti-robot check failed. Please try again."
+msgstr "La vérification anti-robot a échoué. Veuillez réessayer."
+
+msgid ""
+"The current administrator is deactivated and their sessions closed; their name stays in the "
+"history. The new one receives an invitation."
+msgstr ""
+"L'administrateur actuel est désactivé et ses sessions fermées ; son nom reste dans l'historique. "
+"Le nouveau reçoit une invitation."
+
+msgid "The current password is incorrect."
+msgstr "Le mot de passe actuel est incorrect."
+
+msgid "The invitation email could not be sent. Try again with “Resend the invitation”."
+msgstr "L'e-mail d'invitation n'a pas pu être envoyé. Réessayez avec « Renvoyer l'invitation »."
+
+msgid "The invitation has been sent again."
+msgstr "L'invitation a été renvoyée."
+
+#, python-format
+msgid "The password cannot be longer than %(max)s characters."
+msgstr "Le mot de passe ne peut pas dépasser %(max)s caractères."
+
+msgid "The password cannot be your email address."
+msgstr "Le mot de passe ne peut pas être votre adresse e-mail."
+
+#, python-format
+msgid "The password must be at least %(min)s characters long."
+msgstr "Le mot de passe doit contenir au moins %(min)s caractères."
+
+msgid "The previous codes stop working."
+msgstr "Les codes précédents cessent de fonctionner."
 
 msgid "The request failed. Try again or reload the page."
 msgstr "La requête a échoué. Réessayez ou rechargez la page."
 
+msgid "The terms of use have changed. Please read and accept them to continue using the application."
+msgstr ""
+"Les conditions générales d'utilisation ont changé. Merci de les lire et de les accepter pour "
+"continuer à utiliser l'application."
+
+msgid "The two passwords do not match."
+msgstr "Les deux mots de passe ne correspondent pas."
+
+msgid "This administrator has already activated their account."
+msgstr "Cet administrateur a déjà activé son compte."
+
+msgid "This email address is already used by an account."
+msgstr "Cette adresse e-mail est déjà utilisée par un compte."
+
+msgid "This link has expired or has already been used."
+msgstr "Ce lien a expiré ou a déjà été utilisé."
+
+#, python-format
+msgid ""
+"This link is valid for %(hours)s hours and works only once. If it has expired, ask for a new "
+"invitation."
+msgstr ""
+"Ce lien est valable %(hours)s heures et ne fonctionne qu'une seule fois. S'il a expiré, demandez "
+"une nouvelle invitation."
+
+#, python-format
+msgid ""
+"This link is valid for %(minutes)s minutes and works only once. If you did not ask for it, ignore"
+" this email: your password does not change."
+msgstr ""
+"Ce lien est valable %(minutes)s minutes et ne fonctionne qu'une seule fois. Si vous n'êtes pas à "
+"l'origine de cette demande, ignorez cet e-mail : votre mot de passe ne change pas."
+
 msgid "Too many attempts. Please wait before trying again."
 msgstr "Trop de tentatives. Veuillez patienter avant de réessayer."
+
+msgid "Two-step verification"
+msgstr "Vérification en deux étapes"
+
+msgid ""
+"Two-step verification is mandatory for this account. Scan this QR code with an authenticator app "
+"(for example Aegis, Google Authenticator or 1Password), then enter the code it shows."
+msgstr ""
+"La vérification en deux étapes est obligatoire pour ce compte. Scannez ce QR code avec une "
+"application d'authentification (par exemple Aegis, Google Authenticator ou 1Password), puis "
+"saisissez le code qu'elle affiche."
 
 msgid "Vacation"
 msgstr "Congé annuel"
@@ -161,9 +536,51 @@ msgstr "Congé annuel"
 msgid "Vacations and absences of the practice's staff."
 msgstr "Congés et absences du personnel du cabinet."
 
-msgid "Vacations and absences of the staff of medical practices in Luxembourg."
-msgstr "Congés et absences du personnel des cabinets médicaux au Luxembourg."
+msgid "Verify"
+msgstr "Vérifier"
+
+#, python-format
+msgid "Version %(version)s"
+msgstr "Version %(version)s"
 
 msgid "Whit Monday"
 msgstr "Lundi de Pentecôte"
+
+msgid ""
+"Write these codes down and keep them somewhere safe: they are shown only once. Each one replaces "
+"a code of the authenticator app once, if you lose access to it."
+msgstr ""
+"Notez ces codes et conservez-les en lieu sûr : ils ne sont affichés qu'une seule fois. Chacun "
+"remplace une fois un code de l'application d'authentification, si vous n'y avez plus accès."
+
+msgid "You must accept the terms of use to continue."
+msgstr "Vous devez accepter les conditions générales d'utilisation pour continuer."
+
+#, python-format
+msgid "Your account on %(app)s"
+msgstr "Votre compte sur %(app)s"
+
+msgid "Your balance and your requests will appear here."
+msgstr "Votre solde et vos demandes apparaîtront ici."
+
+msgid "Your other sessions will be closed."
+msgstr "Vos autres sessions seront fermées."
+
+msgid "Your password has been changed. You can now log in."
+msgstr "Votre mot de passe a été modifié. Vous pouvez vous connecter."
+
+msgid "Your password is saved. You can now log in."
+msgstr "Votre mot de passe est enregistré. Vous pouvez vous connecter."
+
+msgid "and have read the"
+msgstr "et j'ai pris connaissance des"
+
+msgid "data protection information"
+msgstr "informations sur la protection des données"
+
+msgid "terms of use"
+msgstr "conditions générales d'utilisation"
+
+msgid "this session"
+msgstr "cette session"
 

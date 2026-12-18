@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Invalid link") }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ _("Invalid link") }}</h1>
+  <p>{{ _("This link has expired or has already been used.") }}</p>
+  {% if invitation %}
+    <p>{{ _("Ask your administrator to send you a new invitation.") }}</p>
+  {% else %}
+    <p><a href="/mot-de-passe-oublie">{{ _("Ask for a new link") }}</a></p>
+  {% endif %}
+</section>
+{% endblock %}

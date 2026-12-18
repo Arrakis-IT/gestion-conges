@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Two-step verification") }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ _("Two-step verification") }}</h1>
+  <p>{{ _("Enter the 6-digit code shown by your authenticator app, or one of your recovery codes.") }}</p>
+  {% include "partials/_alert.html" %}
+  <form method="post" action="/login/totp" class="stack">
+    {{ csrf_input(request) }}
+    <div>
+      <label for="code">{{ _("Code") }}</label>
+      <input type="text" id="code" name="code" maxlength="32" autocomplete="one-time-code" inputmode="text" autofocus required>
+    </div>
+    <button type="submit" class="primary">{{ _("Verify") }}</button>
+  </form>
+</section>
+{% endblock %}

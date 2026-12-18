@@ -19,7 +19,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.engine.enums import HolidayMethod, PeerVisibility
-from app.models.base import DAYS, Base, TimestampMixin, UUIDPrimaryKeyMixin, str_enum
+from app.models.base import DAYS, Base, ClinicScoped, TimestampMixin, UUIDPrimaryKeyMixin, str_enum
 
 
 class Clinic(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -58,7 +58,7 @@ class Clinic(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         return self.suspended_at is None
 
 
-class Position(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+class Position(ClinicScoped, UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """A job position of a clinic (e.g. secretary), with an optional minimum staffing."""
 
     __tablename__ = "position"

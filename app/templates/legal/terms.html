@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Terms of use") }}{% endblock %}
+{% block content %}
+<section class="panel narrow legal">
+  <h1>{{ _("Terms of use") }}</h1>
+  <p class="small muted">{{ _("Version %(version)s", version=terms_version) }}</p>
+  {# TODO(legal): text to be written and validated; do not invent it. #}
+  <div class="alert alert-warn" role="note">{{ _("Text pending to be written.") }}</div>
+</section>
+{% endblock %}

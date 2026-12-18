@@ -37,6 +37,7 @@ pyotp = "^2.9"
 segno = "^1.6"
 openpyxl = "^3.1"
 sentry-sdk = { version = "^3.1", extras = ["fastapi"] }
+cryptography = "^51.0.1"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0.3"

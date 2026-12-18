@@ -1,0 +1,10 @@
+{{ _("Hello %(name)s,", name=full_name) }}
+
+{{ _("An account has been created for you on %(app)s. To activate it, choose your password:", app=APP_NAME) }}
+
+{{ link }}
+
+{{ _("This link is valid for %(hours)s hours and works only once. If it has expired, ask for a new invitation.", hours=ttl_hours) }}
+
+--
+Arrakis IT Services · https://www.arrakis.lu

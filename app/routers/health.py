@@ -15,7 +15,8 @@ from fastapi.responses import JSONResponse
 
 from app.db import check_database
 
-router = APIRouter(tags=["health"])
+# Probes, not API: kept out of the OpenAPI description.
+router = APIRouter(tags=["health"], include_in_schema=False)
 
 LIVENESS_PATH = "/health"
 

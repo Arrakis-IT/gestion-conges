@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Set up two-step verification") }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ _("Set up two-step verification") }}</h1>
+  <p>{{ _("Two-step verification is mandatory for this account. Scan this QR code with an authenticator app (for example Aegis, Google Authenticator or 1Password), then enter the code it shows.") }}</p>
+  <p class="center"><img src="{{ qr }}" alt="{{ _('QR code to scan with the authenticator app') }}" width="240" height="240"></p>
+  <p class="small">{{ _("Or enter this key by hand:") }} <code class="mono">{{ secret }}</code></p>
+  {% include "partials/_alert.html" %}
+  <form method="post" action="/login/totp/configuration" class="stack">
+    {{ csrf_input(request) }}
+    <div>
+      <label for="code">{{ _("Code") }}</label>
+      <input type="text" id="code" name="code" maxlength="32" autocomplete="one-time-code" inputmode="numeric" required>
+    </div>
+    <button type="submit" class="primary">{{ _("Enable") }}</button>
+  </form>
+</section>
+{% endblock %}

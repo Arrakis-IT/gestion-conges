@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ _("My account") }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ _("My account") }}</h1>
+  <p class="muted">{{ auth.user.email }}</p>
+
+  <h2>{{ _("Change my password") }}</h2>
+  {% if password_error %}<div class="alert alert-error" role="alert">{{ password_error }}</div>{% endif %}
+  <form method="post" action="/compte/mot-de-passe" class="stack">
+    {{ csrf_input(request) }}
+    <div>
+      <label for="current_password">{{ _("Current password") }}</label>
+      <input type="password" id="current_password" name="current_password" maxlength="128" autocomplete="current-password" required>
+    </div>
+    <div>
+      <label for="password">{{ _("New password") }}</label>
+      <input type="password" id="password" name="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+    </div>
+    <div>
+      <label for="password_confirm">{{ _("Confirm the password") }}</label>
+      <input type="password" id="password_confirm" name="password_confirm" minlength="12" maxlength="128" autocomplete="new-password" required>
+    </div>
+    <p class="muted small">{{ _("Your other sessions will be closed.") }}</p>
+    <button type="submit">{{ _("Change the password") }}</button>
+  </form>
+
+  <h2>{{ _("Open sessions") }}</h2>
+  <table class="table">
+    <thead><tr><th>{{ _("Opened") }}</th><th>{{ _("Expires") }}</th><th>{{ _("Device") }}</th><th class="actions"><span class="visually-hidden">{{ _("Actions") }}</span></th></tr></thead>
+    <tbody>
+    {% for s in sessions %}
+      <tr>
+        <td>{{ s.created_at | datetime("short") }}{% if s.id == current_session_id %} <span class="badge ok">{{ _("this session") }}</span>{% endif %}</td>
+        <td>{{ s.expires_at | datetime("short") }}</td>
+        <td class="small">{{ s.user_agent or "—" }}</td>
+        <td class="actions">
+          <form method="post" action="/compte/sessions/{{ s.id }}/fermer" class="inline">
+            {{ csrf_input(request) }}
+            <button type="submit">{{ _("Close") }}</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <form method="post" action="/compte/sessions/fermer-tout" class="stack">
+    {{ csrf_input(request) }}
+    <button type="submit" class="danger">{{ _("Close all sessions") }}</button>
+  </form>
+
+  {% if auth.user.is_superadmin %}
+  <h2>{{ _("Recovery codes") }}</h2>
+  <p>{{ ngettext("%(num)s unused recovery code.", "%(num)s unused recovery codes.", recovery_left) }}</p>
+  {% if codes_error %}<div class="alert alert-error" role="alert">{{ codes_error }}</div>{% endif %}
+  <form method="post" action="/compte/codes-de-recuperation" class="stack">
+    {{ csrf_input(request) }}
+    <div>
+      <label for="code">{{ _("Code of the authenticator app") }}</label>
+      <input type="text" id="code" name="code" maxlength="32" autocomplete="one-time-code" inputmode="numeric" required>
+    </div>
+    <p class="muted small">{{ _("The previous codes stop working.") }}</p>
+    <button type="submit">{{ _("Generate new codes") }}</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

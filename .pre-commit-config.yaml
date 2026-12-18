@@ -37,6 +37,8 @@ repos:
           - itsdangerous>=2.2
           - argon2-cffi>=25.1
           - httpx>=0.29
+          - cryptography>=51.0.1
+          - segno
           - slowapi>=0.1.10
           - babel>=2.17
           - pyotp>=2.9

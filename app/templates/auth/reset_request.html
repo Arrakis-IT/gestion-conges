@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Forgotten password") }}{% endblock %}
+{% block head %}{% include "partials/_turnstile_head.html" %}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ _("Forgotten password") }}</h1>
+  <p>{{ _("Enter the email address of your account: if it exists, you will receive a link to choose a new password.") }}</p>
+  {% include "partials/_alert.html" %}
+  <form method="post" action="/mot-de-passe-oublie" class="stack">
+    {{ csrf_input(request) }}
+    <div>
+      <label for="email">{{ _("Email address") }}</label>
+      <input type="email" id="email" name="email" value="{{ email or '' }}" maxlength="254" autocomplete="username" required>
+    </div>
+    {% include "partials/_turnstile.html" %}
+    <button type="submit" class="primary">{{ _("Send the link") }}</button>
+  </form>
+  <p class="muted"><a href="/login">{{ _("Back to login") }}</a></p>
+</section>
+{% endblock %}

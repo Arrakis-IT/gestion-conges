@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Home") }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>{{ auth.clinic.name }}</h1>
+  <p class="muted">{{ _("Pending requests, sick leaves to confirm, expiring balances and closures will appear here.") }}</p>
+</section>
+{% endblock %}

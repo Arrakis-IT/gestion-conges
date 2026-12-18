@@ -11,10 +11,10 @@ from sqlalchemy import DateTime, ForeignKey, Index, Integer, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.engine.enums import EmailStatus
-from app.models.base import Base, UUIDPrimaryKeyMixin, str_enum
+from app.models.base import Base, ClinicScoped, UUIDPrimaryKeyMixin, str_enum
 
 
-class EmailOutbox(UUIDPrimaryKeyMixin, Base):
+class EmailOutbox(ClinicScoped, UUIDPrimaryKeyMixin, Base):
     """A queued email. Written in the same transaction as the operation that triggers it,
     so a delivery failure never undoes the operation; sent and retried by a worker."""
 

@@ -1,0 +1,4 @@
+{% if row.admin %}
+  {{ row.admin.full_name }}<br><span class="small muted">{{ row.admin.email }}</span>
+  {% if row.admin.password_hash is none %}<br><span class="badge">{{ _("Invitation pending") }}</span>{% endif %}
+{% else %}<span class="muted">—</span>{% endif %}

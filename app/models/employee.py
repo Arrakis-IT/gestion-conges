@@ -19,10 +19,18 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.engine.enums import Presence
-from app.models.base import DAYS, HOURS, Base, TimestampMixin, UUIDPrimaryKeyMixin, str_enum
+from app.models.base import (
+    DAYS,
+    HOURS,
+    Base,
+    ClinicScoped,
+    TimestampMixin,
+    UUIDPrimaryKeyMixin,
+    str_enum,
+)
 
 
-class Employee(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+class Employee(ClinicScoped, UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """Employment record of a clinic user with the employee role (1:1 with the account).
 
     Administrators have no employee record: they hold no balance and send no requests.
@@ -65,7 +73,7 @@ class Employee(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
 
 
-class WorkSchedule(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+class WorkSchedule(ClinicScoped, UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """A weekly schedule in force from `valid_from` until the next one.
 
     A contract change creates a new schedule; past schedules are never modified.

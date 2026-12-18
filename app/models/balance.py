@@ -28,12 +28,12 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.engine.enums import BucketKind, CarryoverReason
-from app.models.base import HOURS, Base, TimestampMixin, UUIDPrimaryKeyMixin, str_enum
+from app.models.base import HOURS, Base, ClinicScoped, TimestampMixin, UUIDPrimaryKeyMixin, str_enum
 
 _EMPLOYEE_FK = (["employee_id", "clinic_id"], ["employee.id", "employee.clinic_id"])
 
 
-class BalanceBucket(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+class BalanceBucket(ClinicScoped, UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """Hours usable between `valid_from` and `expires_on` (inclusive).
 
     * CARRYOVER: hours carried over from `year` (onboarding or year closure).
@@ -66,7 +66,7 @@ class BalanceBucket(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     created_by_id: Mapped[uuid.UUID | None] = mapped_column()
 
 
-class CompensatoryExtension(UUIDPrimaryKeyMixin, Base):
+class CompensatoryExtension(ClinicScoped, UUIDPrimaryKeyMixin, Base):
     """Administrator's extension of the use period of a holiday's compensatory hours.
 
     Holidays are identified by date and key (two holidays may fall on the same day).
@@ -92,7 +92,7 @@ class CompensatoryExtension(UUIDPrimaryKeyMixin, Base):
     created_by_id: Mapped[uuid.UUID | None] = mapped_column()
 
 
-class CarryoverRequest(UUIDPrimaryKeyMixin, Base):
+class CarryoverRequest(ClinicScoped, UUIDPrimaryKeyMixin, Base):
     """Employee's request to carry over the hours of their first year of work."""
 
     __tablename__ = "carryover_request"
@@ -111,7 +111,7 @@ class CarryoverRequest(UUIDPrimaryKeyMixin, Base):
     )
 
 
-class YearClosure(UUIDPrimaryKeyMixin, Base):
+class YearClosure(ClinicScoped, UUIDPrimaryKeyMixin, Base):
     """Administrator's decision closing an employee's year. A closed year is frozen:
     `snapshot` keeps its final figures; corrections go through ADJUSTMENT buckets."""
 

@@ -24,9 +24,27 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <a href="/" class="brand-link">{{ APP_NAME }}</a>
+        <a href="{{ '/admin' if auth and auth.user.is_superadmin else '/' }}" class="brand-link">{{ APP_NAME }}</a>
+        {% if auth and auth.user.is_superadmin %}<span class="subtitle">{{ _("Arrakis administration") }}</span>
+        {% elif auth and auth.clinic %}<span class="subtitle">{{ auth.clinic.name }}</span>{% endif %}
+        {% if auth %}<div class="greeting">{{ _("Hello %(name)s", name=auth.user.full_name) }}</div>{% endif %}
       </div>
-      {% block nav %}{% endblock %}
+      {% if auth %}
+      <nav class="nav" aria-label="{{ _('Navigation') }}">
+        {% if not terms_pending %}
+          {% if auth.user.is_superadmin %}
+            <a href="/admin" class="{{ 'active' if request.url.path.startswith('/admin') }}">{{ _("Clinics") }}</a>
+          {% else %}
+            <a href="/" class="{{ 'active' if request.url.path == '/' }}">{{ _("Home") }}</a>
+          {% endif %}
+          <a href="/compte" class="{{ 'active' if request.url.path.startswith('/compte') }}">{{ _("My account") }}</a>
+        {% endif %}
+        <form method="post" action="/logout" class="inline">
+          {{ csrf_input(request) }}
+          <button type="submit" class="link">{{ _("Log out") }}</button>
+        </form>
+      </nav>
+      {% endif %}
     </header>
 
     <main id="main">

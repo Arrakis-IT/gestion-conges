@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Forgotten password") }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ _("Check your inbox") }}</h1>
+  <p>{{ _("If an account exists for this address, an email with a link has been sent. The link is valid for one hour.") }}</p>
+  <p class="muted"><a href="/login">{{ _("Back to login") }}</a></p>
+</section>
+{% endblock %}

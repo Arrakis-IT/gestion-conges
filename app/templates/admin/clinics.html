@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Clinics") }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-header"><h1>{{ _("Clinics") }}</h1></div>
+  <table class="table">
+    <thead>
+      <tr><th>{{ _("Clinic") }}</th><th>{{ _("Status") }}</th><th>{{ _("Administrator") }}</th><th class="num">{{ _("Employees") }}</th><th>{{ _("Last activity") }}</th></tr>
+    </thead>
+    <tbody>
+    {% for row in rows %}
+      <tr class="{{ '' if row.clinic.is_active else 'inactive' }}">
+        <td><a href="/admin/cabinets/{{ row.clinic.id }}">{{ row.clinic.name }}</a></td>
+        <td>{% include "admin/_clinic_status.html" %}</td>
+        <td>{% include "admin/_admin_cell.html" %}</td>
+        <td class="num">{{ row.employee_count }}</td>
+        <td>{{ row.last_activity | datetime("short") if row.last_activity else "—" }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="muted">{{ _("No clinic yet.") }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="panel narrow">
+  <h2>{{ _("New clinic") }}</h2>
+  <p class="muted small">{{ _("The administrator receives an email to choose their password.") }}</p>
+  {% include "partials/_alert.html" %}
+  <form method="post" action="/admin/cabinets" class="stack">
+    {{ csrf_input(request) }}
+    <div>
+      <label for="name">{{ _("Name of the clinic") }}</label>
+      <input type="text" id="name" name="name" value="{{ form.name if form else '' }}" minlength="2" maxlength="200" required>
+    </div>
+    <div>
+      <label for="admin_name">{{ _("Full name of the administrator") }}</label>
+      <input type="text" id="admin_name" name="admin_name" value="{{ form.admin_name if form else '' }}" minlength="2" maxlength="200" autocomplete="off" required>
+    </div>
+    <div>
+      <label for="admin_email">{{ _("Email of the administrator") }}</label>
+      <input type="email" id="admin_email" name="admin_email" value="{{ form.admin_email if form else '' }}" maxlength="254" autocomplete="off" required>
+    </div>
+    <button type="submit" class="primary">{{ _("Create the clinic") }}</button>
+  </form>
+</section>
+{% endblock %}

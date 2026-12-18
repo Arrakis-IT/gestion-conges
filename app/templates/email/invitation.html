@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="{{ get_locale() }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ _("Your account on %(app)s", app=APP_NAME) }}</title>
+</head>
+<body style="font-family: Inter, Arial, sans-serif; color: #1a1a1a; line-height: 1.5;">
+  <p>{{ _("Hello %(name)s,", name=full_name) }}</p>
+  <p>{{ _("An account has been created for you on %(app)s. To activate it, choose your password:", app=APP_NAME) }}</p>
+  <p>
+    <a href="{{ link }}" style="display: inline-block; padding: 10px 16px; background: #2d4a3e; color: #ffffff; text-decoration: none; border-radius: 3px;">{{ _("Choose my password") }}</a>
+  </p>
+  <p style="color: #555;">{{ _("This link is valid for %(hours)s hours and works only once. If it has expired, ask for a new invitation.", hours=ttl_hours) }}</p>
+  <hr style="border: none; border-top: 1px solid #e5e3dc;">
+  <p style="color: #999; font-size: 12px;">Arrakis IT Services · <a href="https://www.arrakis.lu" style="color: #999;">www.arrakis.lu</a></p>
+</body>
+</html>

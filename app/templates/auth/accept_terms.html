@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Terms of use") }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ _("Terms of use") }}</h1>
+  <p>{{ _("The terms of use have changed. Please read and accept them to continue using the application.") }}</p>
+  {% include "partials/_alert.html" %}
+  <form method="post" action="/acceptation-cgu" class="stack">
+    {{ csrf_input(request) }}
+    {% include "partials/_terms_checkbox.html" %}
+    <button type="submit" class="primary">{{ _("Continue") }}</button>
+  </form>
+  <form method="post" action="/logout" class="stack terms-logout">
+    {{ csrf_input(request) }}
+    <button type="submit" class="link">{{ _("Log out without accepting") }}</button>
+  </form>
+</section>
+{% endblock %}

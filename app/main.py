@@ -10,7 +10,7 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from slowapi.errors import RateLimitExceeded
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -19,12 +19,14 @@ from starlette.responses import Response
 from app import i18n
 from app.config import get_settings
 from app.db import dispose_engine
+from app.dependencies import RedirectError
 from app.i18n import gettext as _
+from app.middleware.client_ip import ClientIPMiddleware
 from app.middleware.csrf import CSRFCookieMiddleware, verify_csrf
 from app.middleware.rate_limit import limiter
 from app.middleware.security_headers import SecurityHeadersMiddleware
 from app.observability import app_version, init_sentry
-from app.routers import health, pages, pwa
+from app.routers import account, admin, auth, health, legal, pages, pwa
 from app.templating import APP_NAME, render
 from app.utils.logging import configure_logging
 
@@ -76,6 +78,13 @@ def _register_error_handlers(app: FastAPI) -> None:
             logger.exception("Error page rendering failed")
             return PlainTextResponse(_("Internal server error."), status_code=500)
 
+    @app.exception_handler(RedirectError)
+    async def handle_redirect(request: Request, exc: RedirectError) -> Response:
+        # HTMX follows plain redirects inside the swap target: ask for a full navigation.
+        if request.headers.get("hx-request") == "true":
+            return Response(status_code=204, headers={"HX-Redirect": exc.url})
+        return RedirectResponse(exc.url, status_code=303)
+
     @app.exception_handler(RateLimitExceeded)
     async def handle_rate_limit(request: Request, _exc: RateLimitExceeded) -> Response:
         logger.warning("Rate limit exceeded on %s", request.url.path)
@@ -112,11 +121,17 @@ def create_app() -> FastAPI:
     app.add_middleware(CSRFCookieMiddleware)
     # Added last = outermost: headers also land on error pages and redirects.
     app.add_middleware(SecurityHeadersMiddleware, settings=settings)
+    # Outermost: everything below (rate limits, sessions, audit) sees the real client IP.
+    app.add_middleware(ClientIPMiddleware, settings=settings)
     _register_error_handlers(app)
 
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
     app.include_router(health.router)
     app.include_router(pwa.router)
+    app.include_router(auth.router)
+    app.include_router(account.router)
+    app.include_router(admin.router)
+    app.include_router(legal.router)
     app.include_router(pages.router)
     return app
 

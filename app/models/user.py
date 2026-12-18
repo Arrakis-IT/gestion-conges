@@ -22,10 +22,10 @@ from sqlalchemy.dialects.postgresql import CITEXT, INET
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.engine.enums import Role, TokenPurpose
-from app.models.base import Base, TimestampMixin, UUIDPrimaryKeyMixin, str_enum
+from app.models.base import Base, ClinicScoped, TimestampMixin, UUIDPrimaryKeyMixin, str_enum
 
 
-class User(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+class User(ClinicScoped, UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """An account. One email = one account on the whole platform."""
 
     __tablename__ = "user"

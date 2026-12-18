@@ -11,7 +11,7 @@ declarations, year-end carryover, reports and data retention.
 *Application web multi-cabinets de gestion des congés et absences du personnel des cabinets
 médicaux au Luxembourg.*
 
-> **Status:** under development (phase 2 of 8: calculation engine). The functional
+> **Status:** under development (phase 3 of 8: access and Arrakis panel). The functional
 > specification is in [docs/SPECIFICATION.md](docs/SPECIFICATION.md).
 
 ## Stack
@@ -50,6 +50,19 @@ by side:
 
 The code is mounted into the container with auto-reload. Migrations run at container start
 (`alembic upgrade head`).
+
+### First superadmin
+
+There is no open registration. The first Arrakis superadmin is created from the command line
+(the password is typed twice at the prompt, never on the command line):
+
+```bash
+docker compose exec app python -m app.cli create-superadmin --email ops@example.lu --name "Ops Arrakis"
+```
+
+At the first login the superadmin must enrol an authenticator app (TOTP, mandatory) and is then
+shown 10 one-time recovery codes. From the panel (`/admin`) the superadmin creates clinics and
+their administrator, who receives an invitation e-mail (visible in Mailpit in development).
 
 ## Testing
 
@@ -105,6 +118,15 @@ Not taken from the law nor from an explicit request; kept easy to change
   the annual entitlement.
 - **Monthly average of weekly hours:** weighted over the month's active days (in contract, not
   on full-time parental leave) that have a schedule.
+- **E-mails carrying a link** (invitation, password reset) are sent directly and never stored
+  in the e-mail outbox, where the raw token would sit in the database. A failed invitation is
+  shown to the superadmin and can be resent; a failed reset is asked again by the user.
+- **CGU:** asked of clinic users (administrators and employees), not of the superadmin, who
+  operates the service. The current version is `TERMS_VERSION` in `app/services/terms.py`.
+- **Pages of another role** answer 404, like rows of another clinic.
+- **Arrakis panel:** shows each clinic's administrator (name, e-mail, invitation pending), the
+  number of non-archived employees and the last activity (latest page view of any account of
+  the clinic). Nothing else about employees.
 
 ## Calculation engine
 
@@ -120,8 +142,21 @@ mandatory case of the specification (§6.5) is a test in `tests/unit/engine/`.
 - Argon2id passwords, server-side revocable sessions (hash of the token only), signed
   double-submit CSRF, strict CSP without `unsafe-inline`, security headers, `no-store` on every
   page and download.
-- Every clinic-scoped query is filtered by clinic in a common layer; cross-clinic access answers
-  404 (covered by tests).
+- Every clinic-scoped query is filtered by clinic in a common layer
+  (`app/repositories/scope.py`): the request's database session is bound to the user's clinic
+  and SQLAlchemy adds the clinic criteria to every ORM read, update and delete; flushing a row
+  of another clinic raises. `tests/integration/test_isolation.py` calls every route with an
+  identifier in its path with identifiers of another clinic and expects 404; a route without
+  such a case fails the test suite.
+- Single-use links: only the SHA-256 hash is stored; opening the link shows a form, the token
+  is consumed by its POST; invitation 7 days, reset 1 hour; issuing a link invalidates the
+  previous one. Password recovery answers the same whether the account exists or not.
+- Sessions: 90 days (employees), 30 days (administrators), 12 hours (superadmin); "close all
+  sessions"; a password change closes the other sessions. Superadmin: mandatory TOTP (secret
+  encrypted, replay refused) and HMAC-hashed recovery codes.
+- Limits: account lock after 10 failures in 15 minutes (password or TOTP), per-IP limits on
+  login and reset (slowapi), Turnstile. The client IP is read from `X-Forwarded-For` only
+  behind `TRUSTED_PROXIES` (`app/middleware/client_ip.py`).
 - Health data: the absence type is only visible to the clinic administrator and the employee
   concerned; colleagues and e-mails only see "absent(e)" / "une absence".
 - Technical logs contain no names, e-mails, absence types or tokens.

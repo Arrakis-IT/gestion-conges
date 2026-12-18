@@ -16,8 +16,14 @@ async def test_readiness_with_database(client, db):
     assert response.json() == {"status": "ok", "db": "ok"}
 
 
-async def test_home_in_french(client):
+async def test_anonymous_home_goes_to_login(client):
     response = await client.get("/")
+    assert response.status_code == 303
+    assert response.headers["location"] == "/login?next=/"
+
+
+async def test_login_page_in_french(client):
+    response = await client.get("/login")
     assert response.status_code == 200
     assert '<html lang="fr">' in response.text
     assert "Gestion des congés" in response.text
@@ -31,7 +37,7 @@ async def test_not_found_page_in_french(client):
 
 
 async def test_security_headers(client):
-    response = await client.get("/")
+    response = await client.get("/login")
     csp = response.headers["content-security-policy"]
     assert "script-src 'self'" in csp
     assert "unsafe-inline" not in csp

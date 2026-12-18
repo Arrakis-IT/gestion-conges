@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gestion-conges VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-18 08:25+0000\n"
+"POT-Creation-Date: 2026-12-18 09:21+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -32,10 +32,43 @@ msgstr ""
 msgid "%(hours)s h"
 msgstr ""
 
+#, python-format
+msgid "%(num)s unused recovery code."
+msgid_plural "%(num)s unused recovery codes."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid ""
+"A new password was requested for your account on %(app)s. To choose it, "
+"open this link:"
+msgstr ""
+
 msgid "Access denied."
 msgstr ""
 
+msgid "Actions"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Administrator"
+msgstr ""
+
+msgid "Administrator replaced. The invitation has been sent."
+msgstr ""
+
 msgid "All Saints' Day"
+msgstr ""
+
+msgid "All your sessions have been closed."
+msgstr ""
+
+#, python-format
+msgid ""
+"An account has been created for you on %(app)s. To activate it, choose "
+"your password:"
 msgstr ""
 
 msgid "An unexpected error occurred. Please try again."
@@ -44,10 +77,27 @@ msgstr ""
 msgid "Approved"
 msgstr ""
 
+msgid "Arrakis administration"
+msgstr ""
+
 msgid "Ascension Day"
 msgstr ""
 
+msgid "Ask for a new link"
+msgstr ""
+
+msgid "Ask your administrator to send you a new invitation."
+msgstr ""
+
 msgid "Assumption Day"
+msgstr ""
+
+msgid ""
+"At least 12 characters. A sentence of several words is easy to remember "
+"and hard to guess."
+msgstr ""
+
+msgid "Back to login"
 msgstr ""
 
 msgid "Back to the home page"
@@ -56,13 +106,98 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
+msgid "Change my password"
+msgstr ""
+
+msgid "Change the password"
+msgstr ""
+
+msgid "Check your inbox"
+msgstr ""
+
+msgid "Choose a new password"
+msgstr ""
+
+msgid "Choose my password"
+msgstr ""
+
+msgid "Choose your password"
+msgstr ""
+
 msgid "Christmas Day"
+msgstr ""
+
+msgid "Clinic"
+msgstr ""
+
+msgid "Clinic created. The invitation has been sent."
+msgstr ""
+
+msgid "Clinic reactivated."
+msgstr ""
+
+msgid "Clinic suspended."
+msgstr ""
+
+msgid "Clinics"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Close all sessions"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Code of the authenticator app"
+msgstr ""
+
+msgid "Confirm the password"
+msgstr ""
+
+msgid "Confirm the suspension"
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Create the clinic"
+msgstr ""
+
+msgid "Current password"
 msgstr ""
 
 msgid "Data protection"
 msgstr ""
 
+msgid "Device"
+msgstr ""
+
 msgid "Easter Monday"
+msgstr ""
+
+msgid "Email address"
+msgstr ""
+
+msgid "Email of the administrator"
+msgstr ""
+
+msgid "Employees"
+msgstr ""
+
+msgid "Enable"
+msgstr ""
+
+msgid ""
+"Enter the 6-digit code shown by your authenticator app, or one of your "
+"recovery codes."
+msgstr ""
+
+msgid ""
+"Enter the email address of your account: if it exists, you will receive a"
+" link to choose a new password."
 msgstr ""
 
 #, python-format
@@ -75,22 +210,74 @@ msgstr ""
 msgid "Europe Day"
 msgstr ""
 
+msgid "Expires"
+msgstr ""
+
 msgid "First year of work"
+msgstr ""
+
+msgid "Forgot your password?"
+msgstr ""
+
+msgid "Forgotten password"
 msgstr ""
 
 msgid "Fostering leave"
 msgstr ""
 
+msgid "Full name of the administrator"
+msgstr ""
+
 msgid "Full-time parental leave"
+msgstr ""
+
+msgid "Generate new codes"
+msgstr ""
+
+#, python-format
+msgid "Hello %(name)s"
+msgstr ""
+
+#, python-format
+msgid "Hello %(name)s,"
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "I accept the"
+msgstr ""
+
+msgid "I have saved them, continue"
+msgstr ""
+
+msgid ""
+"If an account exists for this address, an email with a link has been "
+"sent. The link is valid for one hour."
 msgstr ""
 
 msgid "Internal server error."
 msgstr ""
 
+msgid "Invalid code."
+msgstr ""
+
+msgid "Invalid credentials or account temporarily locked."
+msgstr ""
+
 msgid "Invalid data sent."
 msgstr ""
 
+msgid "Invalid link"
+msgstr ""
+
+msgid "Invitation pending"
+msgstr ""
+
 msgid "Labour Day"
+msgstr ""
+
+msgid "Last activity"
 msgstr ""
 
 msgid "Leave"
@@ -102,6 +289,15 @@ msgstr ""
 msgid "Legal information"
 msgstr ""
 
+msgid "Log in"
+msgstr ""
+
+msgid "Log out"
+msgstr ""
+
+msgid "Log out without accepting"
+msgstr ""
+
 msgid "Maternity leave"
 msgstr ""
 
@@ -111,25 +307,108 @@ msgstr ""
 msgid "Method not allowed."
 msgstr ""
 
+msgid "My account"
+msgstr ""
+
+msgid "My leave"
+msgstr ""
+
+msgid "Name of the clinic"
+msgstr ""
+
 msgid "National Day"
+msgstr ""
+
+msgid "Navigation"
 msgstr ""
 
 msgid "New Year's Day"
 msgstr ""
 
+msgid "New clinic"
+msgstr ""
+
+msgid "New password"
+msgstr ""
+
+msgid "No clinic yet."
+msgstr ""
+
 msgid "No legal reason"
+msgstr ""
+
+msgid "Nobody of the clinic can log in while it is suspended. Data is kept."
+msgstr ""
+
+msgid "Open sessions"
+msgstr ""
+
+msgid "Opened"
+msgstr ""
+
+msgid "Or enter this key by hand:"
 msgstr ""
 
 msgid "Page not found."
 msgstr ""
 
+msgid "Password"
+msgstr ""
+
+msgid "Password changed. Your other sessions have been closed."
+msgstr ""
+
 msgid "Pending"
+msgstr ""
+
+msgid ""
+"Pending requests, sick leaves to confirm, expiring balances and closures "
+"will appear here."
+msgstr ""
+
+msgid "QR code to scan with the authenticator app"
+msgstr ""
+
+msgid "Reactivate the clinic"
+msgstr ""
+
+#, python-format
+msgid ""
+"Recovery code used. %(count)s codes left: generate new ones from your "
+"account."
+msgstr ""
+
+msgid "Recovery codes"
 msgstr ""
 
 msgid "Rejected"
 msgstr ""
 
+msgid "Replace"
+msgstr ""
+
+msgid "Replace the administrator"
+msgstr ""
+
+msgid "Resend the invitation"
+msgstr ""
+
+msgid "Reset your password"
+msgstr ""
+
+msgid "Save my password"
+msgstr ""
+
+msgid "Send the link"
+msgstr ""
+
 msgid "Service needs or other employees' wishes"
+msgstr ""
+
+msgid "Session closed."
+msgstr ""
+
+msgid "Set up two-step verification"
 msgstr ""
 
 msgid "Sickness or accident"
@@ -144,13 +423,102 @@ msgstr ""
 msgid "St Stephen's Day"
 msgstr ""
 
+msgid "Status"
+msgstr ""
+
+msgid "Suspend the clinic"
+msgstr ""
+
+msgid "Suspended"
+msgstr ""
+
+msgid "Suspension"
+msgstr ""
+
 msgid "Terms of use"
+msgstr ""
+
+msgid "Text pending to be written."
+msgstr ""
+
+msgid "The administrator receives an email to choose their password."
+msgstr ""
+
+msgid "The anti-robot check failed. Please try again."
+msgstr ""
+
+msgid ""
+"The current administrator is deactivated and their sessions closed; their"
+" name stays in the history. The new one receives an invitation."
+msgstr ""
+
+msgid "The current password is incorrect."
+msgstr ""
+
+msgid ""
+"The invitation email could not be sent. Try again with “Resend the "
+"invitation”."
+msgstr ""
+
+msgid "The invitation has been sent again."
+msgstr ""
+
+#, python-format
+msgid "The password cannot be longer than %(max)s characters."
+msgstr ""
+
+msgid "The password cannot be your email address."
+msgstr ""
+
+#, python-format
+msgid "The password must be at least %(min)s characters long."
+msgstr ""
+
+msgid "The previous codes stop working."
 msgstr ""
 
 msgid "The request failed. Try again or reload the page."
 msgstr ""
 
+msgid ""
+"The terms of use have changed. Please read and accept them to continue "
+"using the application."
+msgstr ""
+
+msgid "The two passwords do not match."
+msgstr ""
+
+msgid "This administrator has already activated their account."
+msgstr ""
+
+msgid "This email address is already used by an account."
+msgstr ""
+
+msgid "This link has expired or has already been used."
+msgstr ""
+
+#, python-format
+msgid ""
+"This link is valid for %(hours)s hours and works only once. If it has "
+"expired, ask for a new invitation."
+msgstr ""
+
+#, python-format
+msgid ""
+"This link is valid for %(minutes)s minutes and works only once. If you "
+"did not ask for it, ignore this email: your password does not change."
+msgstr ""
+
 msgid "Too many attempts. Please wait before trying again."
+msgstr ""
+
+msgid "Two-step verification"
+msgstr ""
+
+msgid ""
+"Two-step verification is mandatory for this account. Scan this QR code "
+"with an authenticator app (for example Aegis, Google Authenticator or "
+"1Password), then enter the code it shows."
 msgstr ""
 
 msgid "Vacation"
@@ -159,9 +527,50 @@ msgstr ""
 msgid "Vacations and absences of the practice's staff."
 msgstr ""
 
-msgid "Vacations and absences of the staff of medical practices in Luxembourg."
+msgid "Verify"
+msgstr ""
+
+#, python-format
+msgid "Version %(version)s"
 msgstr ""
 
 msgid "Whit Monday"
+msgstr ""
+
+msgid ""
+"Write these codes down and keep them somewhere safe: they are shown only "
+"once. Each one replaces a code of the authenticator app once, if you lose"
+" access to it."
+msgstr ""
+
+msgid "You must accept the terms of use to continue."
+msgstr ""
+
+#, python-format
+msgid "Your account on %(app)s"
+msgstr ""
+
+msgid "Your balance and your requests will appear here."
+msgstr ""
+
+msgid "Your other sessions will be closed."
+msgstr ""
+
+msgid "Your password has been changed. You can now log in."
+msgstr ""
+
+msgid "Your password is saved. You can now log in."
+msgstr ""
+
+msgid "and have read the"
+msgstr ""
+
+msgid "data protection information"
+msgstr ""
+
+msgid "terms of use"
+msgstr ""
+
+msgid "this session"
 msgstr ""
 

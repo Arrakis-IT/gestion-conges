@@ -25,10 +25,10 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.engine.enums import AbsenceKind, AbsenceStatus, HalfDay
-from app.models.base import Base, TimestampMixin, UUIDPrimaryKeyMixin, str_enum
+from app.models.base import Base, ClinicScoped, TimestampMixin, UUIDPrimaryKeyMixin, str_enum
 
 
-class Absence(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+class Absence(ClinicScoped, UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """A period of absence, requested by the employee or entered by the administrator.
 
     Half days: the first day may start in the afternoon and the last day may end in the

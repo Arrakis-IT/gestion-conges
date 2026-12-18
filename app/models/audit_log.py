@@ -11,10 +11,10 @@ from sqlalchemy import BigInteger, DateTime, Identity, Index, Text, func
 from sqlalchemy.dialects.postgresql import INET, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.base import Base
+from app.models.base import Base, ClinicScoped
 
 
-class AuditLog(Base):
+class AuditLog(ClinicScoped, Base):
     """One audited action. No foreign keys: entries survive the replacement of an
     administrator. Entries about an employee are deleted with the employee record at the
     end of the retention period (`employee_id`)."""

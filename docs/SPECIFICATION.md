@@ -447,6 +447,13 @@ el README:
 - Bolsas que caducan el mismo día: primero compensatorios, luego traspasos, luego derecho anual.
 - Media mensual de horas semanales: ponderada sobre los días activos del mes (en contrato y sin
   parental a tiempo completo) que tienen horario.
+- Los emails con enlace (alta, recuperación) se envían directamente y no pasan por la cola de
+  envío, donde el token quedaría en claro en la base de datos. Una invitación fallida queda
+  visible para el superadmin, que puede reenviarla.
+- Las CGU se piden a administradores y empleados, no al superadmin.
+- Las páginas de otro rol responden 404, igual que los datos de otro consultorio.
+- «Última actividad» del panel de Arrakis: la última página vista por cualquier cuenta del
+  consultorio. «Número de empleados»: fichas no archivadas.
 
 ## 18. Fuentes legales
 

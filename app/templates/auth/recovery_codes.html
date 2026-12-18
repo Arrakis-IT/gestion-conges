@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Recovery codes") }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ _("Recovery codes") }}</h1>
+  <div class="alert alert-warn" role="alert">{{ _("Write these codes down and keep them somewhere safe: they are shown only once. Each one replaces a code of the authenticator app once, if you lose access to it.") }}</div>
+  <ul class="mono">
+    {% for code in codes %}<li>{{ code }}</li>{% endfor %}
+  </ul>
+  <p><a href="{{ continue_url }}" class="button primary">{{ _("I have saved them, continue") }}</a></p>
+</section>
+{% endblock %}
